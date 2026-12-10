@@ -78,11 +78,13 @@ function sg(n,d){if(n==null)return"–";var c=n>0?"up":n<0?"down":"muted";return
 function ord(n){var t=n%100,u=n%10;return n+((t>10&&t<14)?'th':u===1?'st':u===2?'nd':u===3?'rd':'th');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
+// greeting title: a fixed string, or a list that rotates daily
+var NAME=Array.isArray(D.hl.name)?D.hl.name[Math.floor(Date.now()/864e5)%D.hl.name.length]:D.hl.name;
 function tick(){var d=new Date();
  document.getElementById("clk").textContent=d.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});
  document.getElementById("date").textContent=d.toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"});
  var h=+d.toLocaleString("en-US",{timeZone:"Asia/Kolkata",hour:"numeric",hour12:false});
- document.getElementById("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(D.hl.name?", "+D.hl.name:"")+" "+(h<17?"☀️":"🌙");}
+ document.getElementById("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(NAME?", "+NAME:"")+" "+(h<17?"☀️":"🌙");}
 tick();setInterval(tick,1000);
 
 // KPIs
