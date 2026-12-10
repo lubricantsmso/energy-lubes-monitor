@@ -34,6 +34,7 @@ gas["henry_hub"] = [round(float(hh.get(pd.Timestamp(x), float("nan"))),2) if pd.
 bo = list(csv.DictReader(open(R/"data/base_oil_public.csv")))
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo,
             news=json.load(open(R/"data/news.json")), hl=json.load(open(R/"config/highlights.json")),
+            glossary=json.load(open(R/"data/glossary.json")),
             jobs=json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else [])
 html = open(R/"tools/templates/dashboard.html").read().replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False))
 open(R/"dashboard.html","w").write(html)

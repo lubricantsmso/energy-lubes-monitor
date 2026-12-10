@@ -35,6 +35,10 @@ td:first-child,th:first-child{text-align:left}
 .todo .x{margin-left:auto;cursor:pointer;color:var(--sub)}
 .stars{color:var(--acc);letter-spacing:1px}
 canvas{max-height:270px}
+.term{border-bottom:1px dotted var(--acc);cursor:help}.term:hover,.term.pin{color:var(--acc)}
+#tip{position:fixed;z-index:50;max-width:330px;background:var(--card);color:var(--text);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.35);display:none;text-transform:none;letter-spacing:0;font-weight:400}
+#tip b{display:block;color:var(--acc);margin-bottom:4px}#tip .hint{color:var(--sub);font-size:11px;margin-top:6px}
+.gl dt{font-weight:700;color:var(--acc);margin-top:8px}.gl dd{margin:2px 0 0;font-size:13px;color:var(--text)}.gl{columns:3 300px;column-gap:24px}.gl div{break-inside:avoid}
 .cols{columns:2 420px;column-gap:24px}.sec{break-inside:avoid;margin-bottom:14px}.sec h3{font-size:13px;margin:6px 0 2px;color:var(--acc)}
 </style></head><body><div class="wrap">
 <div class="hero"><div><h1 id="greet">Good morning ☀️</h1><div class="sub" id="date"></div><div class="muted">Energy sector briefer: exploration to finished products · public data only</div></div>
@@ -63,6 +67,8 @@ canvas{max-height:270px}
 
 <div class="card wide" id="jobcard"><h2>💼 Jobs matched to your profile <span class="muted">confirm each is still open</span></h2><table id="jobs"></table></div>
 </div>
+<div class="card wide" style="margin-top:18px"><h2>📖 Glossary <span class="muted">hover or tap any dotted term for its meaning</span></h2><dl class="gl" id="gl"></dl></div>
+<div id="tip" role="tooltip"></div>
 <p class="muted" style="text-align:center;margin-top:20px">Sources: FRED (EIA, World Bank, Federal Reserve), Lubes'n'Greases, linked news sites · live markets & headlines refresh every 15 minutes</p>
 </div>
 <script>
@@ -149,4 +155,37 @@ document.getElementById("tl").addEventListener("click",function(e){var t=load();
  if(e.target.dataset.i!==undefined){t[e.target.dataset.i].d=e.target.checked;save(t);drawTodo();}
  if(e.target.dataset.del!==undefined){t.splice(e.target.dataset.del,1);save(t);drawTodo();}});
 drawTodo();
+// ---------- glossary tooltips (hover = preview, click/tap = pin) ----------
+(function(){
+ var G={},keys=[];
+ D.glossary.forEach(function(e,i){e.k.forEach(function(k){G[k]=i;keys.push(k);});});
+ keys.sort(function(a,b){return b.length-a.length;});
+ var rx=new RegExp("(?<![A-Za-z0-9])("+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");}).join("|")+")(?![A-Za-z0-9])","g");
+ function mark(root){if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode;if(!p||p.closest(".term,a,script,style,button,input,canvas,#tip,.gl"))return NodeFilter.FILTER_REJECT;
+   rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),list=[];
+  while(w.nextNode())list.push(w.currentNode);
+  list.forEach(function(n){var frag=document.createDocumentFragment(),t=n.nodeValue,last=0,m;rx.lastIndex=0;
+   while((m=rx.exec(t))){frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+    var sp=document.createElement("span");sp.className="term";sp.tabIndex=0;sp.dataset.g=G[m[1]];sp.textContent=m[1];frag.appendChild(sp);last=m.index+m[1].length;}
+   frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n);});}
+ window.markTerms=mark;
+ [".kpis","#tldr","#watch","#bo",".card h2",".hero .muted"].forEach(function(sel){document.querySelectorAll(sel).forEach(mark);});
+ // glossary list
+ document.getElementById("gl").innerHTML=D.glossary.slice().sort(function(a,b){return a.t.localeCompare(b.t);}).map(function(e){return"<div><dt>"+esc(e.t)+"</dt><dd>"+esc(e.d)+"</dd></div>";}).join("");
+ var tip=document.getElementById("tip"),pinned=null;
+ function show(el){var e=D.glossary[+el.dataset.g];tip.innerHTML="<b>"+esc(e.t)+"</b>"+esc(e.d)+'<div class="hint">'+(pinned?"Click again or press Esc to close":"Click to pin")+"</div>";
+  tip.style.display="block";var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  var x=Math.min(Math.max(8,r.left),innerWidth-tw-8),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+"px";tip.style.top=Math.max(8,y)+"px";}
+ function hide(){tip.style.display="none";if(pinned){pinned.classList.remove("pin");pinned=null;}}
+ document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!pinned)show(t);});
+ document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!pinned)tip.style.display="none";});
+ document.addEventListener("focusin",function(e){if(e.target.classList&&e.target.classList.contains("term")&&!pinned)show(e.target);});
+ document.addEventListener("focusout",function(e){if(e.target.classList&&e.target.classList.contains("term")&&!pinned)tip.style.display="none";});
+ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".term");
+  if(t){e.preventDefault();if(pinned===t){hide();return;}if(pinned)pinned.classList.remove("pin");pinned=t;t.classList.add("pin");show(t);return;}
+  if(pinned&&!e.target.closest("#tip"))hide();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("term")){e.preventDefault();e.target.click();}});
+ addEventListener("scroll",function(){if(!pinned)tip.style.display="none";else show(pinned);},{passive:true});
+})();
 </script></body></html>
