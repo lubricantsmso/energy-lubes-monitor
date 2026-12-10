@@ -16,3 +16,8 @@ cp config/highlights.example.json config/highlights.json   # optional: TL;DR, wa
 .venv/bin/python tools/fetch_public_data.py
 .venv/bin/python tools/build_dashboard.py && open dashboard.html
 ```
+
+## Live page and daily refresh
+- Shareable page: https://lubricantsmso.github.io/energy-lubes-monitor/ (built from `docs/index.html`)
+- `.github/workflows/daily-refresh.yml` runs every day at 06:00 IST: it fetches FRED data, rebuilds the page and pushes. Use **Actions → Daily refresh → Run workflow** to refresh on demand.
+- The numbers, charts and auto-written summary refresh daily. Curated articles (`data/news.json`, `data/lube_market.json`) and base oil prices change when the agent or you update them. Live headlines and the ticker update in the visitor's browser.

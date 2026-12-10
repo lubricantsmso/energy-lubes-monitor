@@ -1,195 +1,254 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Energy Sector Briefer</title>
+<title>Energy Briefer</title>
+<meta name="description" content="Daily energy sector briefer: crude, gas, refining, base oils and the Indian lubricants market. Public data.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-:root{--bg:#0f1220;--card:#181c2e;--line:#272c45;--text:#e9ecf5;--sub:#9aa3bd;--acc:#ffb84d;--up:#2ecc71;--down:#ff5c5c;}
-@media (prefers-color-scheme: light){:root{--bg:#f4f5fa;--card:#fff;--line:#e3e6ef;--text:#1b1f2e;--sub:#5d6680;--acc:#e08a00;--up:#14894a;--down:#d63a3a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-.wrap{max-width:1260px;margin:0 auto;padding:28px}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:22px}
-h1{margin:0;font-size:30px}.sub{color:var(--sub);margin-top:6px}
-.clock{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
-.card h2{margin:0 0 12px;font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.wide{grid-column:1/-1}.muted{color:var(--sub);font-size:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
-.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi .l{font-size:12px;color:var(--sub);min-height:30px}.kpi .v{font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
-.kpi .d{font-size:12px}.up{color:var(--up)}.down{color:var(--down)}
-.rng{height:5px;border-radius:3px;background:var(--line);position:relative;margin:8px 0 4px}.rng i{position:absolute;top:-3px;width:3px;height:11px;border-radius:2px;background:var(--acc)}
-ul{margin:0;padding-left:0;list-style:none}li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}li:last-child{border:0}
-a{color:var(--text);text-decoration:none}a:hover{color:var(--acc)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.tabs button,.btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:13px}
-.tabs button.on{background:var(--acc);color:#000;border-color:var(--acc)}
-.tag{font-size:11px;font-weight:700;color:var(--acc);margin-right:6px}
-.src{color:var(--sub);font-size:12px;white-space:nowrap}
-.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--sub);font-weight:600}
-td:first-child,th:first-child{text-align:left}
-.todo input[type=text]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)}
-.todo li{display:flex;gap:8px;align-items:center}.todo li.done span{text-decoration:line-through;color:var(--sub)}
-.todo .x{margin-left:auto;cursor:pointer;color:var(--sub)}
-.stars{color:var(--acc);letter-spacing:1px}
-canvas{max-height:270px}
-.term{border-bottom:1px dotted var(--acc);cursor:help}.term:hover,.term.pin{color:var(--acc)}
-#tip{position:fixed;z-index:50;max-width:330px;background:var(--card);color:var(--text);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.35);display:none;text-transform:none;letter-spacing:0;font-weight:400}
-#tip b{display:block;color:var(--acc);margin-bottom:4px}#tip .hint{color:var(--sub);font-size:11px;margin-top:6px}
-.gl dt{font-weight:700;color:var(--acc);margin-top:8px}.gl dd{margin:2px 0 0;font-size:13px;color:var(--text)}.gl{columns:3 300px;column-gap:24px}.gl div{break-inside:avoid}
-.cols{columns:2 420px;column-gap:24px}.sec{break-inside:avoid;margin-bottom:14px}.sec h3{font-size:13px;margin:6px 0 2px;color:var(--acc)}
-</style></head><body><div class="wrap">
-<div class="hero"><div><h1 id="greet">Good morning ☀️</h1><div class="sub" id="date"></div><div class="muted">Energy sector briefer: exploration to finished products · public data only</div></div>
-<div><div class="clock" id="clk">--:--</div><div class="muted" style="text-align:right">India Standard Time</div></div></div>
-<div class="grid">
+:root{--bg:#f7f6f2;--surface:#ffffff;--ink:#101317;--ink2:#3b414a;--muted:#7a808a;--line:#e6e3dc;--accent:#e8590c;--accent-soft:#fdeee5;--up:#13804b;--down:#c8372d;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d10;--surface:#12151a;--ink:#eceef1;--ink2:#c3c8cf;--muted:#848b96;--line:#23272e;--accent:#ff7a2f;--accent-soft:#2a1a10;--up:#35c47c;--down:#ff6b5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
+.logo{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:10px;height:10px;border-radius:2px;background:var(--accent);transform:rotate(45deg);display:inline-block}
+nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:13.5px;color:var(--ink2)}nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;padding:2px 0;border-bottom:2px solid transparent}nav a.on{color:var(--ink);border-color:var(--accent)}
+.clock{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.tape{border-bottom:1px solid var(--line);background:var(--surface);min-height:46px}
+.tape .in{max-width:1180px;margin:0 auto;display:flex;align-items:center}
+.tape .tv{flex:1;min-width:0}.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:0 12px;white-space:nowrap;color:var(--ink2)}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+section{margin-top:64px;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}section.seen{opacity:1;transform:none}
+.hero{margin-top:8px;opacity:1;transform:none}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;margin:0;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.meta{color:var(--muted);margin-top:10px;font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+h2{font-size:24px;letter-spacing:-.015em;margin:0 0 18px;font-weight:650;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 small{font-size:13px;font-weight:400;color:var(--muted)}
+.tldr{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:2px;counter-reset:t}
+.tldr li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;padding:12px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:15.5px}
+.tldr li::before{content:counter(t,decimal-leading-zero);color:var(--accent);font-weight:700;font-size:13px;padding-top:3px}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.k{padding:18px 18px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .2s}
+.k:hover{background:var(--accent-soft)}
+.k .l{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.k .v{font-size:28px;font-weight:650;letter-spacing:-.02em;margin:6px 0 2px}
+.k .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.k .c{font-size:12.5px;display:flex;gap:10px}
+.k svg{display:block;width:100%;height:38px;margin:10px 0 6px}
+.k .p{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--line);color:var(--ink2)}
+.badge.hot{background:var(--accent);color:#fff}.badge.cold{background:#2f6fde;color:#fff}
+@media(max-width:900px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:right;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}tr:last-child td{border-bottom:0}
+td .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;text-align:left;line-height:1.45}
+.scroll{overflow-x:auto}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chartbox{height:320px;margin-top:18px;position:relative}
+.news{list-style:none;margin:16px 0 0;padding:0}
+.news li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.news li a{font-weight:500}.news .s{font-size:12.5px;color:var(--muted);white-space:nowrap;text-align:right}
+.news .live{font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-right:6px}
+.watch{list-style:none;margin:0;padding:0}.watch li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.watch li:first-child{border-top:0}
+.watch a{color:var(--accent);font-size:13px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:14px}
+.gl{columns:3 280px;column-gap:28px;margin-top:14px}.gl div{break-inside:avoid;margin-bottom:12px}.gl dt{font-weight:650;font-size:13.5px}.gl dd{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+.term{border-bottom:1px dotted color-mix(in srgb,var(--accent) 70%,transparent);cursor:help}.term:hover,.term.pin{color:var(--accent)}
+#tip{position:fixed;z-index:50;max-width:320px;background:var(--ink);color:var(--bg);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+#tip b{display:block;margin-bottom:3px;color:var(--accent)}#tip .h{opacity:.6;font-size:11px;margin-top:6px}
+.stars{color:var(--accent);letter-spacing:1px;white-space:nowrap}
+.todo input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.todo ul{list-style:none;padding:0;margin:10px 0 0}.todo li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.todo li.done span{text-decoration:line-through;color:var(--muted)}.todo .x{margin-left:auto;cursor:pointer;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:30px 24px 50px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){section{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="bar"><div class="in">
+ <div class="logo"><i></i>Energy Briefer</div>
+ <nav id="nav"><a href="#pulse">Pulse</a><a href="#lubes">Lube market</a><a href="#charts">Charts</a><a href="#baseoils">Base oils</a><a href="#news">News</a><a href="#watch">Watch</a><a href="#glossary">Glossary</a><a href="#jobs" id="navjobs">Jobs</a></nav>
+ <div class="clock num" id="clk"></div>
+</div></div>
+<div class="tape"><div class="in"><div class="tv" id="tape"></div><a class="chip" href="https://www.google.com/finance/quote/NIFTY_50:INDEXNSE" target="_blank" rel="noopener">NIFTY 50 ↗</a></div></div>
 
-<div class="card wide"><h2>📊 Key numbers <span class="muted">marker = position in 52-week range · pctile = vs history since 2014</span></h2><div class="kpis" id="kpis"></div></div>
+<main>
+<section class="hero" id="top">
+ <p class="eyebrow" id="date"></p>
+ <h1 id="greet">Good morning.</h1>
+ <div class="meta" id="meta"></div>
+ <ol class="tldr" id="tldr"></ol>
+</section>
 
-<div class="card wide"><h2>⚡ Today's TL;DR</h2><ul id="tldr"></ul></div>
+<section id="pulse"><p class="eyebrow">Market pulse</p><h2>Key numbers <small>w/w or m/m change · YoY · percentile since 2014</small></h2><div class="kgrid" id="kpis"></div></section>
 
-<div class="card"><h2>🛢️ Crude <span class="muted">$/bbl · EIA spot via FRED</span></h2><canvas id="c1"></canvas></div>
-<div class="card"><h2>🏭 Refining cracks vs Brent <span class="muted">$/bbl</span></h2><canvas id="c2"></canvas></div>
-<div class="card"><h2>🔥 Gas & LNG <span class="muted">$/MMBtu · monthly</span></h2><canvas id="c3"></canvas></div>
-<div class="card"><h2>🧴 Base oils (Asia) <span class="muted">USD/t FOB · latest public</span></h2><table id="bo"></table>
-<div class="muted" style="margin-top:8px">Public weekly assessments (Lubes'n'Greases). Public data lags paid services by weeks; the date column shows how old each figure is.</div></div>
+<section id="lubes"><p class="eyebrow">India retail lubricants</p><h2>Lube market <small id="lubenote"></small></h2>
+ <div class="card scroll"><table id="score"></table></div>
+ <div class="card" style="margin-top:20px"><div class="seg" id="lubeseg"><button class="on" data-k="cur">Curated</button><button data-k="live">Live</button></div><ul class="news" id="lubenews"></ul></div>
+</section>
 
-<div class="card wide"><h2>💹 Live markets <span class="muted">TradingView</span></h2><div class="mk" id="mk"></div></div>
+<section id="charts"><p class="eyebrow">Trends</p><h2>Charts</h2>
+ <div class="card"><div class="seg" id="cseg"><button class="on" data-k="crude">Crude</button><button data-k="cracks">Refining cracks</button><button data-k="gas">Gas &amp; LNG</button></div>
+ <div class="chartbox"><canvas id="chart"></canvas></div><div class="muted" style="font-size:12.5px;margin-top:10px" id="cnote"></div></div>
+</section>
 
-<div class="card wide"><h2>🗞️ This week's articles <span class="muted" id="nupd"></span></h2><div class="cols" id="cur"></div></div>
+<section id="baseoils"><p class="eyebrow">Base oils · Asia</p><h2>Latest public assessments <small>USD/t FOB Asia</small></h2>
+ <div class="card"><table id="bo"></table><div class="muted" style="font-size:12.5px;margin-top:12px">Public weekly reports (Lubes'n'Greases). Free data lags paid services by several weeks; each price links to its source.</div></div>
+</section>
 
-<div class="card wide"><h2>📰 Live headlines <button class="btn" id="rf">↻ Refresh</button></h2><div class="tabs" id="tabs"></div><ul id="news"><li class="muted">Loading headlines…</li></ul></div>
+<section id="news"><p class="eyebrow">Reading list</p><h2>News <small id="nupd"></small></h2>
+ <div class="card"><div class="seg" id="nseg"></div><ul class="news" id="nlist"></ul></div>
+</section>
 
-<div class="card"><h2>👀 Watch this week</h2><ul id="watch"></ul></div>
-<div class="card todo"><h2>✅ Today's to-dos <span class="muted" id="tc"></span></h2>
-<input type="text" id="tin" placeholder="Add a task and press Enter"><ul id="tl" style="margin-top:8px"></ul></div>
+<section id="watch"><div class="two">
+ <div><p class="eyebrow">Next 7 days</p><h2>Watch this week</h2><div class="card"><ul class="watch" id="wl"></ul></div></div>
+ <div id="todowrap"><p class="eyebrow">Yours</p><h2>To-dos</h2><div class="card todo"><input id="tin" placeholder="Add a task, press Enter"><ul id="tl"></ul></div></div>
+</div></section>
 
+<section id="glossary"><p class="eyebrow">Plain English</p><h2>Glossary <small>hover or tap any dotted term anywhere on the page</small></h2>
+ <details><summary>Show all terms</summary><dl class="gl" id="gl"></dl></details></section>
 
-</div>
-<div class="card wide" style="margin-top:18px"><h2>📖 Glossary <span class="muted">hover or tap any dotted term for its meaning</span></h2><dl class="gl" id="gl"></dl></div>
-<div class="card wide" style="margin-top:18px" id="jobcard"><h2>💼 Jobs matched to your profile <span class="muted">confirm each is still open</span></h2><table id="jobs"></table></div>
+<section id="jobs"><p class="eyebrow">Career</p><h2>Jobs matched to your profile <small>confirm each is still open</small></h2><div class="card scroll"><table id="jobt"></table></div></section>
+</main>
+<footer id="foot"></footer>
 <div id="tip" role="tooltip"></div>
-<p class="muted" style="text-align:center;margin-top:20px">Sources: FRED (EIA, World Bank, Federal Reserve), Lubes'n'Greases, linked news sites · live markets & headlines refresh every 15 minutes</p>
-</div>
+
 <script>
 var D=/*__DATA__*/null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function f(n,d){return n==null?"–":Number(n).toLocaleString("en-IN",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
-function sg(n,d){if(n==null)return"–";var c=n>0?"up":n<0?"down":"muted";return'<span class="'+c+'">'+(n>0?"+":"")+f(n,d)+'</span>';}
-function ord(n){var t=n%100,u=n%10;return n+((t>10&&t<14)?'th':u===1?'st':u===2?'nd':u===3?'rd':'th');}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function sg(n,d,suf){if(n==null)return'<span class="muted">–</span>';var c=n>0?"up":n<0?"down":"muted";return'<span class="'+c+'">'+(n>0?"+":"")+f(n,d)+(suf||"")+"</span>";}
+function ord(n){var t=n%100,u=n%10;return n+((t>10&&t<14)?"th":u===1?"st":u===2?"nd":u===3?"rd":"th");}
+var IST={timeZone:"Asia/Kolkata"};
+var NAME=Array.isArray(D.name)?D.name[Math.floor(Date.now()/864e5)%D.name.length]:D.name;
 
-// greeting title: a fixed string, or a list that rotates daily
-var NAME=Array.isArray(D.hl.name)?D.hl.name[Math.floor(Date.now()/864e5)%D.hl.name.length]:D.hl.name;
-function tick(){var d=new Date();
- document.getElementById("clk").textContent=d.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});
- document.getElementById("date").textContent=d.toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"});
- var h=+d.toLocaleString("en-US",{timeZone:"Asia/Kolkata",hour:"numeric",hour12:false});
- document.getElementById("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(NAME?", "+NAME:"")+" "+(h<17?"☀️":"🌙");}
-tick();setInterval(tick,1000);
+function tick(){var d=new Date();document.getElementById("clk").textContent=d.toLocaleTimeString("en-IN",Object.assign({hour:"2-digit",minute:"2-digit",hour12:true},IST))+" IST";}
+tick();setInterval(tick,30000);
+(function(){var d=new Date(),h=+d.toLocaleString("en-US",Object.assign({hour:"numeric",hour12:false},IST));
+ document.getElementById("date").textContent=d.toLocaleDateString("en-IN",Object.assign({weekday:"long",day:"numeric",month:"long",year:"numeric"},IST));
+ var g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+ document.getElementById("greet").innerHTML=g+(NAME?", <em>"+esc(NAME)+"</em>":"")+".";
+ var b=D.kpis[0];document.getElementById("meta").textContent="Energy, exploration to finished products. Prices to "+b.date+" · page built "+D.built+" · public data only";
+ document.getElementById("tldr").innerHTML=D.tldr.map(function(t){return"<li><span>"+esc(t)+"</span></li>";}).join("");})();
 
-// KPIs
-document.getElementById("kpis").innerHTML=D.kpis.map(function(k){var dp=k.unit==="₹/bbl"?0:(k.unit==="$/t"?1:2);
- var pos=k.hi>k.lo?Math.round((k.v-k.lo)/(k.hi-k.lo)*100):50;var monthly=/monthly/i.test(k.label);
- return'<div class="kpi" title="Source: '+k.src+'"><div class="l">'+k.label+' · '+k.unit+'</div><div class="v">'+f(k.v,dp)+'</div>'+
- '<div class="d">'+(monthly?"m/m ":"w/w ")+sg(monthly?k.p1:k.w1,dp)+' · YoY '+sg(k.y1,dp)+'</div>'+
- '<div class="rng"><i style="left:calc('+pos+'% - 1px)"></i></div><div class="muted">52w '+f(k.lo,dp)+'–'+f(k.hi,dp)+' · '+ord(k.pct)+' pctile · '+k.date+'</div></div>';}).join("");
-document.getElementById("tldr").innerHTML=D.hl.tldr.map(function(t,i){return"<li><b>"+(i+1)+".</b> "+t+"</li>";}).join("");
-document.getElementById("watch").innerHTML=D.hl.watch.map(function(w){if(typeof w==="string")return"<li>"+esc(w)+"</li>";
- return'<li><span class="wt">'+esc(w.t)+'</span> <a href="'+w.u+'" target="_blank" rel="noopener">Open ↗</a>'+(w.s?'<br><span class="src">'+esc(w.s)+"</span>":"")+"</li>";}).join("");
-
-// charts
-var cs=getComputedStyle(document.documentElement),tx=cs.getPropertyValue("--sub").trim(),gl=cs.getPropertyValue("--line").trim();
-if(window.Chart){Chart.defaults.color=tx;Chart.defaults.borderColor=gl;Chart.defaults.font.size=11;
- var o={interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{boxWidth:10}}},scales:{x:{ticks:{maxTicksLimit:8}}},spanGaps:true};
- function L(lab,data,col){return{label:lab,data:data,borderColor:col,pointRadius:0,borderWidth:1.7,tension:.2};}
- new Chart(c1,{type:"line",data:{labels:D.crude.dates,datasets:[L("Brent",D.crude.brent,"#ffb84d"),L("WTI",D.crude.wti,"#4c9aff")]},options:o});
- new Chart(c2,{type:"line",data:{labels:D.cracks.dates,datasets:[L("Diesel",D.cracks.diesel_crack,"#ff5c8a"),L("Gasoline",D.cracks.gasoline_crack,"#2ecc71"),L("Jet",D.cracks.jet_crack,"#a78bfa")]},options:o});
- new Chart(c3,{type:"line",data:{labels:D.gas.dates,datasets:[L("LNG Japan",D.gas.lng_japan,"#ffb84d"),L("EU gas",D.gas.gas_eu,"#4c9aff"),L("Henry Hub",D.gas.henry_hub,"#2ecc71")]},options:o});
-}else{["c1","c2","c3"].forEach(function(id){document.getElementById(id).outerHTML='<div class="muted">Chart needs internet (Chart.js).</div>';});}
-
-// base oils: latest per grade with change vs previous public point
-var g={};D.baseoil.forEach(function(r){(g[r.grade]=g[r.grade]||[]).push(r);});
-document.getElementById("bo").innerHTML="<tr><th>Grade</th><th>Low–High</th><th>Mid</th><th>Δ prev</th><th>Date</th></tr>"+Object.keys(g).map(function(k){
- var a=g[k].sort(function(x,y){return x.date<y.date?-1:1;}),r=a[a.length-1],p=a[a.length-2],mid=(+r.low + +r.high)/2,pm=p?(+p.low + +p.high)/2:null;
- return"<tr><td>"+k+"</td><td>"+f(r.low)+"–"+f(r.high)+"</td><td>"+f(mid)+"</td><td>"+(pm==null?"–":sg(mid-pm))+'</td><td><a href="'+r.source+'" target="_blank">'+r.date+" ↗</a></td></tr>";}).join("");
-
-// curated articles
-document.getElementById("nupd").textContent="curated by the agent · "+D.news.updated;
-document.getElementById("cur").innerHTML=Object.keys(D.news.sections).map(function(s){return'<div class="sec"><h3>'+s+'</h3><ul>'+
- D.news.sections[s].map(function(a){return'<li><a href="'+a.u+'" target="_blank">'+esc(a.t)+'</a><br><span class="src">'+esc(a.s)+' · '+a.d+'</span></li>';}).join("")+'</ul></div>';}).join("");
-
-// live markets
-var SYM=[["TVC:UKOIL","Brent"],["TVC:USOIL","WTI"],["NYMEX:NG1!","Henry Hub gas"],["ICEEUR:TFM1!","Dutch TTF gas"],["NYMEX:HO1!","ULSD / heating oil"],["FX_IDC:USDINR","USD/INR"],["NSE:ONGC","ONGC"],["NSE:IOC","Indian Oil"],["NSE:RELIANCE","Reliance"],["NSE:CASTROLIND","Castrol India"],["NSE:NTPC","NTPC"],["NSE:ADANIGREEN","Adani Green"]];
-var dark=!matchMedia("(prefers-color-scheme: light)").matches;
-SYM.forEach(function(s){var box=document.createElement("div");box.className="tradingview-widget-container";
+(function(){var dark=matchMedia("(prefers-color-scheme: dark)").matches,box=document.createElement("div");box.className="tradingview-widget-container";
  var w=document.createElement("div");w.className="tradingview-widget-container__widget";box.appendChild(w);
- var sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js";sc.async=true;
- sc.innerHTML=JSON.stringify({symbol:s[0],width:"100%",height:170,locale:"en",dateRange:"1M",colorTheme:dark?"dark":"light",isTransparent:true,autosize:false,largeChartUrl:""});
- box.appendChild(sc);document.getElementById("mk").appendChild(box);});
+ var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";s.async=true;
+ s.innerHTML=JSON.stringify({symbols:[{proName:"OANDA:BCOUSD",title:"Brent"},{proName:"FX_IDC:USDINR",title:"USD/INR"},{proName:"BSE:SENSEX",title:"Sensex"},
+  {proName:"BSE:ONGC",title:"ONGC"},{proName:"BSE:OIL",title:"Oil India"},{proName:"BSE:RELIANCE",title:"Reliance"},{proName:"BSE:IOC",title:"Indian Oil"},
+  {proName:"BSE:BPCL",title:"BPCL"},{proName:"BSE:HINDPETRO",title:"HPCL"},{proName:"BSE:MRPL",title:"MRPL"},{proName:"BSE:GAIL",title:"GAIL"},
+  {proName:"BSE:CASTROLIND",title:"Castrol India"},{proName:"BSE:GULFOILLUB",title:"Gulf Oil Lub"}],
+  showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:dark?"dark":"light",locale:"en"});
+ box.appendChild(s);document.getElementById("tape").appendChild(box);})();
 
-// live headlines
-function gn(q){return"https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:3d")+"&hl=en-IN&gl=IN&ceid=IN:en";}
-var FEEDS={"Crude & OPEC":gn('crude oil OR Brent OR OPEC'),"Gas & LNG":gn('LNG OR "natural gas" prices'),"Refining":gn('refinery OR "refining margins" OR diesel crack'),
-"Upstream":gn('oil discovery OR exploration OR upstream FID'),"India energy":gn('ONGC OR IOCL OR BPCL OR HPCL OR "petroleum ministry"'),
-"Power & renewables":gn('India solar OR renewable OR power demand'),"Base oils & lubes":gn('"base oil" OR lubricants OR "engine oil"')};
-var NEWS={},cur="All";
-function drawNews(){var keys=["All"].concat(Object.keys(FEEDS));
- document.getElementById("tabs").innerHTML=keys.map(function(k){return'<button class="'+(k===cur?"on":"")+'" data-k="'+k+'">'+k+'</button>';}).join("");
- var out=[];Object.keys(FEEDS).forEach(function(k){if(cur!=="All"&&cur!==k)return;(NEWS[k]||[]).slice(0,cur==="All"?3:15).forEach(function(n){
-  out.push('<li><span class="tag">'+k+'</span><a href="'+n.link+'" target="_blank">'+esc(n.title)+'</a> <span class="src">'+(n.pubDate||"").slice(0,10)+'</span></li>');});});
- document.getElementById("news").innerHTML=out.join("")||'<li class="muted">Live headlines need internet; try ↻ Refresh.</li>';}
-document.getElementById("tabs").addEventListener("click",function(e){var k=e.target.dataset.k;if(k){cur=k;drawNews();}});
-function news(){Object.keys(FEEDS).forEach(function(k){
- fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(FEEDS[k])).then(function(r){return r.json();}).then(function(j){NEWS[k]=j.items||[];drawNews();}).catch(drawNews);});}
-document.getElementById("rf").onclick=news;drawNews();news();setInterval(news,15*60*1000);
+function spark(a,up){var n=a.length;if(n<2)return"";var lo=Math.min.apply(null,a),hi=Math.max.apply(null,a),r=hi-lo||1,W=200,H=38;
+ var pts=a.map(function(v,i){return(i/(n-1)*W).toFixed(1)+","+(H-2-(v-lo)/r*(H-4)).toFixed(1);});
+ var col=up?"var(--up)":"var(--down)";
+ return'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><polyline fill="none" stroke="'+col+'" stroke-width="1.6" vector-effect="non-scaling-stroke" points="'+pts.join(" ")+'"/></svg>';}
+document.getElementById("kpis").innerHTML=D.kpis.map(function(k){
+ var b=k.pct>=90?'<span class="badge hot">'+ord(k.pct)+'</span>':k.pct<=10?'<span class="badge cold">'+ord(k.pct)+'</span>':'<span class="badge">'+ord(k.pct)+'</span>';
+ var trendUp=k.spark.length>1&&k.spark[k.spark.length-1]>=k.spark[0];
+ return'<div class="k" title="Source: '+esc(k.src)+'"><div class="l"><span>'+esc(k.label)+'</span>'+b+'</div>'+
+ '<div class="v num">'+f(k.v,k.dp)+'<small>'+esc(k.unit)+'</small></div>'+
+ '<div class="c num"><span>'+(k.monthly?"m/m ":"w/w ")+sg(k.chg,k.dp)+'</span><span>YoY '+sg(k.y1,k.dp)+'</span></div>'+spark(k.spark,trendUp)+
+ '<div class="p num"><span>52w '+f(k.lo,k.dp)+'–'+f(k.hi,k.dp)+'</span><span>'+k.date+'</span></div></div>';}).join("");
 
-// jobs
-if(D.jobs.length){document.getElementById("jobs").innerHTML="<tr><th>Fit</th><th>Role</th><th>Company</th><th>Location</th><th>Why</th></tr>"+
- D.jobs.map(function(j){return'<tr><td class="stars">'+"★".repeat(j.fit)+'</td><td style="text-align:left"><a href="'+j.url+'" target="_blank">'+esc(j.role)+' ↗</a></td><td style="text-align:left">'+esc(j.co)+'</td><td style="text-align:left">'+esc(j.loc)+'</td><td style="text-align:left" class="muted">'+esc(j.why)+'</td></tr>';}).join("");}
-else document.getElementById("jobcard").style.display="none";
+function rss(q,cb){var u="https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:3d")+"&hl=en-IN&gl=IN&ceid=IN:en";
+ fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u)).then(function(r){return r.json();}).then(function(j){cb(j.items||[]);}).catch(function(){cb([]);});}
 
-// to-dos
-var KEY="esb_todos";function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function save(t){localStorage.setItem(KEY,JSON.stringify(t));}
-function drawTodo(){var t=load();document.getElementById("tc").textContent=t.filter(function(x){return!x.d;}).length+" open";
- document.getElementById("tl").innerHTML=t.map(function(x,i){return'<li class="'+(x.d?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(x.d?"checked":"")+'><span>'+esc(x.s)+'</span><span class="x" data-del="'+i+'">✕</span></li>';}).join("")||'<li class="muted">Nothing yet. Add your first task.</li>';}
-document.getElementById("tin").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.value.trim()){var t=load();t.push({s:e.target.value.trim(),d:false});save(t);e.target.value="";drawTodo();}});
-document.getElementById("tl").addEventListener("click",function(e){var t=load();
- if(e.target.dataset.i!==undefined){t[e.target.dataset.i].d=e.target.checked;save(t);drawTodo();}
- if(e.target.dataset.del!==undefined){t.splice(e.target.dataset.del,1);save(t);drawTodo();}});
-drawTodo();
-// ---------- glossary tooltips (hover = preview, click/tap = pin) ----------
-(function(){
- var G={},keys=[];
- D.glossary.forEach(function(e,i){e.k.forEach(function(k){G[k]=i;keys.push(k);});});
- keys.sort(function(a,b){return b.length-a.length;});
+(function(){var L=D.lube;document.getElementById("lubenote").textContent="Listed players: Screener.in, "+(L.scoreboard[0].q||"")+" quarter vs a year ago (₹ crore)";
+ var rows=L.scoreboard.map(function(r){
+  if(r.listed){var g=(r.sales/r.sales_py-1)*100,pg=(r.pat/r.pat_py-1)*100;
+   return'<tr><td><a href="'+r.src+'" target="_blank" rel="noopener"><b>'+esc(r.co)+'</b> ↗</a><span class="sub">'+esc(r.move)+'</span></td>'+
+   '<td class="num">'+f(r.sales)+'<span class="sub" style="text-align:right">'+sg(g,0,"%")+' YoY</span></td>'+
+   '<td class="num">'+r.opm+'%<span class="sub" style="text-align:right">was '+r.opm_py+'%</span></td>'+
+   '<td class="num">'+f(r.pat)+'<span class="sub" style="text-align:right">'+sg(pg,0,"%")+' YoY</span></td>'+
+   '<td class="num">'+f(r.ttm)+'</td><td class="num">'+f(r.mcap)+'</td></tr>';}
+  return'<tr><td><a href="'+r.src+'" target="_blank" rel="noopener"><b>'+esc(r.co)+'</b> ↗</a><span class="sub">'+esc(r.move)+'</span></td><td colspan="5" class="muted" style="text-align:right">Not listed in India · no quarterly filing</td></tr>';});
+ document.getElementById("score").innerHTML='<tr><th>Company · latest marketing moves</th><th>Quarter sales</th><th>OPM</th><th>Net profit</th><th>TTM sales</th><th>Mkt cap</th></tr>'+rows.join("")+
+  '<tr><td colspan="6"><span class="sub">'+esc(L.note)+'</span></td></tr>';
+ var cur=L.articles.map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("");
+ var box=document.getElementById("lubenews");box.innerHTML=cur;
+ document.getElementById("lubeseg").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;
+  [].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});
+  if(k==="cur"){box.innerHTML=cur;}else{box.innerHTML='<li class="muted">Loading live headlines…</li>';
+   rss('Castrol OR "Gulf Oil" OR Motul OR "Shell Helix" OR "Mobil 1" OR Veedol OR SERVO lubricant OR "engine oil" India',function(items){
+    box.innerHTML=items.slice(0,15).map(function(n){return'<li><a href="'+n.link+'" target="_blank" rel="noopener"><span class="live">LIVE</span>'+esc(n.title)+'</a><span class="s">'+(n.pubDate||"").slice(0,10)+"</span></li>";}).join("")||'<li class="muted">Live headlines unavailable right now.</li>';});}});})();
+
+var CH=null,CS={crude:{d:D.crude,s:[["brent","Brent","#e8590c"],["wti","WTI","#3b82f6"]],n:"$/bbl · EIA daily spot via FRED"},
+ cracks:{d:D.cracks,s:[["diesel_crack","Diesel","#e8590c"],["gasoline_crack","Gasoline","#13804b"],["jet_crack","Jet","#8b5cf6"]],n:"Product price minus Brent, $/bbl · NYH ULSD & gasoline, USGC jet"},
+ gas:{d:D.gas,s:[["lng_japan","LNG Japan","#e8590c"],["gas_eu","EU gas","#3b82f6"],["henry_hub","Henry Hub","#13804b"]],n:"$/MMBtu · monthly averages (World Bank; Henry Hub from EIA daily)"}};
+function draw(k){var c=CS[k];document.getElementById("cnote").textContent=c.n;
+ if(!window.Chart){document.querySelector(".chartbox").innerHTML='<div class="muted" style="padding-top:120px;text-align:center">Charts need an internet connection.</div>';return;}
+ var cs=getComputedStyle(document.documentElement);Chart.defaults.color=cs.getPropertyValue("--muted").trim();Chart.defaults.borderColor=cs.getPropertyValue("--line").trim();Chart.defaults.font.family="Inter,-apple-system,sans-serif";
+ if(CH)CH.destroy();
+ CH=new Chart(document.getElementById("chart"),{type:"line",data:{labels:c.d.dates,datasets:c.s.map(function(s){return{label:s[1],data:c.d[s[0]],borderColor:s[2],backgroundColor:s[2],pointRadius:0,borderWidth:1.8,tension:.25,spanGaps:true};})},
+  options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"top",align:"end",labels:{boxWidth:8,boxHeight:8,usePointStyle:true}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:7}},y:{grid:{color:cs.getPropertyValue("--line").trim()}}}}});}
+document.getElementById("cseg").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;[].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});draw(k);});
+draw("crude");
+
+(function(){var g={};D.baseoil.forEach(function(r){(g[r.grade]=g[r.grade]||[]).push(r);});
+ document.getElementById("bo").innerHTML="<tr><th>Grade</th><th>Range</th><th>Mid</th><th>vs previous</th><th>Assessed</th></tr>"+Object.keys(g).map(function(k){
+  var a=g[k].sort(function(x,y){return x.date<y.date?-1:1;}),r=a[a.length-1],p=a[a.length-2],mid=(+r.low + +r.high)/2,pm=p?(+p.low + +p.high)/2:null;
+  return"<tr><td>"+esc(k)+'</td><td class="num">'+f(r.low)+"–"+f(r.high)+'</td><td class="num"><b>'+f(mid)+'</b></td><td class="num">'+(pm==null?"–":sg(mid-pm))+'</td><td><a href="'+r.source+'" target="_blank" rel="noopener">'+r.date+" ↗</a></td></tr>";}).join("");})();
+
+var Q={"Crude & OPEC":'crude oil OR Brent OR OPEC',"Gas & LNG":'LNG OR "natural gas" prices',"Refining & products":'refinery OR "refining margins" OR diesel',
+"Upstream & exploration":'oil discovery OR exploration OR upstream FID',"India energy":'ONGC OR IOCL OR BPCL OR HPCL OR "petroleum ministry"',
+"Power & renewables":'India solar OR renewable OR power demand',"Base oils & lubricants":'"base oil" OR lubricants'};
+(function(){var S=D.news.sections,keys=Object.keys(S),cur=keys[0],live={};
+ document.getElementById("nupd").textContent="curated "+D.news.updated+" · plus live headlines";
+ var seg=document.getElementById("nseg");seg.innerHTML=keys.map(function(k,i){return'<button class="'+(i?"":"on")+'" data-k="'+esc(k)+'">'+esc(k)+"</button>";}).join("");
+ function render(){var L=document.getElementById("nlist"),h=S[cur].map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("");
+  var lv=(live[cur]||[]).slice(0,6).map(function(n){return'<li><a href="'+n.link+'" target="_blank" rel="noopener"><span class="live">LIVE</span>'+esc(n.title)+'</a><span class="s">'+(n.pubDate||"").slice(0,10)+"</span></li>";}).join("");
+  L.innerHTML=h+lv;}
+ seg.addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;cur=k;[].forEach.call(seg.children,function(b){b.classList.toggle("on",b.dataset.k===k);});render();
+  if(!live[k]&&Q[k])rss(Q[k],function(it){live[k]=it;if(cur===k)render();});});
+ render();rss(Q[cur],function(it){live[cur]=it;render();});})();
+
+document.getElementById("wl").innerHTML=D.watch.map(function(w){if(typeof w==="string")return"<li><span>"+esc(w)+"</span></li>";
+ return"<li><span>"+esc(w.t)+(w.s?'<br><span class="muted" style="font-size:12.5px">'+esc(w.s)+"</span>":"")+'</span><a href="'+w.u+'" target="_blank" rel="noopener">Open ↗</a></li>';}).join("");
+
+if(D.public){document.getElementById("todowrap").style.display="none";document.querySelector("#watch .two").style.gridTemplateColumns="1fr";}
+else{var KEY="esb_todos";function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}function save(t){localStorage.setItem(KEY,JSON.stringify(t));}
+ function drawTodo(){var t=load();document.getElementById("tl").innerHTML=t.map(function(x,i){return'<li class="'+(x.d?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(x.d?"checked":"")+' style="width:auto"><span>'+esc(x.s)+'</span><span class="x" data-del="'+i+'">✕</span></li>';}).join("")||'<li class="muted">Nothing yet.</li>';}
+ document.getElementById("tin").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.value.trim()){var t=load();t.push({s:e.target.value.trim(),d:false});save(t);e.target.value="";drawTodo();}});
+ document.getElementById("tl").addEventListener("click",function(e){var t=load();if(e.target.dataset.i!==undefined){t[e.target.dataset.i].d=e.target.checked;save(t);drawTodo();}if(e.target.dataset.del!==undefined){t.splice(e.target.dataset.del,1);save(t);drawTodo();}});drawTodo();}
+
+if(D.jobs.length){document.getElementById("jobt").innerHTML="<tr><th>Fit</th><th>Role</th><th>Company</th><th>Location</th><th>Why</th></tr>"+D.jobs.map(function(j){
+ return'<tr><td class="stars">'+"★".repeat(j.fit)+'</td><td style="text-align:left"><a href="'+j.url+'" target="_blank" rel="noopener">'+esc(j.role)+' ↗</a></td><td style="text-align:left">'+esc(j.co)+'</td><td style="text-align:left">'+esc(j.loc)+'</td><td style="text-align:left" class="muted">'+esc(j.why)+"</td></tr>";}).join("");}
+else{document.getElementById("jobs").remove();document.getElementById("navjobs").remove();}
+
+document.getElementById("foot").innerHTML="Sources: FRED (EIA, World Bank, Federal Reserve) · Screener.in · Lubes'n'Greases · linked publishers · TradingView. Built "+esc(D.built)+". Not investment advice.";
+
+(function(){var G={},keys=[];D.glossary.forEach(function(e,i){e.k.forEach(function(k){G[k]=i;keys.push(k);});});keys.sort(function(a,b){return b.length-a.length;});
  var rx=new RegExp("(?<![A-Za-z0-9])("+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");}).join("|")+")(?![A-Za-z0-9])","g");
- function mark(root){if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-   var p=n.parentNode;if(!p||p.closest(".term,a,script,style,button,input,canvas,#tip,.gl"))return NodeFilter.FILTER_REJECT;
-   rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),list=[];
+ function mark(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||p.closest(".term,a,script,style,button,input,canvas,#tip,.gl,svg"))return NodeFilter.FILTER_REJECT;rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),list=[];
   while(w.nextNode())list.push(w.currentNode);
-  list.forEach(function(n){var frag=document.createDocumentFragment(),t=n.nodeValue,last=0,m;rx.lastIndex=0;
-   while((m=rx.exec(t))){frag.appendChild(document.createTextNode(t.slice(last,m.index)));
-    var sp=document.createElement("span");sp.className="term";sp.tabIndex=0;sp.dataset.g=G[m[1]];sp.textContent=m[1];frag.appendChild(sp);last=m.index+m[1].length;}
-   frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n);});}
- window.markTerms=mark;
- [".kpis","#tldr","#watch","#bo",".card h2",".hero .muted"].forEach(function(sel){document.querySelectorAll(sel).forEach(mark);});
- // glossary list
+  list.forEach(function(n){var fr=document.createDocumentFragment(),t=n.nodeValue,last=0,m;rx.lastIndex=0;while((m=rx.exec(t))){fr.appendChild(document.createTextNode(t.slice(last,m.index)));var s=document.createElement("span");s.className="term";s.tabIndex=0;s.dataset.g=G[m[1]];s.textContent=m[1];fr.appendChild(s);last=m.index+m[1].length;}fr.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(fr,n);});}
+ ["#tldr","#kpis","#score","#bo","#wl","h2","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
  document.getElementById("gl").innerHTML=D.glossary.slice().sort(function(a,b){return a.t.localeCompare(b.t);}).map(function(e){return"<div><dt>"+esc(e.t)+"</dt><dd>"+esc(e.d)+"</dd></div>";}).join("");
- var tip=document.getElementById("tip"),pinned=null;
- function show(el){var e=D.glossary[+el.dataset.g];tip.innerHTML="<b>"+esc(e.t)+"</b>"+esc(e.d)+'<div class="hint">'+(pinned?"Click again or press Esc to close":"Click to pin")+"</div>";
-  tip.style.display="block";var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
-  var x=Math.min(Math.max(8,r.left),innerWidth-tw-8),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+"px";tip.style.top=Math.max(8,y)+"px";}
- function hide(){tip.style.display="none";if(pinned){pinned.classList.remove("pin");pinned=null;}}
- document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!pinned)show(t);});
- document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!pinned)tip.style.display="none";});
- document.addEventListener("focusin",function(e){if(e.target.classList&&e.target.classList.contains("term")&&!pinned)show(e.target);});
- document.addEventListener("focusout",function(e){if(e.target.classList&&e.target.classList.contains("term")&&!pinned)tip.style.display="none";});
- document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".term");
-  if(t){e.preventDefault();if(pinned===t){hide();return;}if(pinned)pinned.classList.remove("pin");pinned=t;t.classList.add("pin");show(t);return;}
-  if(pinned&&!e.target.closest("#tip"))hide();});
- document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("term")){e.preventDefault();e.target.click();}});
- addEventListener("scroll",function(){if(!pinned)tip.style.display="none";else show(pinned);},{passive:true});
-})();
+ var tip=document.getElementById("tip"),pin=null;
+ function show(el){var e=D.glossary[+el.dataset.g];tip.innerHTML="<b>"+esc(e.t)+"</b>"+esc(e.d)+'<div class="h">'+(pin?"Tap again or Esc to close":"Click to pin")+"</div>";tip.style.display="block";
+  var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,x=Math.min(Math.max(8,r.left),innerWidth-tw-8),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+"px";tip.style.top=Math.max(8,y)+"px";}
+ function hide(){tip.style.display="none";if(pin){pin.classList.remove("pin");pin=null;}}
+ document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!pin)show(t);});
+ document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!pin)tip.style.display="none";});
+ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".term");if(t){e.preventDefault();if(pin===t){hide();return;}if(pin)pin.classList.remove("pin");pin=t;t.classList.add("pin");show(t);return;}if(pin&&!e.target.closest("#tip"))hide();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("term")){e.preventDefault();e.target.click();}});
+ addEventListener("scroll",function(){if(pin)show(pin);else tip.style.display="none";},{passive:true});})();
+
+(function(){var secs=[].slice.call(document.querySelectorAll("main section"));
+ if(!("IntersectionObserver" in window)){secs.forEach(function(s){s.classList.add("seen");});return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("seen");});},{threshold:.08});secs.forEach(function(s){io.observe(s);});
+ var links=[].slice.call(document.querySelectorAll("#nav a"));
+ addEventListener("scroll",function(){var y=scrollY+130,cur=null;secs.forEach(function(s){if(s.id&&s.offsetTop<=y)cur=s.id;});links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur);});},{passive:true});})();
 </script></body></html>
