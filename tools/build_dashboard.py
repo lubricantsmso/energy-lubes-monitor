@@ -1,6 +1,7 @@
 """Build dashboard.html (energy-sector briefer) from public data.
 Run: .venv/bin/python tools/fetch_public_data.py && .venv/bin/python tools/build_dashboard.py"""
-import json, csv, pathlib, pandas as pd
+import json, csv, sys, pathlib, pandas as pd
+PUBLIC = "--public" in sys.argv  # shareable build: no jobs, generic greeting -> docs/index.html
 R = pathlib.Path(__file__).resolve().parent.parent
 d = pd.read_csv(R/"data/market.csv", parse_dates=["date"]).set_index("date").sort_index()
 m = pd.read_csv(R/"data/monthly.csv", parse_dates=["date"]).set_index("date").sort_index()
@@ -35,7 +36,9 @@ bo = list(csv.DictReader(open(R/"data/base_oil_public.csv")))
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo,
             news=json.load(open(R/"data/news.json")), hl=json.load(open(R/"config/highlights.json")),
             glossary=json.load(open(R/"data/glossary.json")),
-            jobs=json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else [])
+            jobs=[] if PUBLIC else (json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else []))
+if PUBLIC: data["hl"] = {**data["hl"], "name": ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]}
 html = open(R/"tools/templates/dashboard.html").read().replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False))
-open(R/"dashboard.html","w").write(html)
+out = R/"docs/index.html" if PUBLIC else R/"dashboard.html"
+out.parent.mkdir(exist_ok=True); open(out,"w").write(html)
 print(json.dumps(K, indent=0, ensure_ascii=False))
