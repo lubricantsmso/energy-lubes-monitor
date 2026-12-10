@@ -56,7 +56,8 @@ hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json")
 TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            news=json.load(open(R/"data/news.json")), lube=json.load(open(R/"data/lube_market.json")), glossary=json.load(open(R/"data/glossary.json")),
+            news=json.load(open(R/"data/news.json")), lube=json.load(open(R/"data/lube_market.json")),
+            live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=hl.get("watch") or json.load(open(R/"data/watch.json")),
             jobs=[] if PUBLIC else (json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else []))

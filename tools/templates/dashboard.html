@@ -93,7 +93,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 24px 50px;color:var(--muted);
 
 <section id="lubes"><p class="eyebrow">India retail lubricants</p><h2>Lube market <small id="lubenote"></small></h2>
  <div class="card scroll"><table id="score"></table></div>
- <div class="card" style="margin-top:20px"><div class="seg" id="lubeseg"><button class="on" data-k="cur">Curated</button><button data-k="live">Live</button></div><ul class="news" id="lubenews"></ul></div>
+ <div class="card" style="margin-top:20px"><div class="seg" id="lubeseg"><button class="on" data-k="cur">Curated</button><button data-k="live">Latest headlines</button></div><ul class="news" id="lubenews"></ul></div>
 </section>
 
 <section id="charts"><p class="eyebrow">Trends</p><h2>Charts</h2>
@@ -162,8 +162,8 @@ document.getElementById("kpis").innerHTML=D.kpis.map(function(k){
  '<div class="c num"><span>'+(k.monthly?"m/m ":"w/w ")+sg(k.chg,k.dp)+'</span><span>YoY '+sg(k.y1,k.dp)+'</span></div>'+spark(k.spark,trendUp)+
  '<div class="p num"><span>52w '+f(k.lo,k.dp)+'–'+f(k.hi,k.dp)+'</span><span>'+k.date+'</span></div></div>';}).join("");
 
-function rss(q,cb){var u="https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:3d")+"&hl=en-IN&gl=IN&ceid=IN:en";
- fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u)).then(function(r){return r.json();}).then(function(j){cb(j.items||[]);}).catch(function(){cb([]);});}
+function liveItems(k){return (D.live&&D.live[k])||[];}
+function liveLi(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener"><span class="live">LATEST</span>'+esc(n.t)+'</a><span class="s">'+esc(n.s)+" · "+esc(n.d)+"</span></li>";}
 
 (function(){var L=D.lube;document.getElementById("lubenote").textContent="Listed players: Screener.in, "+(L.scoreboard[0].q||"")+" quarter vs a year ago (₹ crore)";
  var rows=L.scoreboard.map(function(r){
@@ -180,9 +180,7 @@ function rss(q,cb){var u="https://news.google.com/rss/search?q="+encodeURICompon
  var box=document.getElementById("lubenews");box.innerHTML=cur;
  document.getElementById("lubeseg").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;
   [].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});
-  if(k==="cur"){box.innerHTML=cur;}else{box.innerHTML='<li class="muted">Loading live headlines…</li>';
-   rss('Castrol OR "Gulf Oil" OR Motul OR "Shell Helix" OR "Mobil 1" OR Veedol OR SERVO lubricant OR "engine oil" India',function(items){
-    box.innerHTML=items.slice(0,15).map(function(n){return'<li><a href="'+n.link+'" target="_blank" rel="noopener"><span class="live">LIVE</span>'+esc(n.title)+'</a><span class="s">'+(n.pubDate||"").slice(0,10)+"</span></li>";}).join("")||'<li class="muted">Live headlines unavailable right now.</li>';});}});})();
+  if(k==="cur"){box.innerHTML=cur;}else{box.innerHTML=liveItems("Lube market").slice(0,12).map(liveLi).join("")||'<li class="muted">No recent headlines.</li>';}});})();
 
 var CH=null,CS={crude:{d:D.crude,s:[["brent","Brent","#e8590c"],["wti","WTI","#3b82f6"]],n:"$/bbl · EIA daily spot via FRED"},
  cracks:{d:D.cracks,s:[["diesel_crack","Diesel","#e8590c"],["gasoline_crack","Gasoline","#13804b"],["jet_crack","Jet","#8b5cf6"]],n:"Product price minus Brent, $/bbl · NYH ULSD & gasoline, USGC jet"},
@@ -201,18 +199,15 @@ draw("crude");
   var a=g[k].sort(function(x,y){return x.date<y.date?-1:1;}),r=a[a.length-1],p=a[a.length-2],mid=(+r.low + +r.high)/2,pm=p?(+p.low + +p.high)/2:null;
   return"<tr><td>"+esc(k)+'</td><td class="num">'+f(r.low)+"–"+f(r.high)+'</td><td class="num"><b>'+f(mid)+'</b></td><td class="num">'+(pm==null?"–":sg(mid-pm))+'</td><td><a href="'+r.source+'" target="_blank" rel="noopener">'+r.date+" ↗</a></td></tr>";}).join("");})();
 
-var Q={"Crude & OPEC":'crude oil OR Brent OR OPEC',"Gas & LNG":'LNG OR "natural gas" prices',"Refining & products":'refinery OR "refining margins" OR diesel',
-"Upstream & exploration":'oil discovery OR exploration OR upstream FID',"India energy":'ONGC OR IOCL OR BPCL OR HPCL OR "petroleum ministry"',
-"Power & renewables":'India solar OR renewable OR power demand',"Base oils & lubricants":'"base oil" OR lubricants'};
-(function(){var S=D.news.sections,keys=Object.keys(S),cur=keys[0],live={};
- document.getElementById("nupd").textContent="curated "+D.news.updated+" · plus live headlines";
+(function(){var S=D.news.sections,keys=Object.keys(S),cur=keys[0];
+ document.getElementById("nupd").textContent="curated "+D.news.updated+" · latest headlines refreshed daily";
  var seg=document.getElementById("nseg");seg.innerHTML=keys.map(function(k,i){return'<button class="'+(i?"":"on")+'" data-k="'+esc(k)+'">'+esc(k)+"</button>";}).join("");
  function render(){var L=document.getElementById("nlist"),h=S[cur].map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("");
-  var lv=(live[cur]||[]).slice(0,6).map(function(n){return'<li><a href="'+n.link+'" target="_blank" rel="noopener"><span class="live">LIVE</span>'+esc(n.title)+'</a><span class="s">'+(n.pubDate||"").slice(0,10)+"</span></li>";}).join("");
+  var lv=liveItems(cur).slice(0,6).map(liveLi).join("");
   L.innerHTML=h+lv;}
  seg.addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;cur=k;[].forEach.call(seg.children,function(b){b.classList.toggle("on",b.dataset.k===k);});render();
-  if(!live[k]&&Q[k])rss(Q[k],function(it){live[k]=it;if(cur===k)render();});});
- render();rss(Q[cur],function(it){live[cur]=it;render();});})();
+});
+ render();})();
 
 document.getElementById("wl").innerHTML=D.watch.map(function(w){if(typeof w==="string")return"<li><span>"+esc(w)+"</span></li>";
  return"<li><span>"+esc(w.t)+(w.s?'<br><span class="muted" style="font-size:12.5px">'+esc(w.s)+"</span>":"")+'</span><a href="'+w.u+'" target="_blank" rel="noopener">Open ↗</a></li>';}).join("");
