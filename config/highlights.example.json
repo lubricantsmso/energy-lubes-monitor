@@ -7,6 +7,10 @@
   "…"
  ],
  "watch": [
-  "…"
+  {
+   "t": "Example item",
+   "u": "https://agsi.gie.eu/",
+   "s": "source"
+  }
  ]
 }

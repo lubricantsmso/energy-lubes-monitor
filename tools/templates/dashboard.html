@@ -95,7 +95,8 @@ document.getElementById("kpis").innerHTML=D.kpis.map(function(k){var dp=k.unit==
  '<div class="d">'+(monthly?"m/m ":"w/w ")+sg(monthly?k.p1:k.w1,dp)+' · YoY '+sg(k.y1,dp)+'</div>'+
  '<div class="rng"><i style="left:calc('+pos+'% - 1px)"></i></div><div class="muted">52w '+f(k.lo,dp)+'–'+f(k.hi,dp)+' · '+ord(k.pct)+' pctile · '+k.date+'</div></div>';}).join("");
 document.getElementById("tldr").innerHTML=D.hl.tldr.map(function(t,i){return"<li><b>"+(i+1)+".</b> "+t+"</li>";}).join("");
-document.getElementById("watch").innerHTML=D.hl.watch.map(function(w){return"<li>"+w+"</li>";}).join("");
+document.getElementById("watch").innerHTML=D.hl.watch.map(function(w){if(typeof w==="string")return"<li>"+esc(w)+"</li>";
+ return'<li><span class="wt">'+esc(w.t)+'</span> <a href="'+w.u+'" target="_blank" rel="noopener">Open ↗</a>'+(w.s?'<br><span class="src">'+esc(w.s)+"</span>":"")+"</li>";}).join("");
 
 // charts
 var cs=getComputedStyle(document.documentElement),tx=cs.getPropertyValue("--sub").trim(),gl=cs.getPropertyValue("--line").trim();
