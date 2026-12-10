@@ -1,0 +1,38 @@
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 00:30 UTC = 06:00 IST, every day
+  workflow_dispatch:        # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install pandas certifi
+      - name: Fetch public market data (FRED)
+        run: python tools/fetch_public_data.py
+      - name: Fetch latest headlines (Google News RSS)
+        run: python tools/fetch_news.py
+      - name: Build shareable page
+        run: python tools/build_dashboard.py --public
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.csv data/monthly.csv data/live_news.json docs/index.html
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
+          git push
