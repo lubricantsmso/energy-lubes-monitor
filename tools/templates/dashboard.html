@@ -1,128 +1,116 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Energy & Lubricants Desk</title>
+<title>Energy Sector Briefer</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{--bg:#0f1220;--card:#181c2e;--line:#272c45;--text:#e9ecf5;--sub:#9aa3bd;--acc:#ffb84d;--up:#2ecc71;--down:#ff5c5c;}
 @media (prefers-color-scheme: light){:root{--bg:#f4f5fa;--card:#fff;--line:#e3e6ef;--text:#1b1f2e;--sub:#5d6680;--acc:#e08a00;--up:#14894a;--down:#d63a3a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:28px}
+.wrap{max-width:1260px;margin:0 auto;padding:28px}
 .hero{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:22px}
 h1{margin:0;font-size:30px}.sub{color:var(--sub);margin-top:6px}
 .clock{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
 .card h2{margin:0 0 12px;font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.wide{grid-column:1/-1}.muted{color:var(--sub);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.wide{grid-column:1/-1}.muted{color:var(--sub);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
 .kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi .l{font-size:12px;color:var(--sub)}.kpi .v{font-size:24px;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--sub);min-height:30px}.kpi .v{font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
 .kpi .d{font-size:12px}.up{color:var(--up)}.down{color:var(--down)}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
-.pill.hot{color:#000;background:var(--acc);border-color:var(--acc)}
+.rng{height:5px;border-radius:3px;background:var(--line);position:relative;margin:8px 0 4px}.rng i{position:absolute;top:-3px;width:3px;height:11px;border-radius:2px;background:var(--acc)}
 ul{margin:0;padding-left:0;list-style:none}li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}li:last-child{border:0}
 a{color:var(--text);text-decoration:none}a:hover{color:var(--acc)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tabs button,.btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:13px}
 .tabs button.on{background:var(--acc);color:#000;border-color:var(--acc)}
 .tag{font-size:11px;font-weight:700;color:var(--acc);margin-right:6px}
+.src{color:var(--sub);font-size:12px;white-space:nowrap}
 .mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--sub);font-weight:600}
 td:first-child,th:first-child{text-align:left}
-.bar{height:6px;border-radius:3px;background:var(--line);position:relative;min-width:60px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--acc)}
 .todo input[type=text]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)}
 .todo li{display:flex;gap:8px;align-items:center}.todo li.done span{text-decoration:line-through;color:var(--sub)}
 .todo .x{margin-left:auto;cursor:pointer;color:var(--sub)}
 .stars{color:var(--acc);letter-spacing:1px}
-canvas{max-height:280px}
+canvas{max-height:270px}
+.cols{columns:2 420px;column-gap:24px}.sec{break-inside:avoid;margin-bottom:14px}.sec h3{font-size:13px;margin:6px 0 2px;color:var(--acc)}
 </style></head><body><div class="wrap">
-<div class="hero"><div><h1 id="greet">Good morning ☀️</h1><div class="sub" id="date"></div><div class="muted" id="asof"></div></div>
+<div class="hero"><div><h1 id="greet">Good morning ☀️</h1><div class="sub" id="date"></div><div class="muted">Energy sector briefer: exploration to finished products · public data only</div></div>
 <div><div class="clock" id="clk">--:--</div><div class="muted" style="text-align:right">India Standard Time</div></div></div>
 <div class="grid">
 
-<div class="card wide"><h2>🛢️ Base oil key numbers <span class="pill">ICIS · internal use</span></h2><div class="kpis" id="kpis"></div></div>
+<div class="card wide"><h2>📊 Key numbers <span class="muted">marker = position in 52-week range · pctile = vs history since 2014</span></h2><div class="kpis" id="kpis"></div></div>
 
 <div class="card wide"><h2>⚡ Today's TL;DR</h2><ul id="tldr"></ul></div>
 
-<div class="card"><h2>📈 Asia base oil prices <span class="muted">USD/t FOB Asia</span></h2><canvas id="c1"></canvas></div>
-<div class="card"><h2>🔥 Gr III premium over SN150 <span class="muted">USD/t since 2014</span></h2><canvas id="c2"></canvas></div>
+<div class="card"><h2>🛢️ Crude <span class="muted">$/bbl · EIA spot via FRED</span></h2><canvas id="c1"></canvas></div>
+<div class="card"><h2>🏭 Refining cracks vs Brent <span class="muted">$/bbl</span></h2><canvas id="c2"></canvas></div>
+<div class="card"><h2>🔥 Gas & LNG <span class="muted">$/MMBtu · monthly</span></h2><canvas id="c3"></canvas></div>
+<div class="card"><h2>🧴 Base oils (Asia) <span class="muted">USD/t FOB · latest public</span></h2><table id="bo"></table>
+<div class="muted" style="margin-top:8px">Public weekly assessments (Lubes'n'Greases). Public data lags paid services by weeks; the date column shows how old each figure is.</div></div>
 
-<div class="card"><h2>🇮🇳 Import parity vs posted <span class="muted">₹/L pre-GST</span></h2><table id="par"></table>
-<div class="muted" style="margin-top:8px">Landed = CFR India + insurance + BCD/SWS + port, at RBI FX. Assumptions in config/landed_cost.yaml.</div></div>
+<div class="card wide"><h2>💹 Live markets <span class="muted">TradingView</span></h2><div class="mk" id="mk"></div></div>
 
-<div class="card"><h2>📊 Grade scoreboard <span class="muted">percentile vs history</span></h2><table id="sb"></table></div>
+<div class="card wide"><h2>🗞️ This week's articles <span class="muted" id="nupd"></span></h2><div class="cols" id="cur"></div></div>
 
-<div class="card wide"><h2>💹 Markets <span class="muted">live · TradingView</span></h2><div class="mk" id="mk"></div></div>
+<div class="card wide"><h2>📰 Live headlines <button class="btn" id="rf">↻ Refresh</button></h2><div class="tabs" id="tabs"></div><ul id="news"><li class="muted">Loading headlines…</li></ul></div>
 
-<div class="card wide"><h2>📰 Energy & lubes news <button class="btn" id="rf">↻ Refresh</button></h2><div class="tabs" id="tabs"></div><ul id="news"><li class="muted">Loading headlines…</li></ul></div>
-
-<div class="card"><h2>🎯 Recommended actions</h2><ul id="act"></ul></div>
 <div class="card"><h2>👀 Watch this week</h2><ul id="watch"></ul></div>
-
-<div class="card wide"><h2>💼 Jobs matched to your profile <span class="muted">QC + lube sales · confirm each is open</span></h2><table id="jobs"></table></div>
-
 <div class="card todo"><h2>✅ Today's to-dos <span class="muted" id="tc"></span></h2>
 <input type="text" id="tin" placeholder="Add a task and press Enter"><ul id="tl" style="margin-top:8px"></ul></div>
 
-<div class="card"><h2>📂 Agent files</h2><ul>
-<li><a href="reports/brief-2026-12-10-v2.md">Latest full brief (v2)</a></li>
-<li><a href="AGENT.md">Agent instructions & quality bar</a></li>
-<li><a href="config/watchlist.yaml">Watchlist (competitors, sources)</a></li>
-<li><a href="config/landed_cost.yaml">Landed-cost assumptions</a></li></ul></div>
+<div class="card wide" id="jobcard"><h2>💼 Jobs matched to your profile <span class="muted">confirm each is still open</span></h2><table id="jobs"></table></div>
 </div>
-<p class="muted" style="text-align:center;margin-top:20px">Prices from your ICIS files (internal use only) · markets & news live, refresh every 15 minutes</p>
+<p class="muted" style="text-align:center;margin-top:20px">Sources: FRED (EIA, World Bank, Federal Reserve), Lubes'n'Greases, linked news sites · live markets & headlines refresh every 15 minutes</p>
 </div>
 <script>
 var D=/*__DATA__*/null;
-var M=D.metrics,S=M.stats;
-function f(n,d){return n==null?"–":Number(n).toLocaleString("en-IN",{maximumFractionDigits:d||0});}
-function sg(n,p){if(n==null)return"–";var c=n>0?"up":n<0?"down":"muted";return'<span class="'+c+'">'+(n>0?"+":"")+f(n)+(p||"")+'</span>';}
+function f(n,d){return n==null?"–":Number(n).toLocaleString("en-IN",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function sg(n,d){if(n==null)return"–";var c=n>0?"up":n<0?"down":"muted";return'<span class="'+c+'">'+(n>0?"+":"")+f(n,d)+'</span>';}
+function ord(n){var t=n%100,u=n%10;return n+((t>10&&t<14)?'th':u===1?'st':u===2?'nd':u===3?'rd':'th');}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
-// clock
 function tick(){var d=new Date();
  document.getElementById("clk").textContent=d.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});
  document.getElementById("date").textContent=d.toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"});
  var h=+d.toLocaleString("en-US",{timeZone:"Asia/Kolkata",hour:"numeric",hour12:false});
  document.getElementById("greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(D.hl.name?", "+D.hl.name:"")+" "+(h<17?"☀️":"🌙");}
 tick();setInterval(tick,1000);
-document.getElementById("asof").textContent="Base oil data as of "+M.as_of+" · USD/INR "+M.fx;
 
 // KPIs
-var K=[["SN150","Gr I SN150"],["H150","Gr II 150N"],["G3_4cSt","Gr III 4cSt"],["G3_6cSt","Gr III 6cSt"]];
-var kh=K.map(function(k){var s=S[k[0]];return'<div class="kpi"><div class="l">'+k[1]+' · $/t</div><div class="v">'+f(s.last)+'</div><div class="d">w/w '+sg(s.wow)+' · YoY '+sg(s.yoy)+'</div><div class="d" style="margin-top:4px"><span class="pill'+(s.pctile>=95?' hot':'')+'">'+s.pctile+'th pctile</span></div></div>';});
-var pr=M.spreads.G3_4cSt_minus_SN150;
-kh.push('<div class="kpi"><div class="l">Gr III premium over SN150</div><div class="v">$'+f(pr.last)+'</div><div class="d">'+(pr.last/pr.baseline_avg).toFixed(1)+'× pre-war avg ($'+f(pr.baseline_avg)+')</div></div>');
-var gp=M.parity.H150;kh.push('<div class="kpi"><div class="l">Gr II 150N: domestic vs import</div><div class="v">₹'+f(-gp.gap_inr_l,1)+'/L</div><div class="d">domestic cheaper (₹'+gp.posted_inr_l+' vs ₹'+gp.landed_inr_l+')</div></div>');
-document.getElementById("kpis").innerHTML=kh.join("");
+document.getElementById("kpis").innerHTML=D.kpis.map(function(k){var dp=k.unit==="₹/bbl"?0:(k.unit==="$/t"?1:2);
+ var pos=k.hi>k.lo?Math.round((k.v-k.lo)/(k.hi-k.lo)*100):50;var monthly=/monthly/i.test(k.label);
+ return'<div class="kpi" title="Source: '+k.src+'"><div class="l">'+k.label+' · '+k.unit+'</div><div class="v">'+f(k.v,dp)+'</div>'+
+ '<div class="d">'+(monthly?"m/m ":"w/w ")+sg(monthly?k.p1:k.w1,dp)+' · YoY '+sg(k.y1,dp)+'</div>'+
+ '<div class="rng"><i style="left:calc('+pos+'% - 1px)"></i></div><div class="muted">52w '+f(k.lo,dp)+'–'+f(k.hi,dp)+' · '+ord(k.pct)+' pctile · '+k.date+'</div></div>';}).join("");
 document.getElementById("tldr").innerHTML=D.hl.tldr.map(function(t,i){return"<li><b>"+(i+1)+".</b> "+t+"</li>";}).join("");
+document.getElementById("watch").innerHTML=D.hl.watch.map(function(w){return"<li>"+w+"</li>";}).join("");
 
 // charts
 var cs=getComputedStyle(document.documentElement),tx=cs.getPropertyValue("--sub").trim(),gl=cs.getPropertyValue("--line").trim();
-Chart.defaults.color=tx;Chart.defaults.borderColor=gl;Chart.defaults.font.size=11;
-var pal=["#4c9aff","#ff5c8a","#2ecc71","#a78bfa","#ffb84d"];
-new Chart(document.getElementById("c1"),{type:"line",data:{labels:D.series.dates,datasets:Object.keys(D.series.lines).map(function(k,i){return{label:k,data:D.series.lines[k],borderColor:pal[i],pointRadius:0,borderWidth:1.8,spanGaps:true,tension:.2};})},
- options:{interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{boxWidth:10}}},scales:{x:{ticks:{maxTicksLimit:8}}}}});
-new Chart(document.getElementById("c2"),{type:"line",data:{labels:D.premium.dates,datasets:[{label:"Gr III 4cSt − SN150",data:D.premium.v,borderColor:"#ffb84d",backgroundColor:"rgba(255,184,77,.18)",fill:true,pointRadius:0,borderWidth:1.5},
- {label:"Pre-war avg",data:D.premium.v.map(function(){return pr.baseline_avg;}),borderColor:tx,borderDash:[4,4],pointRadius:0,borderWidth:1}]},
- options:{interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{boxWidth:10}}},scales:{x:{ticks:{maxTicksLimit:8}}}}});
+if(window.Chart){Chart.defaults.color=tx;Chart.defaults.borderColor=gl;Chart.defaults.font.size=11;
+ var o={interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{boxWidth:10}}},scales:{x:{ticks:{maxTicksLimit:8}}},spanGaps:true};
+ function L(lab,data,col){return{label:lab,data:data,borderColor:col,pointRadius:0,borderWidth:1.7,tension:.2};}
+ new Chart(c1,{type:"line",data:{labels:D.crude.dates,datasets:[L("Brent",D.crude.brent,"#ffb84d"),L("WTI",D.crude.wti,"#4c9aff")]},options:o});
+ new Chart(c2,{type:"line",data:{labels:D.cracks.dates,datasets:[L("Diesel",D.cracks.diesel_crack,"#ff5c8a"),L("Gasoline",D.cracks.gasoline_crack,"#2ecc71"),L("Jet",D.cracks.jet_crack,"#a78bfa")]},options:o});
+ new Chart(c3,{type:"line",data:{labels:D.gas.dates,datasets:[L("LNG Japan",D.gas.lng_japan,"#ffb84d"),L("EU gas",D.gas.gas_eu,"#4c9aff"),L("Henry Hub",D.gas.henry_hub,"#2ecc71")]},options:o});
+}else{["c1","c2","c3"].forEach(function(id){document.getElementById(id).outerHTML='<div class="muted">Chart needs internet (Chart.js).</div>';});}
 
-// parity table
-var P=M.parity;document.getElementById("par").innerHTML="<tr><th>Grade</th><th>CFR $/t</th><th>Landed</th><th>Posted</th><th>Domestic edge</th></tr>"+
- Object.keys(P).map(function(g){var p=P[g];return"<tr><td>"+g+"</td><td>"+f(p.cfr_usd_t)+"</td><td>"+f(p.landed_inr_l,1)+"</td><td>"+f(p.posted_inr_l,1)+"</td><td>"+sg(-p.gap_inr_l)+"</td></tr>";}).join("");
+// base oils: latest per grade with change vs previous public point
+var g={};D.baseoil.forEach(function(r){(g[r.grade]=g[r.grade]||[]).push(r);});
+document.getElementById("bo").innerHTML="<tr><th>Grade</th><th>Low–High</th><th>Mid</th><th>Δ prev</th><th>Date</th></tr>"+Object.keys(g).map(function(k){
+ var a=g[k].sort(function(x,y){return x.date<y.date?-1:1;}),r=a[a.length-1],p=a[a.length-2],mid=(+r.low + +r.high)/2,pm=p?(+p.low + +p.high)/2:null;
+ return"<tr><td>"+k+"</td><td>"+f(r.low)+"–"+f(r.high)+"</td><td>"+f(mid)+"</td><td>"+(pm==null?"–":sg(mid-pm))+'</td><td><a href="'+r.source+'" target="_blank">'+r.date+" ↗</a></td></tr>";}).join("");
 
-// scoreboard
-document.getElementById("sb").innerHTML="<tr><th>Grade</th><th>$/t</th><th>m/m</th><th>YTD</th><th style='width:30%'>Percentile</th></tr>"+
- Object.keys(S).map(function(g){var s=S[g];return"<tr><td>"+g+"</td><td>"+f(s.last)+"</td><td>"+sg(s.mom)+"</td><td>"+sg(s.ytd)+"</td><td><div class='bar' title='"+s.pctile+"th since "+s.pctile_since+"'><i style='width:"+s.pctile+"%'></i></div></td></tr>";}).join("");
+// curated articles
+document.getElementById("nupd").textContent="curated by the agent · "+D.news.updated;
+document.getElementById("cur").innerHTML=Object.keys(D.news.sections).map(function(s){return'<div class="sec"><h3>'+s+'</h3><ul>'+
+ D.news.sections[s].map(function(a){return'<li><a href="'+a.u+'" target="_blank">'+esc(a.t)+'</a><br><span class="src">'+esc(a.s)+' · '+a.d+'</span></li>';}).join("")+'</ul></div>';}).join("");
 
-// actions, watch, jobs
-document.getElementById("act").innerHTML=D.hl.actions.map(function(a){return'<li><span class="tag">'+a[0]+'</span>'+a[1]+'</li>';}).join("");
-document.getElementById("watch").innerHTML=D.hl.watch.map(function(w){return"<li>"+w+"</li>";}).join("");
-document.getElementById("jobs").innerHTML="<tr><th>Fit</th><th>Role</th><th>Company</th><th>Location</th><th>Why</th></tr>"+
- D.jobs.map(function(j){return'<tr><td class="stars">'+"★".repeat(j.fit)+'</td><td style="text-align:left"><a href="'+j.url+'" target="_blank">'+j.role+' ↗</a></td><td style="text-align:left">'+j.co+'</td><td style="text-align:left">'+j.loc+'</td><td style="text-align:left" class="muted">'+j.why+'</td></tr>';}).join("");
-
-// markets
-var SYM=[["TVC:UKOIL","Brent crude"],["TVC:USOIL","WTI crude"],["FX_IDC:USDINR","USD/INR"],["NYMEX:HO1!","Heating oil / gasoil"],["NSE:IOC","Indian Oil"],["NSE:CASTROLIND","Castrol India"],["NSE:GULFOILLUB","Gulf Oil Lubricants"],["NSE:HINDPETRO","HPCL"]];
+// live markets
+var SYM=[["TVC:UKOIL","Brent"],["TVC:USOIL","WTI"],["NYMEX:NG1!","Henry Hub gas"],["ICEEUR:TFM1!","Dutch TTF gas"],["NYMEX:HO1!","ULSD / heating oil"],["FX_IDC:USDINR","USD/INR"],["NSE:ONGC","ONGC"],["NSE:IOC","Indian Oil"],["NSE:RELIANCE","Reliance"],["NSE:CASTROLIND","Castrol India"],["NSE:NTPC","NTPC"],["NSE:ADANIGREEN","Adani Green"]];
 var dark=!matchMedia("(prefers-color-scheme: light)").matches;
 SYM.forEach(function(s){var box=document.createElement("div");box.className="tradingview-widget-container";
  var w=document.createElement("div");w.className="tradingview-widget-container__widget";box.appendChild(w);
@@ -130,28 +118,32 @@ SYM.forEach(function(s){var box=document.createElement("div");box.className="tra
  sc.innerHTML=JSON.stringify({symbol:s[0],width:"100%",height:170,locale:"en",dateRange:"1M",colorTheme:dark?"dark":"light",isTransparent:true,autosize:false,largeChartUrl:""});
  box.appendChild(sc);document.getElementById("mk").appendChild(box);});
 
-// news
-function gn(q){return"https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:7d")+"&hl=en-IN&gl=IN&ceid=IN:en";}
-var FEEDS={"Base oils":gn('"base oil" OR "base oils"'),"Lubricants":gn('lubricants OR "engine oil" OR lubricant'),
-"Competitors":gn('Castrol OR "Gulf Oil Lubricants" OR "Shell Lubricants" OR SERVO OR Valvoline OR Fuchs'),
-"Crude & OPEC":gn('Brent OR OPEC crude oil'),"India energy":gn('IOCL OR BPCL OR HPCL OR "oil ministry" refinery'),
-"Prices":gn('lubricant "price increase" OR "base oil prices"')};
+// live headlines
+function gn(q){return"https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:3d")+"&hl=en-IN&gl=IN&ceid=IN:en";}
+var FEEDS={"Crude & OPEC":gn('crude oil OR Brent OR OPEC'),"Gas & LNG":gn('LNG OR "natural gas" prices'),"Refining":gn('refinery OR "refining margins" OR diesel crack'),
+"Upstream":gn('oil discovery OR exploration OR upstream FID'),"India energy":gn('ONGC OR IOCL OR BPCL OR HPCL OR "petroleum ministry"'),
+"Power & renewables":gn('India solar OR renewable OR power demand'),"Base oils & lubes":gn('"base oil" OR lubricants OR "engine oil"')};
 var NEWS={},cur="All";
 function drawNews(){var keys=["All"].concat(Object.keys(FEEDS));
  document.getElementById("tabs").innerHTML=keys.map(function(k){return'<button class="'+(k===cur?"on":"")+'" data-k="'+k+'">'+k+'</button>';}).join("");
- var out=[];Object.keys(FEEDS).forEach(function(k){if(cur!=="All"&&cur!==k)return;(NEWS[k]||[]).slice(0,cur==="All"?3:12).forEach(function(n){
-  out.push('<li><span class="tag">'+k+'</span><a href="'+n.link+'" target="_blank">'+n.title.replace(/</g,"&lt;")+'</a> <span class="muted">'+(n.pubDate||"").slice(5,10)+'</span></li>');});});
- document.getElementById("news").innerHTML=out.join("")||'<li class="muted">Headlines unavailable right now; try ↻ Refresh.</li>';}
+ var out=[];Object.keys(FEEDS).forEach(function(k){if(cur!=="All"&&cur!==k)return;(NEWS[k]||[]).slice(0,cur==="All"?3:15).forEach(function(n){
+  out.push('<li><span class="tag">'+k+'</span><a href="'+n.link+'" target="_blank">'+esc(n.title)+'</a> <span class="src">'+(n.pubDate||"").slice(0,10)+'</span></li>');});});
+ document.getElementById("news").innerHTML=out.join("")||'<li class="muted">Live headlines need internet; try ↻ Refresh.</li>';}
 document.getElementById("tabs").addEventListener("click",function(e){var k=e.target.dataset.k;if(k){cur=k;drawNews();}});
 function news(){Object.keys(FEEDS).forEach(function(k){
  fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(FEEDS[k])).then(function(r){return r.json();}).then(function(j){NEWS[k]=j.items||[];drawNews();}).catch(drawNews);});}
 document.getElementById("rf").onclick=news;drawNews();news();setInterval(news,15*60*1000);
 
-// to-dos (shared key with your GoodMorning page is avoided)
-var KEY="eld_todos";function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+// jobs
+if(D.jobs.length){document.getElementById("jobs").innerHTML="<tr><th>Fit</th><th>Role</th><th>Company</th><th>Location</th><th>Why</th></tr>"+
+ D.jobs.map(function(j){return'<tr><td class="stars">'+"★".repeat(j.fit)+'</td><td style="text-align:left"><a href="'+j.url+'" target="_blank">'+esc(j.role)+' ↗</a></td><td style="text-align:left">'+esc(j.co)+'</td><td style="text-align:left">'+esc(j.loc)+'</td><td style="text-align:left" class="muted">'+esc(j.why)+'</td></tr>';}).join("");}
+else document.getElementById("jobcard").style.display="none";
+
+// to-dos
+var KEY="esb_todos";function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function save(t){localStorage.setItem(KEY,JSON.stringify(t));}
 function drawTodo(){var t=load();document.getElementById("tc").textContent=t.filter(function(x){return!x.d;}).length+" open";
- document.getElementById("tl").innerHTML=t.map(function(x,i){return'<li class="'+(x.d?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(x.d?"checked":"")+'><span>'+x.s.replace(/</g,"&lt;")+'</span><span class="x" data-del="'+i+'">✕</span></li>';}).join("")||'<li class="muted">Nothing yet. Add your first task.</li>';}
+ document.getElementById("tl").innerHTML=t.map(function(x,i){return'<li class="'+(x.d?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(x.d?"checked":"")+'><span>'+esc(x.s)+'</span><span class="x" data-del="'+i+'">✕</span></li>';}).join("")||'<li class="muted">Nothing yet. Add your first task.</li>';}
 document.getElementById("tin").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.value.trim()){var t=load();t.push({s:e.target.value.trim(),d:false});save(t);e.target.value="";drawTodo();}});
 document.getElementById("tl").addEventListener("click",function(e){var t=load();
  if(e.target.dataset.i!==undefined){t[e.target.dataset.i].d=e.target.checked;save(t);drawTodo();}

@@ -27,7 +27,7 @@ tracked_signals:
 
 price_sources:   # many are paywalled; agent reports only what is publicly visible
   - Argus Base Oils (public headlines)
-  - ICIS base oil commentary
+  - ICIS public news headlines (free pages only)
   - Lube Report / Lubes'n'Greases (LNG Publishing)
   - Platts / S&P Global Commodity Insights headlines
   - PPAC India (crude basket, product prices)
