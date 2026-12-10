@@ -1,0 +1,13 @@
+# Licensed / internal data: never commit (ICIS subscription terms, IOCL internal)
+inputs/
+reports/
+/dashboard.html
+config/landed_cost.yaml
+# Personal
+config/profile.yaml
+config/jobs.json
+# Env
+.venv/
+__pycache__/
+.DS_Store
+config/highlights.json

@@ -1,0 +1,40 @@
+# Energy & Lubricants Monitor — watchlist
+# Edit freely; the agent reads this file on every run.
+
+value_chain:            # coverage from exploration to finished products
+  upstream:   [exploration, discoveries, licensing rounds, rig count, E&P capex]
+  midstream:  [crude prices (Brent, WTI, Dubai), pipelines, shipping, LNG]
+  downstream: [refining margins, capacity additions/closures, VGO, hydrocracker]
+  base_oils:  [Group I, Group II, Group II+, Group III, Group III+, Group IV PAO, Group V esters, re-refined base oil]
+  lubricants: [automotive (PCMO, HDDO, 2W/MCO), industrial, marine, greases, EV fluids, data-centre immersion fluids]
+
+focus_regions: [India, Middle East, Asia-Pacific, Global]
+
+competitors:
+  global_majors: [Shell, ExxonMobil (Mobil), BP Castrol, Chevron (Caltex/Havoline), TotalEnergies, Fuchs, Valvoline, Idemitsu, ENEOS, Petronas Lubricants, Sinopec Lubricant, PetroChina Kunlun]
+  india: [Indian Oil (SERVO), Bharat Petroleum (MAK), Hindustan Petroleum (HP Lubricants), Castrol India, Gulf Oil Lubricants India, Veedol, Tide Water Oil, Savita Oil, Apar Industries, Shell India, ExxonMobil India, Valvoline Cummins, TotalEnergies India, Motul, Liqui Moly]
+  base_oil_producers: [SK Enmove, S-Oil, GS Caltex, ADNOC, Aramco (Luberef), Neste, Chevron, ExxonMobil, Shell (Pernis/Bukom), Pertamina, Hindustan Petroleum (Group III Mumbai/Visakh), IOCL (Haldia/Panipat), Ergon, H&R, Avista Oil]
+
+tracked_signals:
+  - product launches / reformulations / new API, ACEA, JASO, ILSAC, OEM approvals
+  - lubricant price increases or cuts (announced % and effective date)
+  - base oil posted prices and spot assessments by group and region
+  - additive supplier price moves (Lubrizol, Infineum, Afton, Chevron Oronite)
+  - capacity: new plants, closures, turnarounds, blending plant openings
+  - M&A, JVs, distribution deals, brand licensing
+  - regulation: BS norms, EPR for used oil (India), re-refining rules, sulfur limits
+  - EV transition impact on lubricant demand
+
+price_sources:   # many are paywalled; agent reports only what is publicly visible
+  - Argus Base Oils (public headlines)
+  - ICIS base oil commentary
+  - Lube Report / Lubes'n'Greases (LNG Publishing)
+  - Platts / S&P Global Commodity Insights headlines
+  - PPAC India (crude basket, product prices)
+  - Company press releases & exchange filings (NSE/BSE for Indian listed players)
+
+news_sources:
+  - Lubes'n'Greases, Lube Report Asia, Tribology & Lubrication Technology (STLE)
+  - Reuters / Bloomberg energy, Economic Times Energy, Business Standard, Mint
+  - Oil & Gas Journal, Hydrocarbon Processing, Rigzone, Offshore Technology
+  - IEA Oil Market Report, OPEC MOMR, EIA STEO (monthly)
