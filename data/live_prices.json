@@ -1,0 +1,82 @@
+[
+ {
+  "sym": "BZ=F",
+  "label": "Brent futures",
+  "unit": "$/bbl",
+  "dp": 2,
+  "v": 88.61,
+  "chg": -1.09,
+  "pct": -1.22,
+  "date": "2026-12-11"
+ },
+ {
+  "sym": "CL=F",
+  "label": "WTI futures",
+  "unit": "$/bbl",
+  "dp": 2,
+  "v": 80.34,
+  "chg": -1.67,
+  "pct": -2.04,
+  "date": "2026-12-11"
+ },
+ {
+  "sym": "HO=F",
+  "label": "ULSD (diesel) futures",
+  "unit": "$/bbl",
+  "dp": 2,
+  "v": 137.8398,
+  "chg": -3.6456,
+  "pct": -2.58,
+  "date": "2026-12-11"
+ },
+ {
+  "sym": "RB=F",
+  "label": "RBOB gasoline futures",
+  "unit": "$/bbl",
+  "dp": 2,
+  "v": 102.6648,
+  "chg": -1.8984,
+  "pct": -1.82,
+  "date": "2026-12-11"
+ },
+ {
+  "sym": "NG=F",
+  "label": "Henry Hub futures",
+  "unit": "$/MMBtu",
+  "dp": 2,
+  "v": 4.028,
+  "chg": 0.38,
+  "pct": 10.42,
+  "date": "2026-12-11"
+ },
+ {
+  "sym": "INR=X",
+  "label": "USD/INR",
+  "unit": "₹",
+  "dp": 2,
+  "v": 92.657,
+  "chg": 0.1594,
+  "pct": 0.17,
+  "date": "2026-12-11"
+ },
+ {
+  "sym": "^NSEI",
+  "label": "NIFTY 50",
+  "unit": "",
+  "dp": 0,
+  "v": 25719.4492,
+  "chg": -243.9004,
+  "pct": -0.94,
+  "date": "2026-12-10"
+ },
+ {
+  "sym": "^BSESN",
+  "label": "Sensex",
+  "unit": "",
+  "dp": 0,
+  "v": 83839.7734,
+  "chg": -672.6797,
+  "pct": -0.8,
+  "date": "2026-12-10"
+ }
+]

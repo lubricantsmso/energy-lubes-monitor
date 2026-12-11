@@ -42,11 +42,17 @@ bo = list(csv.DictReader(open(R/"data/base_oil_public.csv")))
 def word(p): return "unusually high" if p >= 90 else "high" if p >= 70 else "unusually low" if p <= 10 else "low" if p <= 30 else "around normal"
 def sgn(x, dp=1): return f"{x:+,.{dp}f}"
 def usd(x, dp=2): return f"−${abs(x):,.{dp}f}" if x < 0 else f"${x:,.{dp}f}"
+LP = json.load(open(R/"data/live_prices.json")) if (R/"data/live_prices.json").exists() else []
+def fut_note():
+    f = {x["sym"]: x for x in LP}
+    if "BZ=F" not in f: return ""
+    bz = f["BZ=F"]; d = dt.date.fromisoformat(bz["date"]).strftime("%d %b")
+    return f" Latest Brent futures {usd(bz['v'])} ({sgn(bz['pct'],1)}% on the day, {d})."
 def auto_tldr():
     b, sp, di, ga, lng, eu, hhk, inr, bi = (k[x] for x in ["brent","spread","diesel","gasoline","lng","eu","hh","inr","brentinr"])
     g3 = [r for r in bo if r["grade"].startswith("Gr III 4")][-1]; g2 = [r for r in bo if r["grade"] == "Gr II 150N"][-1]
     return [
-     f"Crude: Brent ${b['v']:,.2f}/bbl ({sgn(b['chg'],2)} w/w, {sgn(b['y1'],2)} YoY), {word(b['pct'])} vs history ({b['pct']}th percentile). Brent–WTI spread {usd(sp['v'])} ({sp['pct']}th percentile).",
+     f"Crude: Brent spot ${b['v']:,.2f}/bbl (EIA, {dt.date.fromisoformat(b['date']).strftime('%d %b')}; {sgn(b['chg'],2)} w/w, {sgn(b['y1'],2)} YoY), {word(b['pct'])} vs history ({b['pct']}th percentile). Brent–WTI spread {usd(sp['v'])} ({sp['pct']}th percentile)." + fut_note(),
      f"Refining: diesel crack {usd(di['v'])}/bbl ({sgn(di['chg'],2)} w/w, {word(di['pct'])}); gasoline crack {usd(ga['v'])} ({word(ga['pct'])}).",
      f"Gas: LNG Japan ${lng['v']:,.2f} and EU gas ${eu['v']:,.2f}/MMBtu ({lng['date'][:7]} averages) vs Henry Hub ${hhk['v']:,.2f}, a {lng['v']/hhk['v']:.0f}× gap.",
      f"Base oils (latest public, {g3['date']}): Group III 4cSt ${int(g3['low']):,}–{int(g3['high']):,}/t vs Group II 150N ${int(g2['low']):,}–{int(g2['high']):,}/t FOB Asia.",
@@ -57,7 +63,7 @@ TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron"
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             news=json.load(open(R/"data/news.json")), lube=json.load(open(R/"data/lube_market.json")),
-            live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
+            prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=hl.get("watch") or json.load(open(R/"data/watch.json")),
             jobs=[] if PUBLIC else (json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else []))

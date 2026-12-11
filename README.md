@@ -3,7 +3,9 @@
 A daily or weekly briefer for the energy value chain (exploration → crude → gas & LNG → refining → base oils & lubricants → power & renewables), with an India lens. **Built on publicly available data only.**
 
 - `AGENT.md`: agent instructions, quality bar and brief template
-- `tools/fetch_public_data.py`: pulls Brent, WTI, NYH ULSD and gasoline, USGC jet, Henry Hub, USD/INR, LNG Japan, EU gas and coal from FRED (no API key)
+- `tools/fetch_public_data.py`: pulls Brent, WTI, NYH ULSD and gasoline, USGC jet, Henry Hub, USD/INR, LNG Japan, EU gas and coal from FRED (no API key). EIA spot prices arrive 2–4 days late.
+- `tools/fetch_prices.py`: latest closes for Brent/WTI/ULSD/RBOB/Henry Hub futures, USD/INR, NIFTY 50 and Sensex (Yahoo Finance, no key)
+- `tools/fetch_news.py`: daily headlines per section from Google News RSS, plus three lube feeds: 14 brands, strategy & market share, and trade press
 - `data/base_oil_public.csv`: public base oil assessments, each row with its source URL
 - `data/news.json`: curated article list by section
 - `tools/build_dashboard.py` + `tools/templates/dashboard.html`: morning dashboard with key numbers (w/w, YoY, percentile since 2014), charts, live TradingView markets, live Google News headlines and curated articles
@@ -14,6 +16,8 @@ A daily or weekly briefer for the energy value chain (exploration → crude → 
 python3 -m venv .venv && .venv/bin/pip install pandas certifi
 cp config/highlights.example.json config/highlights.json   # optional: TL;DR, watch list, your name
 .venv/bin/python tools/fetch_public_data.py
+.venv/bin/python tools/fetch_prices.py
+.venv/bin/python tools/fetch_news.py
 .venv/bin/python tools/build_dashboard.py && open dashboard.html
 ```
 

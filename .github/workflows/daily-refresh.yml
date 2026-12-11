@@ -24,6 +24,8 @@ jobs:
         run: pip install pandas certifi
       - name: Fetch public market data (FRED)
         run: python tools/fetch_public_data.py
+      - name: Fetch latest futures, FX and index closes (Yahoo Finance)
+        run: python tools/fetch_prices.py
       - name: Fetch latest headlines (Google News RSS)
         run: python tools/fetch_news.py
       - name: Build shareable page
@@ -32,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.csv data/monthly.csv data/live_news.json docs/index.html
+          git add data/market.csv data/monthly.csv data/live_news.json data/live_prices.json docs/index.html
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
           git push

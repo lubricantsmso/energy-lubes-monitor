@@ -33,6 +33,11 @@ h2 small{font-size:13px;font-weight:400;color:var(--muted)}
 .tldr{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:2px;counter-reset:t}
 .tldr li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;padding:12px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:15.5px}
 .tldr li::before{content:counter(t,decimal-leading-zero);color:var(--accent);font-weight:700;font-size:13px;padding-top:3px}
+.closes{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:14px;overflow:hidden}
+.closes>div{padding:12px 14px;border-right:1px solid var(--line)}.closes>div:last-child{border-right:0}
+.closes .l{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.closes .v{font-size:17px;font-weight:650;margin-top:3px}.closes .c{font-size:12px}
+.lab{font-size:12px;color:var(--muted);margin:0 0 8px}.tag{font-size:10.5px;font-weight:650;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-right:7px;white-space:nowrap}
+@media (max-width:900px){.closes{grid-template-columns:repeat(4,1fr)}.closes>div:nth-child(4n){border-right:0}.closes>div:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 .kgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
 .k{padding:18px 18px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .2s}
 .k:hover{background:var(--accent-soft)}
@@ -79,7 +84,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 24px 50px;color:var(--muted);
  <nav id="nav"><a href="#pulse">Pulse</a><a href="#lubes">Lube market</a><a href="#charts">Charts</a><a href="#baseoils">Base oils</a><a href="#news">News</a><a href="#watch">Watch</a><a href="#glossary">Glossary</a><a href="#jobs" id="navjobs">Jobs</a></nav>
  <div class="clock num" id="clk"></div>
 </div></div>
-<div class="tape"><div class="in"><div class="tv" id="tape"></div><a class="chip" href="https://www.google.com/finance/quote/NIFTY_50:INDEXNSE" target="_blank" rel="noopener">NIFTY 50 ↗</a></div></div>
+<div class="tape"><div class="in"><div class="tv" id="tape"></div><a class="chip num" id="nifty" href="https://www.google.com/finance/quote/NIFTY_50:INDEXNSE" target="_blank" rel="noopener">NIFTY 50 ↗</a></div></div>
 
 <main>
 <section class="hero" id="top">
@@ -89,11 +94,13 @@ footer{max-width:1180px;margin:0 auto;padding:30px 24px 50px;color:var(--muted);
  <ol class="tldr" id="tldr"></ol>
 </section>
 
-<section id="pulse"><p class="eyebrow">Market pulse</p><h2>Key numbers <small>w/w or m/m change · YoY · percentile since 2014</small></h2><div class="kgrid" id="kpis"></div></section>
+<section id="pulse"><p class="eyebrow">Market pulse</p><h2>Key numbers</h2>
+ <p class="lab" id="closeslab"></p><div class="closes" id="closes"></div>
+ <p class="lab">Official spot benchmarks (EIA via FRED, published 2–4 days after the trading day) · w/w or m/m change · YoY · percentile since 2014</p><div class="kgrid" id="kpis"></div></section>
 
 <section id="lubes"><p class="eyebrow">India retail lubricants</p><h2>Lube market <small id="lubenote"></small></h2>
  <div class="card scroll"><table id="score"></table></div>
- <div class="card" style="margin-top:20px"><div class="seg" id="lubeseg"><button class="on" data-k="cur">Curated</button><button data-k="live">Latest headlines</button></div><ul class="news" id="lubenews"></ul></div>
+ <div class="card" style="margin-top:20px"><div class="seg" id="lubeseg"><button class="on" data-k="cur">Curated</button><button data-k="Lube: Companies">Companies</button><button data-k="Lube: Strategy &amp; share">Strategy &amp; share</button><button data-k="Lube: Trade press">Trade press</button></div><p class="lab" id="lubesrc"></p><ul class="news" id="lubenews"></ul></div>
 </section>
 
 <section id="charts"><p class="eyebrow">Trends</p><h2>Charts</h2>
@@ -129,6 +136,7 @@ function f(n,d){return n==null?"–":Number(n).toLocaleString("en-IN",{minimumFr
 function sg(n,d,suf){if(n==null)return'<span class="muted">–</span>';var c=n>0?"up":n<0?"down":"muted";return'<span class="'+c+'">'+(n>0?"+":"")+f(n,d)+(suf||"")+"</span>";}
 function ord(n){var t=n%100,u=n%10;return n+((t>10&&t<14)?"th":u===1?"st":u===2?"nd":u===3?"rd":"th");}
 var IST={timeZone:"Asia/Kolkata"};
+function dfmt(s){return s?new Date(s+"T12:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"–";}
 var NAME=Array.isArray(D.name)?D.name[Math.floor(Date.now()/864e5)%D.name.length]:D.name;
 
 function tick(){var d=new Date();document.getElementById("clk").textContent=d.toLocaleTimeString("en-IN",Object.assign({hour:"2-digit",minute:"2-digit",hour12:true},IST))+" IST";}
@@ -137,7 +145,7 @@ tick();setInterval(tick,30000);
  document.getElementById("date").textContent=d.toLocaleDateString("en-IN",Object.assign({weekday:"long",day:"numeric",month:"long",year:"numeric"},IST));
  var g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
  document.getElementById("greet").innerHTML=g+(NAME?", <em>"+esc(NAME)+"</em>":"")+".";
- var b=D.kpis[0];document.getElementById("meta").textContent="Energy, exploration to finished products. Prices to "+b.date+" · page built "+D.built+" · public data only";
+ var b=D.kpis[0],P=D.prices||[];document.getElementById("meta").textContent="Energy, exploration to finished products. Futures & FX to "+(P[0]?dfmt(P[0].date):"–")+" · EIA spot to "+dfmt(b.date)+" · page built "+D.built+" · public data only";
  document.getElementById("tldr").innerHTML=D.tldr.map(function(t){return"<li><span>"+esc(t)+"</span></li>";}).join("");})();
 
 (function(){var dark=matchMedia("(prefers-color-scheme: dark)").matches,box=document.createElement("div");box.className="tradingview-widget-container";
@@ -162,8 +170,13 @@ document.getElementById("kpis").innerHTML=D.kpis.map(function(k){
  '<div class="c num"><span>'+(k.monthly?"m/m ":"w/w ")+sg(k.chg,k.dp)+'</span><span>YoY '+sg(k.y1,k.dp)+'</span></div>'+spark(k.spark,trendUp)+
  '<div class="p num"><span>52w '+f(k.lo,k.dp)+'–'+f(k.hi,k.dp)+'</span><span>'+k.date+'</span></div></div>';}).join("");
 
+(function(){var P=D.prices||[];if(!P.length){document.getElementById("closes").style.display="none";return;}
+ document.getElementById("closeslab").textContent="Latest closes · futures, FX and indices to "+dfmt(P[0].date)+" (day change) · Yahoo Finance";
+ document.getElementById("closes").innerHTML=P.map(function(p){return'<div title="'+esc(p.label+(p.unit?" ("+p.unit+")":"")+" · "+p.date)+'"><div class="l">'+esc(p.label)+'</div><div class="v num">'+f(p.v,p.dp)+'</div><div class="c num">'+sg(p.pct,2,"%")+'</div></div>';}).join("");
+ var n=P.filter(function(p){return p.sym==="^NSEI";})[0];if(n)document.getElementById("nifty").innerHTML="NIFTY 50 "+f(n.v,0)+" "+sg(n.pct,2,"%");})();
+
 function liveItems(k){return (D.live&&D.live[k])||[];}
-function liveLi(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener"><span class="live">LATEST</span>'+esc(n.t)+'</a><span class="s">'+esc(n.s)+" · "+esc(n.d)+"</span></li>";}
+function liveLi(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener">'+(n.g?'<span class="tag">'+esc(n.g)+'</span>':'<span class="live">LATEST</span>')+esc(n.t)+'</a><span class="s">'+esc(n.s)+" · "+esc(n.d)+"</span></li>";}
 
 (function(){var L=D.lube;document.getElementById("lubenote").textContent="Listed players: Screener.in, "+(L.scoreboard[0].q||"")+" quarter vs a year ago (₹ crore)";
  var rows=L.scoreboard.map(function(r){
@@ -177,10 +190,16 @@ function liveLi(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener"><
  document.getElementById("score").innerHTML='<tr><th>Company · latest marketing moves</th><th>Quarter sales</th><th>OPM</th><th>Net profit</th><th>TTM sales</th><th>Mkt cap</th></tr>'+rows.join("")+
   '<tr><td colspan="6"><span class="sub">'+esc(L.note)+'</span></td></tr>';
  var cur=L.articles.map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("");
- var box=document.getElementById("lubenews");box.innerHTML=cur;
+ var box=document.getElementById("lubenews"),src=document.getElementById("lubesrc");box.innerHTML=cur;
+ var SRC={cur:"Hand-picked: marketing moves, schemes, results and market share.",
+  "Lube: Companies":"Refreshed daily · Castrol, Gulf, Motul, Shell, Mobil, Veedol, Valvoline, Savita, SERVO, MAK, HP Lubes, TotalEnergies, Repsol, Liqui Moly · last 14 days",
+  "Lube: Strategy & share":"Refreshed daily · market share, results, launches, pricing, campaigns, dealer & mechanic schemes, EV fluids · last 14 days",
+  "Lube: Trade press":"Refreshed daily · Lubes'n'Greases, F+L, Lube Media, Lubricants World, ET Auto, ET EnergyWorld, Autocar Pro, Motorindia · last 21 days"};
  document.getElementById("lubeseg").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;
   [].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});
-  if(k==="cur"){box.innerHTML=cur;}else{box.innerHTML=liveItems("Lube market").slice(0,12).map(liveLi).join("")||'<li class="muted">No recent headlines.</li>';}});})();
+  src.textContent=SRC[k]||"";
+  if(k==="cur"){box.innerHTML=cur;}else{box.innerHTML=liveItems(k).slice(0,24).map(liveLi).join("")||'<li class="muted">No recent headlines.</li>';}});
+ src.textContent=SRC.cur;})();
 
 var CH=null,CS={crude:{d:D.crude,s:[["brent","Brent","#e8590c"],["wti","WTI","#3b82f6"]],n:"$/bbl · EIA daily spot via FRED"},
  cracks:{d:D.cracks,s:[["diesel_crack","Diesel","#e8590c"],["gasoline_crack","Gasoline","#13804b"],["jet_crack","Jet","#8b5cf6"]],n:"Product price minus Brent, $/bbl · NYH ULSD & gasoline, USGC jet"},
