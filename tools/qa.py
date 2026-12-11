@@ -126,6 +126,11 @@ for page in ("docs/index.html",):
     for bad in ("amitesh", "foundit", "greenhouse", "profile.yaml"):
         if bad.lower() in h.lower(): err(f"{page}: contains private marker '{bad}'")
     if '"jobs": []' not in h: err(f"{page}: public page carries jobs data")
+    mD = re.search(r"var D=(\{.*?\});\n", h, re.S)
+    try: PD = json.loads(mD.group(1)) if mD else {}
+    except Exception: PD = {}; err(f"{page}: embedded data does not parse")
+    if PD.get("private") is not None or re.search(r"OneDrive|private_sources|privtpl", h, re.I):
+        err(f"{page}: private data must never be on the public page")
     if len(h) < 50000: err(f"{page}: suspiciously small ({len(h)} bytes)")
 
 # Links (optional)

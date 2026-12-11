@@ -9,3 +9,5 @@ inputs/
 .venv/
 __pycache__/
 .DS_Store
+config/private_sources.json
+tools/private/

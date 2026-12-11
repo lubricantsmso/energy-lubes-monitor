@@ -216,16 +216,24 @@ def _fada_trends():
                 src=M[last].get("src"), fy_src=fy.get("src"))
 FT = _fada_trends()
 
+# ---------- Optional private add-ons (gitignored tools/private/; personal dashboard only, never in docs/) ----------
+PRIV = None
+if not PUBLIC and (R/"tools/private/hook.py").exists():
+    sys.path.insert(0, str(R/"tools/private")); import hook as _priv_hook
+    PRIV = _priv_hook.load()
+
 hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json").exists() and not PUBLIC else {}
 TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, fada=FT, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
+            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, fada=FT, private=None if PUBLIC or not PRIV else PRIV["data"], inr=INR, peer=dict(g=peer_g, pg=peer_pg),
             prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=json.load(open(R/"data/watch.json")),
             jobs=[] if PUBLIC else (json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else []))
+if PUBLIC and data.get("private"): raise SystemExit("refusing to put private data on the public page")
 html = open(R/"tools/templates/dashboard.html").read().replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False))
+if PRIV and not PUBLIC: html = html.replace("</body>", PRIV["html"] + "</body>")
 out = R/"docs/index.html" if PUBLIC else R/"dashboard.html"
 out.parent.mkdir(exist_ok=True); out.write_text(html)
 print("wrote", out.relative_to(R)); print("\n".join(data["tldr"]))
