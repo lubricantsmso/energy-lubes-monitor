@@ -25,3 +25,12 @@ cp config/highlights.example.json config/highlights.json   # optional: TL;DR, wa
 - Shareable page: https://lubricantsmso.github.io/energy-lubes-monitor/ (built from `docs/index.html`)
 - `.github/workflows/daily-refresh.yml` runs every day at 06:00 IST: it fetches FRED data, rebuilds the page and pushes. Use **Actions → Daily refresh → Run workflow** to refresh on demand.
 - The numbers, charts and auto-written summary refresh daily. Curated articles (`data/news.json`, `data/lube_market.json`) and base oil prices change when the agent or you update them. Live headlines and the ticker update in the visitor's browser.
+
+## Executive edition (what the shareable page shows)
+- **Hero:** four headline numbers (Group II and Group III base oil, listed-peer results, vehicle demand).
+- **The brief:** implications for a lubricant business. The first four are generated from the data; the last two come from `themes` in `data/lube_market.json`.
+- **Costs:** base oil by grade in $/t, ₹/kg and ₹/L, 4-week and 3-month change. Data: `data/base_oil_public.csv` and `data/base_oil_note.json`.
+- **Competition:** growth-vs-margin bubble chart, margin shift, scoreboard and a marketing playbook per brand. Data: `data/lube_market.json`.
+- **Demand:** FADA retail by vehicle type mapped to lubricant pools. Data: `data/demand.json`, updated monthly after FADA's release.
+- **▶ Present:** full-screen slides; ← → to move, Esc to exit. Add `#present` to the link to open straight into slides.
+

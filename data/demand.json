@@ -1,0 +1,58 @@
+{
+ "month": "Nov 2026",
+ "released": "2026-12-07",
+ "source": "FADA vehicle retail data (via press release syndication)",
+ "src": "https://newspatrolling.com/fada-releases-nov26-vehicle-retail-data/",
+ "rows": [
+  {
+   "seg": "Two-wheeler",
+   "units": 3385408,
+   "yoy": 28.03,
+   "lube": "Motorcycle oil (MCO): 4T 10W-30 / 20W-40, scooter & gear oils"
+  },
+  {
+   "seg": "Passenger vehicle",
+   "units": 473673,
+   "yoy": 10.74,
+   "lube": "Passenger car motor oil (PCMO): 0W-20 to 5W-30 synthetics, transmission fluids"
+  },
+  {
+   "seg": "Commercial vehicle",
+   "units": 99769,
+   "yoy": 3.47,
+   "lube": "Diesel engine oil (DEO / CK-4, CH-4), gear oil, grease"
+  },
+  {
+   "seg": "Three-wheeler",
+   "units": 128376,
+   "yoy": -6.75,
+   "lube": "3W engine oils incl. CNG grades; EV share rising"
+  },
+  {
+   "seg": "Tractor",
+   "units": 78226,
+   "yoy": -39.68,
+   "lube": "Tractor oil universal (TOU / UTTO), hydraulic oil"
+  },
+  {
+   "seg": "Construction equipment",
+   "units": 6784,
+   "yoy": 15.81,
+   "lube": "Hydraulic oils, heavy-duty DEO, greases"
+  }
+ ],
+ "total": 4172236,
+ "total_yoy": 21.23,
+ "ev_units": 345000,
+ "ev_yoy": 50.87,
+ "ev_pen_ytd": 10.4,
+ "ev_pen_ytd_py": 7.9,
+ "pv_inventory_days": "41–43",
+ "rural_2w_yoy": 33.77,
+ "urban_2w_yoy": 20.26,
+ "notes": [
+  "Diwali fell on 8 Nov 2026 vs 20 Oct 2025, which flatters November growth; Sep–Nov festive window grew ~4%.",
+  "Dealers are cautious on December (high base, 50 bp repo rise to 6.00%, January price hikes) but more positive for Dec–Feb.",
+  "Telangana data missing for 3W, CV and tractor in Nov 2026."
+ ]
+}
