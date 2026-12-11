@@ -154,6 +154,17 @@
    "move": "Quartz car oils relaunched to API SQ / ILSAC GF-7 (incl. 0W-16 and 0W-20), blended in India. Feb 2026 convention with 200 distributors launched Hi-Perf Royal Cruiser 15W-50, Hi-Perf Scooter 5W-30 and ELF Moto 4 Scooter 5W-30, plus new packaging; 2026 focus on distributor empowerment."
   },
   {
+   "co": "FUCHS Lubricants India",
+   "listed": false,
+   "q": "—",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e0/FUCHS_SE_Logo-Claim_Color.png",
+   "src": "https://www.tofler.in/fuchs-lubricants-india-private-limited/company/U99999MH1994FTC129240",
+   "move": "100% subsidiary of Germany's FUCHS SE; an industrial and specialty specialist competing with ExxonMobil on application-specific formulations and total cost of ownership. Management says it aims to double turnover in four years ⚠️ (interview, undated).",
+   "share": "Not published. FY25 revenue over ₹500 cr, +6.4% (company filings, via Tofler)",
+   "share_note": "Revenue only: no volume or share is disclosed. Tracxn puts FY25 revenue at ₹500–1,000 cr.",
+   "share_src": "https://www.tofler.in/fuchs-lubricants-india-private-limited/company/U99999MH1994FTC129240"
+  },
+  {
    "co": "Idemitsu Lube India",
    "listed": false,
    "q": "—",
@@ -167,7 +178,10 @@
    "q": "—",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c6/PETRONAS_Logo_%282013%29.png",
    "src": "https://theedgemalaysia.com/article/petronas-lubricants-set-first-blending-plant-india-report",
-   "move": "Reported plan for its first Indian blending plant: US$50m, 60 kt a year, at Patalganga near Mumbai ⚠️ (report date unclear; confirm status)."
+   "move": "Reported plan for its first Indian blending plant: US$50m, 60 kt a year, at Patalganga near Mumbai ⚠️ (report date unclear; confirm status).",
+   "share": "≈1.1% of India's market, ~22 million litres a year; aimed for 4–5%",
+   "share_note": "Last disclosed in 2017 (Business Standard). No newer figure published.",
+   "share_src": "https://www.business-standard.com/article/companies/petronas-lubricants-targets-5-market-share-in-india-make-it-exports-hub-117033000813_1.html"
   },
   {
    "co": "Repsol (GP Petroleums)",

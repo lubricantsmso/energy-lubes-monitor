@@ -90,6 +90,7 @@ td .r{display:block;font-size:12px;margin-top:2px}
 .vbar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#ffb26b);margin-top:6px}
 .pb .t a{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
 .pb p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.pb .sh{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;color:var(--ink2);line-height:1.45}.pb .sh b{color:var(--accent);font-weight:650;margin-right:4px}.pb .sh a{color:var(--accent)}.pb .sh span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 .pb .kp{display:flex;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 @media(max-width:940px){.play{grid-template-columns:1fr 1fr}}@media(max-width:600px){.play{grid-template-columns:1fr}}
 
@@ -303,7 +304,8 @@ function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm
   '<td class="num">₹'+f(r.ttm)+' cr</td><td class="num">₹'+f(r.mcap)+' cr</td></tr>';}).join("")+'<tr><td colspan="6"><span class="sub">'+esc(L.note)+'</span></td></tr>';
  document.getElementById("play").innerHTML=L.scoreboard.map(function(r){
   var kp=r.listed?'<div class="kp num"><span>Sales '+sg(r.g,0,"%")+'</span><span>Margin '+r.opm+'%</span><span>Profit '+sg(r.pg,0,"%")+'</span></div>':r.kp?'<div class="kp"><span>'+esc(r.kp)+'</span></div>':r.psu?'<div class="kp"><span>State-owned · figures from FY26 annual report</span></div>':'<div class="kp"><span>Not listed in India · no quarterly filing</span></div>';
-  var lr=L.scoreboard.filter(function(x){return x.co===r.co;})[0];return'<div class="pb"><div class="t"><span class="nm">'+logo(lr)+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+kp+"</div>";}).join("");
+  var lr=L.scoreboard.filter(function(x){return x.co===r.co;})[0];var sh=r.share?'<div class="sh"><b>Market share</b> '+esc(r.share)+(r.share_src?' <a href="'+r.share_src+'" target="_blank" rel="noopener">↗</a>':'')+(r.share_note?'<span>'+esc(r.share_note)+'</span>':'')+'</div>':'';
+  return'<div class="pb"><div class="t"><span class="nm">'+logo(lr)+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+sh+kp+"</div>";}).join("");
  (function(){var P=L.psu;if(!P)return;var mx=Math.max.apply(null,P.rows.map(function(r){return r.vol;}));
   document.getElementById("psuh").textContent="State oil companies · "+P.fy+" annual reports";
   document.getElementById("psus").textContent="Indian lubricant market "+P.market_mmt+" MMT, "+(P.market_g>0?"+":"")+P.market_g+"% YoY ("+P.market_src+")";
@@ -392,7 +394,7 @@ else{var KEY="esb_todos";function load(){try{return JSON.parse(localStorage.getI
 if(D.jobs.length){document.getElementById("jobt").innerHTML="<tr><th>Fit</th><th>Role</th><th>Company</th><th>Location</th><th>Why</th></tr>"+D.jobs.map(function(j){
  return'<tr><td class="stars">'+"★".repeat(j.fit)+'</td><td style="text-align:left"><a href="'+j.url+'" target="_blank" rel="noopener">'+esc(j.role)+' ↗</a></td><td style="text-align:left">'+esc(j.co)+'</td><td style="text-align:left">'+esc(j.loc)+'</td><td style="text-align:left" class="muted">'+esc(j.why)+"</td></tr>";}).join("");}
 else{document.getElementById("jobs").remove();document.getElementById("navjobs").remove();}
-document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly public Asia reports. Listed-company results: Screener.in. Vehicle demand: FADA. Energy: FRED (EIA, World Bank, Federal Reserve) and Yahoo Finance closes. Headlines: Google News and linked publishers. Ticker: TradingView. Built "+esc(D.built)+".";
+document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly public Asia reports. Listed-company results: Screener.in. Vehicle demand: FADA. Energy: FRED (EIA, World Bank, Federal Reserve) and Yahoo Finance closes. Headlines: Google News and linked publishers. Ticker: TradingView. Logos via Wikimedia Commons (public domain; FUCHS logo CC BY 4.0) and company sites. Built "+esc(D.built)+".";
 
 /* glossary tooltips */
 (function(){var G={},keys=[];D.glossary.forEach(function(e,i){e.k.forEach(function(k){G[k]=i;keys.push(k);});});keys.sort(function(a,b){return b.length-a.length;});
