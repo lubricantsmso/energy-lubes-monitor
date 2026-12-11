@@ -24,7 +24,7 @@
    "ttm": 6591,
    "mcap": 18995,
    "src": "https://www.screener.in/company/CASTROLIND/",
-   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Stonepeak now owns 65%.",
+   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and a SEBI-regulated open offer to minority shareholders is under way.",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg"
   },
   {
@@ -229,7 +229,7 @@
   {
    "t": "Our annual marketing spend remains above ₹100 crore: Gulf Oil MD",
    "s": "exchange4media",
-   "d": "2026",
+   "d": "2026-06-16",
    "u": "https://www.exchange4media.com/marketing-news/we-spend-around-35-of-revenue-on-marketing-ravi-chawla-gulf-oil-155479.html"
   },
   {
@@ -291,12 +291,6 @@
    "s": "Autocar India",
    "d": "2026-07",
    "u": "https://www.autocarindia.com/industry/indian-oil-launches-premium-servo-hyper-series-lubricants-440107"
-  },
-  {
-   "t": "Castrol India enrols 1.5 lakh mechanics and retailers on digital incentive platform (background)",
-   "s": "Indian Television",
-   "d": "2019",
-   "u": "https://indiantelevision.com/mam/castrol-india-enrolls-over-1-5-lakh-mechanics-and-retailers-on-a-unique-digital-incentive-platform"
   }
  ],
  "themes": [
@@ -343,6 +337,6 @@
     "src_name": "BPCL Annual Report 2025-26 (BSE filing), pp.70, 300"
    }
   ],
-  "note": "Volumes as reported by each company; they may include exports, bulk and B2B. '≈ India share' is our estimate: volume ÷ the 4.91 MMT national market (PPAC). HPCL's FY26 report gives no year-on-year volume change."
+  "note": "Volumes as reported by each company; they may include exports, bulk and B2B. '≈ India share' is our estimate: volume ÷ the 4.91 MMT national market (PPAC). HPCL's FY26 report gives no year-on-year volume change. The three volumes add up to 2,014 TMT, more than the ≈1,940 TMT PSU total implied by BPCL's 22.1% share, so HPCL's 686 TMT is probably on a broader basis (e.g. incl. bulk or base oil); treat its ≈ India share as an upper bound."
  }
 }

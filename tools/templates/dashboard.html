@@ -121,6 +121,7 @@ td .r{display:block;font-size:12px;margin-top:2px}
 .closes{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;margin-bottom:20px}
 .closes>div{padding:13px 14px;border-right:1px solid var(--line)}.closes>div:last-child{border-right:0}
 .closes .l{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.closes .v{font-size:18px;font-weight:650;margin-top:3px}.closes .c{font-size:12px}
+@media (max-width:560px){.closes{grid-template-columns:repeat(2,1fr)!important}.closes>div{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.closes>div:nth-child(2n){border-right:0!important}}
 @media (max-width:940px){.closes{grid-template-columns:repeat(4,1fr)}.closes>div:nth-child(4n){border-right:0}.closes>div:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 .kgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
 .k{padding:18px 18px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s}.k:hover{background:var(--accent-soft)}
@@ -253,7 +254,10 @@ function tick(){document.getElementById("clk").textContent=new Date().toLocaleTi
  if(D.public)document.getElementById("h1").innerHTML="India lubricants, <em>this week</em>.";
  else{var h=+d.toLocaleString("en-US",Object.assign({hour:"numeric",hour12:false},IST));document.getElementById("h1").innerHTML=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", <em>"+esc(NAME)+"</em>.";}
  var P=D.prices||[],b=D.kpis[0];
- document.getElementById("meta").textContent="Base oil to "+dfmt(D.cost[0]&&D.cost[0].date)+" · futures & FX to "+(P[0]?dfmt(P[0].date):"–")+" · EIA spot to "+dfmt(b.date)+" · built "+D.built;
+ function age(s){return s?Math.floor((Date.now()-new Date(s+"T12:00:00Z"))/864e5):0;}
+ function due(lbl,s,max){var a=age(s);return esc(lbl)+" "+dfmt(s)+(a>max?' <span style="color:#ffb07a">(update due)</span>':"");}
+ var bt=new Date(D.built.replace(" UTC","Z").replace(" ","T")),btx=isNaN(bt)?D.built:bt.toLocaleString("en-IN",Object.assign({day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:true},IST))+" IST";
+ document.getElementById("meta").innerHTML=due("Base oil to",D.cost[0]&&D.cost[0].date,14)+" · "+(D.demand?due("FADA "+D.demand.month+" data, out",D.demand.released,40)+" · ":"")+"futures & FX to "+(P[0]?dfmt(P[0].date):"–")+" · EIA spot to "+dfmt(b.date)+" · built "+esc(btx);
  document.getElementById("ins").innerHTML=D.insights.map(function(x){return'<div class="in-card"><div class="e">'+esc(x.e)+'</div><div class="b num">'+esc(mn(x.big))+'<small>'+esc(x.u)+'</small></div><div class="d num">'+sg(x.d,1,"%")+' <span style="color:#93a3b6">'+esc(x.dl)+'</span></div><p>'+esc(mn(x.t))+'</p></div>';}).join("");
  document.getElementById("impl").innerHTML=D.impl.map(function(t){var m=t.match(/^(.+?[.:])\s+(.*)$/);return"<li><span>"+(m?"<b>"+esc(m[1])+"</b> "+esc(m[2]):esc(t))+"</span></li>";}).join("");})();
 

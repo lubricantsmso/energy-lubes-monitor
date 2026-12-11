@@ -40,7 +40,7 @@ gas["henry_hub"] = [round(float(hh[pd.Timestamp(x)]),2) if pd.Timestamp(x) in hh
 bo = list(csv.DictReader(open(R/"data/base_oil_public.csv")))
 
 def word(p): return "unusually high" if p >= 90 else "high" if p >= 70 else "unusually low" if p <= 10 else "low" if p <= 30 else "around normal"
-def sgn(x, dp=1): return f"{x:+,.{dp}f}"
+def sgn(x, dp=1): return f"{x:+,.{dp}f}".replace("-", "−")
 def usd(x, dp=2): return f"−${abs(x):,.{dp}f}" if x < 0 else f"${x:,.{dp}f}"
 LP = json.load(open(R/"data/live_prices.json")) if (R/"data/live_prices.json").exists() else []
 def fut_note():

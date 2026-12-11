@@ -1,56 +1,575 @@
 [
- {"k":["Brent"],"t":"Brent crude","d":"The main global oil price benchmark, based on North Sea crude. About two-thirds of the world's oil, including most of India's imports, is priced off Brent."},
- {"k":["WTI"],"t":"WTI (West Texas Intermediate)","d":"The US crude benchmark, priced at Cushing, Oklahoma. It is usually a few dollars cheaper than Brent."},
- {"k":["Brent–WTI spread","Brent-WTI spread"],"t":"Brent–WTI spread","d":"Brent minus WTI. It is normally $3–6/bbl. A wide spread means waterborne global crude is scarce relative to US crude: a sign of Middle East or shipping risk, or of a US glut."},
- {"k":["spot"],"t":"Spot price","d":"The price for immediate (prompt) delivery, as opposed to a futures price for a later month. FRED/EIA spot prices can differ from the futures quotes seen in the news."},
- {"k":["OPEC+"],"t":"OPEC+","d":"OPEC (Saudi Arabia, Iraq, Kuwait and others) plus allies led by Russia. Together they set production quotas to steer oil prices."},
- {"k":["OPEC"],"t":"OPEC","d":"Organization of the Petroleum Exporting Countries, a group of oil producers that coordinates output."},
- {"k":["Hormuz"],"t":"Strait of Hormuz","d":"The narrow sea passage between Iran and Oman. Roughly a fifth of the world's oil and much of its LNG passes through it, so any disruption lifts prices fast."},
- {"k":["crack","cracks","Diesel crack","Gasoline crack","Jet crack"],"t":"Crack spread","d":"A refined product's price minus the crude price, a proxy for refining margin. Diesel crack = diesel price (in $/bbl) − Brent. A high crack means refiners earn more by making that product."},
- {"k":["refining margins","refining margin"],"t":"Refining margin","d":"What a refiner earns per barrel: the value of its products minus the cost of crude. Crack spreads are the simple proxy."},
- {"k":["3-2-1"],"t":"3-2-1 crack spread","d":"A standard refinery margin: from 3 barrels of crude, make 2 barrels of gasoline and 1 of diesel."},
- {"k":["middle distillates"],"t":"Middle distillates","d":"Diesel, jet fuel and kerosene: the 'middle' cut of a crude distillation column."},
- {"k":["ULSD"],"t":"ULSD","d":"Ultra-low-sulphur diesel (≤15 ppm sulphur), the standard road diesel in the US. Used here as the diesel price marker."},
- {"k":["NYH"],"t":"NYH","d":"New York Harbor, a major US pricing point for refined products."},
- {"k":["USGC"],"t":"USGC","d":"US Gulf Coast, the largest refining hub in the world and a key product pricing point."},
- {"k":["Henry Hub"],"t":"Henry Hub","d":"The US natural gas benchmark, priced at a pipeline hub in Louisiana, in $/MMBtu. US gas is much cheaper than gas in Asia or Europe."},
- {"k":["LNG"],"t":"LNG (liquefied natural gas)","d":"Natural gas cooled to −162°C so it can travel by ship. India imports LNG for fertiliser, city gas and power; Qatar is its largest supplier."},
- {"k":["JKM"],"t":"JKM","d":"Japan-Korea Marker, the Asian spot LNG price benchmark."},
- {"k":["TTF","EU gas"],"t":"TTF / EU gas","d":"The Dutch Title Transfer Facility, Europe's main gas price benchmark."},
- {"k":["EU storage"],"t":"EU gas storage","d":"How full Europe's underground gas storage is. Low storage going into winter means Europe must buy more LNG, which pushes up prices in Asia too."},
- {"k":["MMBtu"],"t":"MMBtu","d":"Million British thermal units, the energy unit used for gas prices. 1 MMBtu ≈ 28 cubic metres of gas."},
- {"k":["$/bbl","bbl"],"t":"Barrel (bbl)","d":"The oil unit: 159 litres (42 US gallons). About 7.3 barrels make one tonne of crude."},
- {"k":["$/t","USD/t"],"t":"Per tonne","d":"US dollars per metric tonne (1,000 kg). Base oils trade per tonne; 1 t of base oil ≈ 1,140–1,200 litres depending on grade."},
- {"k":["FOB"],"t":"FOB (Free On Board)","d":"Price at the loading port. The buyer pays freight, insurance and duties on top."},
- {"k":["CFR"],"t":"CFR (Cost and Freight)","d":"Price delivered to the buyer's port, with freight included (insurance and duty not included)."},
- {"k":["percentile","pctile"],"t":"Percentile","d":"How high today's value is compared with all values since 2014. 90th percentile = higher than 90% of history, i.e. unusually high. 10th = unusually low."},
- {"k":["52w","52-week"],"t":"52-week range","d":"The lowest and highest values over the last year. The orange marker shows where today's value sits in that range."},
- {"k":["YoY"],"t":"YoY","d":"Year on year: the change compared with the same date last year."},
- {"k":["w/w"],"t":"w/w","d":"Week on week: the change compared with 7 days earlier."},
- {"k":["m/m"],"t":"m/m","d":"Month on month: the change compared with the previous month (used for monthly series)."},
- {"k":["base oil","base oils","Base oils"],"t":"Base oil","d":"The refined oil that makes up 70–95% of a finished lubricant; additives make up the rest. Base oils are graded by the API into Groups I–V."},
- {"k":["Gr I","Group I"],"t":"Group I base oil","d":"Solvent-refined base oil: the oldest technology, with lower purity and stability. Used in heavy-duty, industrial and marine oils and greases. Grades: SN150, SN500, bright stock."},
- {"k":["Gr II","Group II"],"t":"Group II base oil","d":"Hydroprocessed base oil: cleaner and more stable than Group I. Used in most modern mineral engine oils. Grades: 70N, 150N, 500N."},
- {"k":["Group II+","Gr II+"],"t":"Group II+","d":"Upper-end Group II with a higher viscosity index. Sometimes used as a cheaper partial substitute for Group III."},
- {"k":["Gr III","Group III"],"t":"Group III base oil","d":"Severely hydrocracked or isomerised base oil with a very high viscosity index. Used in 'synthetic' and low-viscosity engine oils (0W/5W). Main suppliers are Korea and the Middle East."},
- {"k":["OEM-approved"],"t":"OEM-approved base oil","d":"Base oil that carmakers (OEMs) have approved for use in oils meeting their specifications. It is scarcer and pricier than non-approved material."},
- {"k":["cSt","4cSt","6cSt","8cSt"],"t":"cSt (centistokes)","d":"The unit of kinematic viscosity, measured at 100°C for base oils. Group III is sold as 4, 6 and 8 cSt grades: the higher the number, the thicker the oil."},
- {"k":["SN150","SN500","150N","500N","70N"],"t":"Base oil viscosity grades","d":"Names for thin-to-thick cuts. SN/N plus a number is roughly the viscosity in Saybolt seconds at 40°C: 70N/150N are light (used in passenger-car oils), 500N is heavy (diesel and industrial oils)."},
- {"k":["bright stock","Brightstock"],"t":"Bright stock","d":"A very heavy Group I base oil, used in gear oils, marine oils and greases. Few plants make it."},
- {"k":["synthetic","synthetics"],"t":"Synthetic lubricant","d":"In practice, an engine oil built mainly on Group III (or Group IV PAO) base stock. It gives better protection and longer drain intervals than mineral oil."},
- {"k":["SKU","SKUs"],"t":"SKU","d":"Stock-keeping unit: one specific product in one pack size."},
- {"k":["VGO"],"t":"VGO (vacuum gas oil)","d":"A heavy refinery stream. It can be cracked into diesel or hydrocracked into Group II/III base oil, so base oil competes with diesel for this feed."},
- {"k":["hydrocracker"],"t":"Hydrocracker","d":"A refinery unit that breaks heavy oil into diesel, jet fuel or high-quality base oil using hydrogen."},
- {"k":["FID","FIDs"],"t":"FID","d":"Final Investment Decision: the point when an oil or gas project gets the go-ahead and money is committed."},
- {"k":["MMboe"],"t":"MMboe","d":"Million barrels of oil equivalent, counting gas as oil by energy content."},
- {"k":["upstream","Upstream"],"t":"Upstream","d":"Exploration and production: finding oil and gas and bringing it to the surface."},
- {"k":["OMC","OMCs"],"t":"OMCs","d":"Oil marketing companies, i.e. India's fuel retailers: IOCL, BPCL and HPCL."},
- {"k":["PSU"],"t":"PSU","d":"Public sector undertaking: a government-owned company such as IOCL, ONGC or BPCL."},
- {"k":["curtailment"],"t":"Curtailment","d":"Wind or solar power that is generated but cannot be used because the grid can't absorb it."},
- {"k":["USD/INR"],"t":"USD/INR","d":"Rupees per US dollar. A weaker rupee (higher number) makes imported crude, LNG and base oil costlier in India."},
- {"k":["Brent in rupees"],"t":"Brent in rupees","d":"Brent price × USD/INR: what a barrel actually costs an Indian importer before freight and duty."},
- {"k":["World Bank"],"t":"World Bank Pink Sheet","d":"The World Bank's free monthly commodity price data, republished by FRED. Monthly values are averages for that month."},
- {"k":["FRED"],"t":"FRED","d":"The St. Louis Federal Reserve's free economic database. It republishes EIA energy prices and World Bank commodity data."},
- {"k":["EIA"],"t":"EIA","d":"US Energy Information Administration, the US government's energy statistics agency."},
- {"k":["IEA"],"t":"IEA","d":"International Energy Agency. Its monthly Oil Market Report (OMR) is a key supply-and-demand reference."}
+ {
+  "k": [
+   "Brent"
+  ],
+  "t": "Brent crude",
+  "d": "The main global oil price benchmark, based on North Sea crude. About two-thirds of the world's oil, including most of India's imports, is priced off Brent."
+ },
+ {
+  "k": [
+   "WTI"
+  ],
+  "t": "WTI (West Texas Intermediate)",
+  "d": "The US crude benchmark, priced at Cushing, Oklahoma. It is usually a few dollars cheaper than Brent."
+ },
+ {
+  "k": [
+   "Brent–WTI spread",
+   "Brent-WTI spread"
+  ],
+  "t": "Brent–WTI spread",
+  "d": "Brent minus WTI. It is normally $3–6/bbl. A wide spread means waterborne global crude is scarce relative to US crude: a sign of Middle East or shipping risk, or of a US glut."
+ },
+ {
+  "k": [
+   "spot"
+  ],
+  "t": "Spot price",
+  "d": "The price for immediate (prompt) delivery, as opposed to a futures price for a later month. FRED/EIA spot prices can differ from the futures quotes seen in the news."
+ },
+ {
+  "k": [
+   "OPEC+"
+  ],
+  "t": "OPEC+",
+  "d": "OPEC (Saudi Arabia, Iraq, Kuwait and others) plus allies led by Russia. Together they set production quotas to steer oil prices."
+ },
+ {
+  "k": [
+   "OPEC"
+  ],
+  "t": "OPEC",
+  "d": "Organization of the Petroleum Exporting Countries, a group of oil producers that coordinates output."
+ },
+ {
+  "k": [
+   "Hormuz"
+  ],
+  "t": "Strait of Hormuz",
+  "d": "The narrow sea passage between Iran and Oman. Roughly a fifth of the world's oil and much of its LNG passes through it, so any disruption lifts prices fast."
+ },
+ {
+  "k": [
+   "crack",
+   "cracks",
+   "Diesel crack",
+   "Gasoline crack",
+   "Jet crack"
+  ],
+  "t": "Crack spread",
+  "d": "A refined product's price minus the crude price, a proxy for refining margin. Diesel crack = diesel price (in $/bbl) − Brent. A high crack means refiners earn more by making that product."
+ },
+ {
+  "k": [
+   "refining margins",
+   "refining margin"
+  ],
+  "t": "Refining margin",
+  "d": "What a refiner earns per barrel: the value of its products minus the cost of crude. Crack spreads are the simple proxy."
+ },
+ {
+  "k": [
+   "3-2-1"
+  ],
+  "t": "3-2-1 crack spread",
+  "d": "A standard refinery margin: from 3 barrels of crude, make 2 barrels of gasoline and 1 of diesel."
+ },
+ {
+  "k": [
+   "middle distillates"
+  ],
+  "t": "Middle distillates",
+  "d": "Diesel, jet fuel and kerosene: the 'middle' cut of a crude distillation column."
+ },
+ {
+  "k": [
+   "ULSD"
+  ],
+  "t": "ULSD",
+  "d": "Ultra-low-sulphur diesel (≤15 ppm sulphur), the standard road diesel in the US. Used here as the diesel price marker."
+ },
+ {
+  "k": [
+   "NYH"
+  ],
+  "t": "NYH",
+  "d": "New York Harbor, a major US pricing point for refined products."
+ },
+ {
+  "k": [
+   "USGC"
+  ],
+  "t": "USGC",
+  "d": "US Gulf Coast, the largest refining hub in the world and a key product pricing point."
+ },
+ {
+  "k": [
+   "Henry Hub"
+  ],
+  "t": "Henry Hub",
+  "d": "The US natural gas benchmark, priced at a pipeline hub in Louisiana, in $/MMBtu. US gas is much cheaper than gas in Asia or Europe."
+ },
+ {
+  "k": [
+   "LNG"
+  ],
+  "t": "LNG (liquefied natural gas)",
+  "d": "Natural gas cooled to −162°C so it can travel by ship. India imports LNG for fertiliser, city gas and power; Qatar is its largest supplier."
+ },
+ {
+  "k": [
+   "JKM"
+  ],
+  "t": "JKM",
+  "d": "Japan-Korea Marker, the Asian spot LNG price benchmark."
+ },
+ {
+  "k": [
+   "TTF",
+   "EU gas"
+  ],
+  "t": "TTF / EU gas",
+  "d": "The Dutch Title Transfer Facility, Europe's main gas price benchmark."
+ },
+ {
+  "k": [
+   "EU storage"
+  ],
+  "t": "EU gas storage",
+  "d": "How full Europe's underground gas storage is. Low storage going into winter means Europe must buy more LNG, which pushes up prices in Asia too."
+ },
+ {
+  "k": [
+   "MMBtu"
+  ],
+  "t": "MMBtu",
+  "d": "Million British thermal units, the energy unit used for gas prices. 1 MMBtu ≈ 28 cubic metres of gas."
+ },
+ {
+  "k": [
+   "$/bbl",
+   "bbl"
+  ],
+  "t": "Barrel (bbl)",
+  "d": "The oil unit: 159 litres (42 US gallons). About 7.3 barrels make one tonne of crude."
+ },
+ {
+  "k": [
+   "$/t",
+   "USD/t"
+  ],
+  "t": "Per tonne",
+  "d": "US dollars per metric tonne (1,000 kg). Base oils trade per tonne; 1 t of base oil ≈ 1,140–1,200 litres depending on grade."
+ },
+ {
+  "k": [
+   "FOB"
+  ],
+  "t": "FOB (Free On Board)",
+  "d": "Price at the loading port. The buyer pays freight, insurance and duties on top."
+ },
+ {
+  "k": [
+   "CFR"
+  ],
+  "t": "CFR (Cost and Freight)",
+  "d": "Price delivered to the buyer's port, with freight included (insurance and duty not included)."
+ },
+ {
+  "k": [
+   "percentile",
+   "pctile"
+  ],
+  "t": "Percentile",
+  "d": "How high today's value is compared with all values since 2014. 90th percentile = higher than 90% of history, i.e. unusually high. 10th = unusually low."
+ },
+ {
+  "k": [
+   "52w",
+   "52-week"
+  ],
+  "t": "52-week range",
+  "d": "The lowest and highest values over the last year. The orange marker shows where today's value sits in that range."
+ },
+ {
+  "k": [
+   "YoY"
+  ],
+  "t": "YoY",
+  "d": "Year on year: the change compared with the same date last year."
+ },
+ {
+  "k": [
+   "w/w"
+  ],
+  "t": "w/w",
+  "d": "Week on week: the change compared with 7 days earlier."
+ },
+ {
+  "k": [
+   "m/m"
+  ],
+  "t": "m/m",
+  "d": "Month on month: the change compared with the previous month (used for monthly series)."
+ },
+ {
+  "k": [
+   "base oil",
+   "base oils",
+   "Base oils"
+  ],
+  "t": "Base oil",
+  "d": "The refined oil that makes up 70–95% of a finished lubricant; additives make up the rest. Base oils are graded by the API into Groups I–V."
+ },
+ {
+  "k": [
+   "Gr I",
+   "Group I"
+  ],
+  "t": "Group I base oil",
+  "d": "Solvent-refined base oil: the oldest technology, with lower purity and stability. Used in heavy-duty, industrial and marine oils and greases. Grades: SN150, SN500, bright stock."
+ },
+ {
+  "k": [
+   "Gr II",
+   "Group II"
+  ],
+  "t": "Group II base oil",
+  "d": "Hydroprocessed base oil: cleaner and more stable than Group I. Used in most modern mineral engine oils. Grades: 70N, 150N, 500N."
+ },
+ {
+  "k": [
+   "Group II+",
+   "Gr II+"
+  ],
+  "t": "Group II+",
+  "d": "Upper-end Group II with a higher viscosity index. Sometimes used as a cheaper partial substitute for Group III."
+ },
+ {
+  "k": [
+   "Gr III",
+   "Group III"
+  ],
+  "t": "Group III base oil",
+  "d": "Severely hydrocracked or isomerised base oil with a very high viscosity index. Used in 'synthetic' and low-viscosity engine oils (0W/5W). Main suppliers are Korea and the Middle East."
+ },
+ {
+  "k": [
+   "OEM-approved"
+  ],
+  "t": "OEM-approved base oil",
+  "d": "Base oil that carmakers (OEMs) have approved for use in oils meeting their specifications. It is scarcer and pricier than non-approved material."
+ },
+ {
+  "k": [
+   "cSt",
+   "4cSt",
+   "6cSt",
+   "8cSt"
+  ],
+  "t": "cSt (centistokes)",
+  "d": "The unit of kinematic viscosity, measured at 100°C for base oils. Group III is sold as 4, 6 and 8 cSt grades: the higher the number, the thicker the oil."
+ },
+ {
+  "k": [
+   "SN150",
+   "SN500",
+   "150N",
+   "500N",
+   "70N"
+  ],
+  "t": "Base oil viscosity grades",
+  "d": "Names for thin-to-thick cuts. SN/N plus a number is roughly the viscosity in Saybolt seconds at 40°C: 70N/150N are light (used in passenger-car oils), 500N is heavy (diesel and industrial oils)."
+ },
+ {
+  "k": [
+   "bright stock",
+   "Brightstock"
+  ],
+  "t": "Bright stock",
+  "d": "A very heavy Group I base oil, used in gear oils, marine oils and greases. Few plants make it."
+ },
+ {
+  "k": [
+   "synthetic",
+   "synthetics"
+  ],
+  "t": "Synthetic lubricant",
+  "d": "In practice, an engine oil built mainly on Group III (or Group IV PAO) base stock. It gives better protection and longer drain intervals than mineral oil."
+ },
+ {
+  "k": [
+   "SKU",
+   "SKUs"
+  ],
+  "t": "SKU",
+  "d": "Stock-keeping unit: one specific product in one pack size."
+ },
+ {
+  "k": [
+   "VGO"
+  ],
+  "t": "VGO (vacuum gas oil)",
+  "d": "A heavy refinery stream. It can be cracked into diesel or hydrocracked into Group II/III base oil, so base oil competes with diesel for this feed."
+ },
+ {
+  "k": [
+   "hydrocracker"
+  ],
+  "t": "Hydrocracker",
+  "d": "A refinery unit that breaks heavy oil into diesel, jet fuel or high-quality base oil using hydrogen."
+ },
+ {
+  "k": [
+   "FID",
+   "FIDs"
+  ],
+  "t": "FID",
+  "d": "Final Investment Decision: the point when an oil or gas project gets the go-ahead and money is committed."
+ },
+ {
+  "k": [
+   "MMboe"
+  ],
+  "t": "MMboe",
+  "d": "Million barrels of oil equivalent, counting gas as oil by energy content."
+ },
+ {
+  "k": [
+   "upstream",
+   "Upstream"
+  ],
+  "t": "Upstream",
+  "d": "Exploration and production: finding oil and gas and bringing it to the surface."
+ },
+ {
+  "k": [
+   "OMC",
+   "OMCs"
+  ],
+  "t": "OMCs",
+  "d": "Oil marketing companies, i.e. India's fuel retailers: IOCL, BPCL and HPCL."
+ },
+ {
+  "k": [
+   "PSU"
+  ],
+  "t": "PSU",
+  "d": "Public sector undertaking: a government-owned company such as IOCL, ONGC or BPCL."
+ },
+ {
+  "k": [
+   "curtailment"
+  ],
+  "t": "Curtailment",
+  "d": "Wind or solar power that is generated but cannot be used because the grid can't absorb it."
+ },
+ {
+  "k": [
+   "USD/INR"
+  ],
+  "t": "USD/INR",
+  "d": "Rupees per US dollar. A weaker rupee (higher number) makes imported crude, LNG and base oil costlier in India."
+ },
+ {
+  "k": [
+   "Brent in rupees"
+  ],
+  "t": "Brent in rupees",
+  "d": "Brent price × USD/INR: what a barrel actually costs an Indian importer before freight and duty."
+ },
+ {
+  "k": [
+   "World Bank"
+  ],
+  "t": "World Bank Pink Sheet",
+  "d": "The World Bank's free monthly commodity price data, republished by FRED. Monthly values are averages for that month."
+ },
+ {
+  "k": [
+   "FRED"
+  ],
+  "t": "FRED",
+  "d": "The St. Louis Federal Reserve's free economic database. It republishes EIA energy prices and World Bank commodity data."
+ },
+ {
+  "k": [
+   "EIA"
+  ],
+  "t": "EIA",
+  "d": "US Energy Information Administration, the US government's energy statistics agency."
+ },
+ {
+  "k": [
+   "IEA"
+  ],
+  "t": "IEA",
+  "d": "International Energy Agency. Its monthly Oil Market Report (OMR) is a key supply-and-demand reference."
+ },
+ {
+  "k": [
+   "MCO"
+  ],
+  "t": "MCO (motorcycle oil)",
+  "d": "Engine oil for two-wheelers, typically 10W-30 or 20W-40, often with wet-clutch friction specs (JASO MA). India's biggest engine-oil pool by unit count."
+ },
+ {
+  "k": [
+   "PCMO"
+  ],
+  "t": "PCMO (passenger car motor oil)",
+  "d": "Engine oil for cars; the premium end is moving to low-viscosity synthetics such as 0W-20 and 5W-30."
+ },
+ {
+  "k": [
+   "DEO",
+   "HDDEO"
+  ],
+  "t": "DEO (diesel engine oil)",
+  "d": "Heavy-duty engine oil for trucks, buses and off-highway diesels; graded by API C-categories such as CH-4 and CK-4."
+ },
+ {
+  "k": [
+   "TOU",
+   "UTTO",
+   "TOU/UTTO"
+  ],
+  "t": "TOU / UTTO (tractor oils)",
+  "d": "Tractor oil universal (engine, transmission and hydraulics in one) and universal tractor transmission oil."
+ },
+ {
+  "k": [
+   "CK-4",
+   "CH-4"
+  ],
+  "t": "API CK-4 / CH-4",
+  "d": "American Petroleum Institute specifications for heavy-duty diesel engine oils; CK-4 is the newer, higher-performance standard."
+ },
+ {
+  "k": [
+   "API SQ"
+  ],
+  "t": "API SQ",
+  "d": "The latest API standard for petrol-engine car oils (2025), succeeding API SP, with tighter limits on deposits, wear and low-speed pre-ignition."
+ },
+ {
+  "k": [
+   "ILSAC GF-7",
+   "GF-7"
+  ],
+  "t": "ILSAC GF-7",
+  "d": "Fuel-economy standard for car engine oils (2025), paired with API SQ; covers 0W-16 to 5W-30 grades."
+ },
+ {
+  "k": [
+   "0W-20",
+   "0W-16",
+   "0W-8",
+   "5W-30",
+   "10W-30",
+   "20W-40",
+   "15W-50"
+  ],
+  "t": "SAE viscosity grade",
+  "d": "The first number with W is cold-start thinness (lower is thinner in winter); the second is thickness at engine temperature."
+ },
+ {
+  "k": [
+   "OEM",
+   "OEMs"
+  ],
+  "t": "OEM",
+  "d": "Original equipment manufacturer: the vehicle or machine maker. OEM approvals and factory-fill deals lock in long-term lubricant demand."
+ },
+ {
+  "k": [
+   "TMT"
+  ],
+  "t": "TMT (thousand metric tonnes)",
+  "d": "A volume unit for lubricants; 1,000 TMT is 1 million tonnes (MMT)."
+ },
+ {
+  "k": [
+   "MMT"
+  ],
+  "t": "MMT (million metric tonnes)",
+  "d": "India's lubricant market was 4.91 MMT in FY 2025-26 (PPAC)."
+ },
+ {
+  "k": [
+   "OPM",
+   "operating margin",
+   "Op. margin"
+  ],
+  "t": "OPM (operating profit margin)",
+  "d": "Operating profit (before interest, depreciation and tax) as a share of sales; a quick read of pricing power against input costs."
+ },
+ {
+  "k": [
+   "TTM"
+  ],
+  "t": "TTM (trailing twelve months)",
+  "d": "The sum of the last four reported quarters."
+ },
+ {
+  "k": [
+   "B2B",
+   "B2C"
+  ],
+  "t": "B2B / B2C",
+  "d": "Business-to-business (fleets, factories, OEM fills) versus business-to-consumer (retail, bazaar, workshops)."
+ },
+ {
+  "k": [
+   "ATL",
+   "BTL"
+  ],
+  "t": "ATL / BTL",
+  "d": "Above-the-line (mass media like TV and digital ads) and below-the-line (mechanic meets, retail schemes, events) marketing."
+ },
+ {
+  "k": [
+   "PPAC"
+  ],
+  "t": "PPAC",
+  "d": "Petroleum Planning & Analysis Cell, the oil ministry's data arm; publishes national consumption figures, including lubricants."
+ },
+ {
+  "k": [
+   "FADA"
+  ],
+  "t": "FADA",
+  "d": "Federation of Automobile Dealers Associations; publishes monthly vehicle retail registrations, a lead indicator for lubricant demand."
+ },
+ {
+  "k": [
+   "EV",
+   "EVs"
+  ],
+  "t": "EV",
+  "d": "Electric vehicle. EVs need no engine oil but use gear oils, coolants, greases and specialised e-fluids."
+ },
+ {
+  "k": [
+   "toll blending"
+  ],
+  "t": "Toll blending",
+  "d": "Contract manufacturing in which one company blends lubricants in another company's plant for a fee."
+ },
+ {
+  "k": [
+   "bazaar",
+   "Bazaar"
+  ],
+  "t": "Bazaar channel",
+  "d": "India's independent retail and mechanic channel for lubricants, outside OEM dealerships and fuel stations."
+ },
+ {
+  "k": [
+   "Group III+"
+  ],
+  "t": "Group III+ base oil",
+  "d": "High-VI hydrocracked base oil (VI ~130+), close to PAO synthetics in performance; used in premium low-viscosity oils."
+ }
 ]
