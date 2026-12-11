@@ -116,5 +116,25 @@ elif "fada" in labels:
     D["pv_inventory_days"] = F.get("Passenger vehicle inventory (days)") or None
     json.dump(D, open(path, "w"), ensure_ascii=False, indent=1)
     done(True, [f"FADA {month}: total {int(tu):,} ({ty:+.2f}% YoY); two-wheelers " + next(f"{r['units']:,} ({r['yoy']:+.2f}%)" for r in rows if r["seg"] == "Two-wheeler"), f"Source: {src}"])
+elif "vahan" in labels:
+    sys.path.insert(0, str(R/"tools")); import vahan
+    try: month = dt.datetime.strptime(F.get("Month", "").strip(), "%b %Y").strftime("%b %Y")
+    except ValueError: done(False, [f"Month must look like 'Nov 2026' (got '{F.get('Month','')}')"])
+    cur, rep, e1 = vahan.parse(F.get("This month's table", ""))
+    py, rep2, e2 = vahan.parse(F["Same month last year (optional)"]) if F.get("Same month last year (optional)") else ({}, [], [])
+    errs += e1 + [f"last-year table: {x}" for x in e2]
+    for sid, d in cur.items():
+        for p, v in d.items():
+            if v < 0: errs.append(f"{sid} {p}: negative units")
+    if errs: done(False, errs + rep)
+    path = R/"data/states.json"; S = json.load(open(path)) if path.exists() else {"history": {}}
+    S["history"][month] = cur
+    pym = dt.datetime.strptime(month, "%b %Y").replace(year=int(month[-4:]) - 1).strftime("%b %Y")
+    if py: S["history"][pym] = py
+    S.update(month=month, src=F.get("Source URL") or "https://vahan.parivahan.gov.in/vahan4dashboard/", updated=str(TODAY))
+    json.dump(S, open(path, "w"), ensure_ascii=False, indent=1)
+    tot = {p: sum(d.get(p, 0) for d in cur.values()) for p in vahan.CFG["pools"]}
+    done(True, [f"Vahan {month}: {len(cur)} states. India totals: " + ", ".join(f"{vahan.CFG['pools'][p]['label']} {v:,}" for p, v in tot.items())]
+              + (["Growth view on: last year's table for " + pym + " saved."] if py else (["Growth view on: " + pym + " was already saved."] if pym in S["history"] else ["Tip: paste the same month last year to turn on the growth view."])) + rep)
 else:
-    done(False, ["This issue has no base-oil or fada label."])
+    done(False, ["This issue has no base-oil, fada or vahan label."])

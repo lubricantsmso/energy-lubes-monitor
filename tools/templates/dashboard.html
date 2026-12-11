@@ -63,6 +63,10 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,38px);let
 .g2{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}.g2e{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:940px){.g2,.g2e{grid-template-columns:1fr}}
 .lab{font-size:12px;color:var(--muted);margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}.tile{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:650;cursor:default;border:1px solid var(--line);transition:transform .15s;position:relative}
+.tile:hover{transform:scale(1.08);z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.18)}.tile span{font-size:10px;font-weight:500;opacity:.85}.tile.empty{visibility:hidden}
+.legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:10px}.legend i{flex:1;height:8px;border-radius:4px}
+@media(max-width:560px){.tile{font-size:9px;border-radius:5px}.tile span{display:none}}
 .subh{font-family:var(--serif);font-weight:500;font-size:24px;margin:40px 0 4px}
 .stack{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:6px;min-width:110px}.stack i{display:block;height:100%}
 .note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
@@ -211,6 +215,12 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
  <p class="dek" id="demdek"></p>
  <div class="card"><div id="dem"></div><div class="note" id="demnote"></div></div>
  <div class="stat3" id="demstats"></div>
+ <div id="stmap" style="display:none">
+  <h3 class="subh">Demand by state</h3><p class="lab" id="stsub"></p>
+  <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between"><div class="seg" id="stpool"></div><div class="seg" id="stview"><button class="on" data-v="u">Units</button><button data-v="sh">Share of India</button><button data-v="g">YoY growth</button></div></div>
+   <div class="g2" style="margin-top:14px;align-items:start"><div><div class="tiles" id="tiles"></div><div class="legend" id="stleg"></div></div><div class="scroll"><table id="sttop"></table></div></div>
+   <div class="note" id="stnote"></div></div>
+ </div>
 </section>
 
 <section id="lubenewsS" class="slide"><p class="eyebrow">05 <b>·</b> Market intelligence</p><h2>Lube market news</h2>
@@ -384,6 +394,29 @@ var MNC={Shell:1,Mobil:1,Motul:1,Valvoline:1,TotalEnergies:1,FUCHS:1,Idemitsu:1,
  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){grow();io.disconnect();}});},{threshold:.2});io.observe(document.getElementById("dem"));}else grow();
  window._grow=grow;})();
 
+/* state demand map */
+(function(){var S=D.states;if(!S||!S.data)return;var SD=S.data,pool=Object.keys(S.pools)[0],view="u";
+ document.getElementById("stmap").style.display="";
+ document.getElementById("stpool").innerHTML=Object.keys(S.pools).map(function(k,i){return'<button class="'+(i?"":"on")+'" data-k="'+k+'">'+esc(S.pools[k].label)+"</button>";}).join("");
+ if(!SD.py){var gb=document.querySelector('#stview [data-v="g"]');gb.disabled=true;gb.title="Paste the same month last year in the Vahan form to turn this on";gb.style.opacity=.4;}
+ var NAME={};S.layout.forEach(function(s){NAME[s.id]=s.name;});
+ function col(t,div){var a=cv("--accent"),b=cv("--blue");if(div){return t>=0?"color-mix(in srgb,var(--up) "+Math.round(20+80*Math.min(1,t))+"%,var(--surface))":"color-mix(in srgb,var(--down) "+Math.round(20+80*Math.min(1,-t))+"%,var(--surface))";}return"color-mix(in srgb,"+a+" "+Math.round(8+92*t)+"%,var(--surface))";}
+ function draw(){var P=SD.pools[pool],st=P.states,vals=Object.keys(st).map(function(k){return view==="g"?st[k].g:view==="sh"?st[k].sh:st[k].u;}).filter(function(v){return v!=null;});
+  var mx=Math.max.apply(null,vals.map(Math.abs))||1,div=view==="g";
+  var grid=[];for(var r=0;r<7;r++)for(var c=0;c<9;c++)grid.push(null);S.layout.forEach(function(s){grid[s.r*9+s.c]=s;});
+  document.getElementById("tiles").innerHTML=grid.map(function(s){if(!s)return'<div class="tile empty"></div>';var x=st[s.id],v=x?(view==="g"?x.g:view==="sh"?x.sh:x.u):null;
+   var t=v==null?0:(div?v/mx:Math.sqrt(v/mx)),bg=v==null?"var(--bg)":col(t,div),dark=!div&&t>.55||div&&Math.abs(t)>.6;
+   var lab=v==null?"–":view==="u"?(v>=1e5?(v/1e5).toFixed(1)+"L":v>=1e3?(v/1e3).toFixed(0)+"k":f(v)):view==="sh"?v.toFixed(1)+"%":(v>0?"+":"")+v.toFixed(0)+"%";
+   return'<div class="tile" style="background:'+bg+';color:'+(dark?"#fff":"var(--ink)")+'" title="'+esc(s.name)+(x?": "+f(x.u)+" units · "+x.sh.toFixed(1)+"% of India"+(x.g!=null?" · "+(x.g>0?"+":"")+x.g+"% YoY":""):": no data")+'">'+s.id+"<span>"+lab+"</span></div>";}).join("");
+  document.getElementById("stleg").innerHTML=div?'<span>falling</span><i style="background:linear-gradient(90deg,var(--down),var(--surface),var(--up))"></i><span>growing</span>':'<span>low</span><i style="background:linear-gradient(90deg,var(--surface),'+cv("--accent")+')"></i><span>high</span>';
+  var rows=Object.keys(st).map(function(k){return{k:k,x:st[k]};}).filter(function(r){return view!=="g"||r.x.sh>=1;}).sort(function(a,b){return view==="g"?((b.x.g==null?-1e9:b.x.g)-(a.x.g==null?-1e9:a.x.g)):b.x.u-a.x.u;}).slice(0,10);
+  document.getElementById("sttop").innerHTML="<tr><th>"+(view==="g"?"Fastest growing (states with 1%+ of India)":"Biggest")+" · "+esc(S.pools[pool].label)+"</th><th>Units</th><th>Share</th><th>YoY</th></tr>"+rows.map(function(r,i){return"<tr><td>"+(i+1)+". "+esc(NAME[r.k])+'</td><td class="num">'+f(r.x.u)+'</td><td class="num">'+r.x.sh.toFixed(1)+'%</td><td class="num">'+(r.x.g==null?'<span class="muted">–</span>':sg(r.x.g,1,"%"))+"</td></tr>";}).join("");
+  var top5=Object.keys(st).map(function(k){return st[k].sh;}).sort(function(a,b){return b-a;}).slice(0,5).reduce(function(a,b){return a+b;},0);
+  document.getElementById("stnote").innerHTML=esc(S.pools[pool].label)+" feed the <b>"+esc(S.pools[pool].lube)+"</b> pool. India total "+f(P.total)+(P.g!=null?" ("+sg(P.g,1,"%")+" YoY)":"")+"; the top five states take "+top5.toFixed(0)+"%. Tile positions are approximate, not to scale. New registrations drive factory-fill and first-service demand; the installed vehicle base drives most aftermarket volume.";}
+ document.getElementById("stsub").innerHTML="New vehicle registrations, "+esc(SD.month)+(SD.py?" vs "+esc(SD.py):"")+' · <a href="'+esc(SD.src)+'" target="_blank" rel="noopener">Vahan ↗</a>';
+ document.getElementById("stpool").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;pool=k;[].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});draw();});
+ document.getElementById("stview").addEventListener("click",function(e){var v=e.target.dataset.v;if(!v||e.target.disabled)return;view=v;[].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.v===v);});draw();});
+ draw();})();
 /* lube news */
 function liveItems(k){return (D.live&&D.live[k])||[];}
 function liveLi(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener">'+(n.g?'<span class="tag">'+esc(n.g)+'</span>':'<span class="live">LATEST</span>')+esc(n.t)+'</a><span class="s">'+esc(n.s)+" · "+esc(n.d)+"</span></li>";}

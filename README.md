@@ -43,6 +43,8 @@ cp config/highlights.example.json config/highlights.json   # optional: TL;DR, wa
   - *Base oil prices (weekly)*: five ranges from the Monday Lubes'n'Greases Asia report.
   - *Vehicle demand (FADA, monthly)*: units and YoY by segment.
 
+  - *State-wise registrations (Vahan, monthly)*: paste Vahan's State × Vehicle Category table; `tools/vahan.py` maps categories to lubricant pools and reports the mapping back. The state demand map (tile map: two-wheelers, cars, CVs, 3W, tractors; units, share, YoY) appears once the first month is in.
+
   `.github/workflows/data-entry.yml` validates the entry (plausible ranges, moves over 12% need a tick, segments must add up to the total), publishes and closes the issue. If something is wrong it explains why; edit the issue to retry. Only organisation members can submit.
 - **Update tracker:** `tools/check_updates.py` keeps one **data-update** issue listing what is due, with links to the forms.
 - **Optional weekly Claude task:** does the form work and the news curation for you (AGENT.md → *Weekly maintenance*).

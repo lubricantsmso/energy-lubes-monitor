@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/base_oil_public.csv data/base_oil_note.json data/demand.json data/watch.json data/updates_due.json data/updates_due.md data/qa_report.md docs/index.html
+          for f in data/base_oil_public.csv data/base_oil_note.json data/demand.json data/states.json data/watch.json data/updates_due.json data/updates_due.md data/qa_report.md docs/index.html; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Data entry from issue #$ISSUE" -m "$(cat data/form_result.md)"
           git pull --rebase origin main
           git push

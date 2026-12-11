@@ -44,6 +44,13 @@ if want > have and today.day >= 6:
     due.append({"key": "demand", "what": f"FADA vehicle retail data for {want:%b %Y}",
                 "why": f"page has {D['month']}; " + (f"{len(hits)} FADA headline(s) this month" if hits else "release window open"),
                 "how": f"Fill in the FADA form ({FORM}fada.yml), or let the weekly Claude task do it. Manual route: from FADA's release (fada.in) or reliable coverage of it: units and YoY for 2W, 3W, PV, CV, tractor, CE and total; EV units/YoY and YTD share; rural vs urban 2W growth; PV inventory days; 2–3 notes. Update data/demand.json (month, released, src, rows, notes). Keep the 'lube' mapping text."})
+# 2b. State-wise registrations (Vahan), monthly; usable from about the 5th once the previous month has settled
+sp = R/"data/states.json"; have_s = dt.datetime.strptime(json.load(open(sp))["month"], "%b %Y").date() if sp.exists() else None
+if today.day >= 5 and (have_s is None or want > have_s):
+    due.append({"key": "vahan", "what": f"State-wise registrations (Vahan) for {want:%b %Y}",
+                "why": f"map shows {have_s:%b %Y}" if have_s else "the state demand map has no data yet",
+                "how": f"Fill in the Vahan form ({FORM}vahan.yml): on vahan.parivahan.gov.in/vahan4dashboard choose State (rows) × Vehicle Category Group (columns) for {want:%b %Y}, copy the table and paste it; add the same month last year for the growth view. If Vahan is down, try again later."})
+
 # 3. Listed-company results: SEBI allows 45 days after quarter end (60 for the March quarter)
 L = json.load(open(R/"data/lube_market.json"))
 q = next((r["q"] for r in L["scoreboard"] if r.get("listed")), None)

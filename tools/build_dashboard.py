@@ -166,11 +166,30 @@ impl.insert(1, f"Raw-material cost per litre is {'rising' if mi['c13'] > 0 else 
                + (f", helped by a {abs(fxm):.1f}% stronger rupee" if fxm < -1 else f", hurt by a {fxm:.1f}% weaker rupee" if fxm > 1 else "") + ". "
                f"With raw materials at about {100 - gm_avg:.0f}% of a typical peer's sales, that means {need_txt(mi['need'])} on mineral and {need_txt(fs['need'])} on synthetics to hold gross margin, before schemes and discounts.")
 
+# ---------- state demand map (Vahan, pasted monthly via the form) ----------
+def _state_map():
+    sc = json.load(open(R/"config/states.json")); sd = None
+    if (R/"data/states.json").exists():
+        st_all = json.load(open(R/"data/states.json")); mon = st_all["month"]; cur = st_all["history"].get(mon, {})
+        pym = dt.datetime.strptime(mon, "%b %Y").replace(year=int(mon[-4:]) - 1).strftime("%b %Y"); py = st_all["history"].get(pym)
+        pools = {}
+        for pk in sc["pools"]:
+            tot = sum(x.get(pk, 0) for x in cur.values()); tpy = sum(x.get(pk, 0) for x in py.values()) if py else 0
+            st = {}
+            for sid, x in cur.items():
+                u = x.get(pk, 0); pu = (py or {}).get(sid, {}).get(pk)
+                st[sid] = dict(u=u, sh=round(u / tot * 100, 2) if tot else 0, g=round((u / pu - 1) * 100, 1) if pu else None)
+            pools[pk] = dict(total=tot, g=round((tot / tpy - 1) * 100, 1) if tpy else None, states=st)
+        sd = dict(month=mon, py=pym if py else None, src=st_all.get("src"), updated=st_all.get("updated"), pools=pools)
+    return dict(layout=[{f_: s_[f_] for f_ in ("id", "name", "c", "r")} for s_ in sc["states"]],
+                pools={pk: {f_: v_[f_] for f_ in ("label", "lube")} for pk, v_ in sc["pools"].items()}, data=sd)
+STATES = _state_map()
+
 hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json").exists() and not PUBLIC else {}
 TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
+            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
             prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=json.load(open(R/"data/watch.json")),

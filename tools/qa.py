@@ -101,6 +101,14 @@ if MGd:
         for q, v in qs.items():
             if not (0 < v < 80): err(f"gross margin {co} {q}: {v}% is implausible")
 
+# State map
+STd = load("data/states.json") if (R/"data/states.json").exists() else None
+if STd:
+    cur = STd["history"].get(STd["month"], {})
+    if len(cur) < 25: err(f"states.json {STd['month']}: only {len(cur)} states")
+    for sid, x in cur.items():
+        if any(v < 0 for v in x.values()): err(f"states.json: negative units for {sid}")
+
 # Built page
 for page in ("docs/index.html",):
     h = (R/page).read_text()

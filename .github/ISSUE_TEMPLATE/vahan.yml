@@ -1,0 +1,24 @@
+name: "State-wise registrations (Vahan, monthly)"
+description: Paste Vahan's state-wise table. The state demand map updates within a few minutes.
+title: "Vahan state data: "
+labels: ["data-entry", "vahan"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        On the **Vahan dashboard** (vahan.parivahan.gov.in/vahan4dashboard) open the report with **State** as rows and **Vehicle Category Group** as columns, pick one **month**, then select the whole table (header row included) and paste it below. Tabs or commas are both fine; RTO counts in brackets after state names are ignored.
+        Paste the **same month last year** too if you can: that turns on the growth view.
+  - type: input
+    id: month
+    attributes: {label: Month, placeholder: "Nov 2026"}
+    validations: {required: true}
+  - type: textarea
+    id: table
+    attributes: {label: This month's table, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: table_py
+    attributes: {label: Same month last year (optional), render: text}
+  - type: input
+    id: src
+    attributes: {label: Source URL, value: "https://vahan.parivahan.gov.in/vahan4dashboard/"}
