@@ -4,9 +4,9 @@
   "Castrol India": {
    "2026-09-30": {
     "rev": 1735,
-    "opm": 15,
+    "opm": 14,
     "ni": 176,
-    "src": "Screener.in"
+    "src": "Yahoo Finance"
    },
    "2025-09-30": {
     "rev": 1363,
@@ -18,9 +18,9 @@
   "Gulf Oil Lubricants": {
    "2026-09-30": {
     "rev": 1409,
-    "opm": 12,
+    "opm": 14,
     "ni": 115,
-    "src": "Screener.in"
+    "src": "Yahoo Finance"
    },
    "2025-09-30": {
     "rev": 967,
@@ -31,10 +31,10 @@
   },
   "Savita Oil Technologies": {
    "2026-09-30": {
-    "rev": 1709,
+    "rev": 1695,
     "opm": 17,
     "ni": 212,
-    "src": "Screener.in"
+    "src": "Yahoo Finance"
    },
    "2025-09-30": {
     "rev": 1076,
@@ -46,9 +46,9 @@
   "Veedol (Tide Water)": {
    "2026-09-30": {
     "rev": 649,
-    "opm": 9,
+    "opm": 11,
     "ni": 49,
-    "src": "Screener.in"
+    "src": "Yahoo Finance"
    },
    "2025-09-30": {
     "rev": 509,
