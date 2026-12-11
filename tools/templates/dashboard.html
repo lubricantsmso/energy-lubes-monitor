@@ -302,7 +302,7 @@ function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm
   '<td class="num">₹'+f(r.pat)+' cr<span class="r">'+sg(r.pg,0,"%")+' YoY</span></td>'+
   '<td class="num">₹'+f(r.ttm)+' cr</td><td class="num">₹'+f(r.mcap)+' cr</td></tr>';}).join("")+'<tr><td colspan="6"><span class="sub">'+esc(L.note)+'</span></td></tr>';
  document.getElementById("play").innerHTML=L.scoreboard.map(function(r){
-  var kp=r.listed?'<div class="kp num"><span>Sales '+sg(r.g,0,"%")+'</span><span>Margin '+r.opm+'%</span><span>Profit '+sg(r.pg,0,"%")+'</span></div>':r.psu?'<div class="kp"><span>State-owned · figures from FY26 annual report</span></div>':'<div class="kp"><span>Not listed in India · no quarterly filing</span></div>';
+  var kp=r.listed?'<div class="kp num"><span>Sales '+sg(r.g,0,"%")+'</span><span>Margin '+r.opm+'%</span><span>Profit '+sg(r.pg,0,"%")+'</span></div>':r.kp?'<div class="kp"><span>'+esc(r.kp)+'</span></div>':r.psu?'<div class="kp"><span>State-owned · figures from FY26 annual report</span></div>':'<div class="kp"><span>Not listed in India · no quarterly filing</span></div>';
   var lr=L.scoreboard.filter(function(x){return x.co===r.co;})[0];return'<div class="pb"><div class="t"><span class="nm">'+logo(lr)+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+kp+"</div>";}).join("");
  (function(){var P=L.psu;if(!P)return;var mx=Math.max.apply(null,P.rows.map(function(r){return r.vol;}));
   document.getElementById("psuh").textContent="State oil companies · "+P.fy+" annual reports";
