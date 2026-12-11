@@ -1,0 +1,1042 @@
+{
+ "_help": "FADA monthly retail by segment (units, last year, YoY %, MoM %), EV share, and FY year-to-date, parsed from FADA's own press-release PDFs by tools/fada_pdf.py. Months that only appear as 'previous month' in a later release have no last-year value unless derived.",
+ "months": {
+  "2025-12": {
+   "seg": {
+    "2W": {
+     "units": 1316891,
+     "ly": 1202600,
+     "yoy": 9.5,
+     "mom": -48.28
+    },
+    "3W": {
+     "units": 127772,
+     "ly": 93879,
+     "yoy": 36.1,
+     "mom": -4.61
+    },
+    "PV": {
+     "units": 379671,
+     "ly": 299799,
+     "yoy": 26.64,
+     "mom": -4.24
+    },
+    "TR": {
+     "units": 115001,
+     "ly": 99306,
+     "yoy": 15.8,
+     "mom": -8.75
+    },
+    "CE": {
+     "units": 5820,
+     "ly": 7145,
+     "yoy": -18.54,
+     "mom": 4.36
+    },
+    "CV": {
+     "units": 83666,
+     "ly": 67145,
+     "yoy": 24.6,
+     "mom": -9.65
+    },
+    "LCV": {
+     "units": 49251,
+     "ly": 40222,
+     "yoy": 22.45,
+     "mom": -13.04
+    },
+    "MCV": {
+     "units": 6411,
+     "ly": 4215,
+     "yoy": 52.1,
+     "mom": -11.38
+    },
+    "HCV": {
+     "units": 27941,
+     "ly": 22637,
+     "yoy": 23.43,
+     "mom": -2.51
+    },
+    "TOTAL": {
+     "units": 2028821,
+     "ly": 1769874,
+     "yoy": 14.63,
+     "mom": -38.54
+    }
+   },
+   "src": "https://fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 7.4,
+     "prev": 4.59,
+     "ly": 6.13
+    }
+   }
+  },
+  "2025-11": {
+   "seg": {
+    "2W": {
+     "units": 2546184
+    },
+    "3W": {
+     "units": 133951
+    },
+    "PV": {
+     "units": 396483
+    },
+    "TR": {
+     "units": 126033
+    },
+    "CE": {
+     "units": 5577
+    },
+    "CV": {
+     "units": 92604
+    },
+    "LCV": {
+     "units": 56637
+    },
+    "MCV": {
+     "units": 7234
+    },
+    "HCV": {
+     "units": 28659
+    },
+    "TOTAL": {
+     "units": 3300832
+    }
+   },
+   "src": "https://fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+  },
+  "2026-02": {
+   "seg": {
+    "2W": {
+     "units": 1700505,
+     "ly": 1360155,
+     "yoy": 25.02,
+     "mom": -8.22
+    },
+    "3W": {
+     "units": 117130,
+     "ly": 94162,
+     "yoy": 24.39,
+     "mom": -7.87
+    },
+    "PV": {
+     "units": 394768,
+     "ly": 313015,
+     "yoy": 26.12,
+     "mom": -23.12
+    },
+    "TR": {
+     "units": 89418,
+     "ly": 65579,
+     "yoy": 36.35,
+     "mom": -22.08
+    },
+    "CE": {
+     "units": 6721,
+     "ly": 6804,
+     "yoy": -1.22,
+     "mom": -1.65
+    },
+    "CV": {
+     "units": 100820,
+     "ly": 78219,
+     "yoy": 28.89,
+     "mom": -6.2
+    },
+    "LCV": {
+     "units": 57547,
+     "ly": 46262,
+     "yoy": 24.39,
+     "mom": -12.15
+    },
+    "MCV": {
+     "units": 8089,
+     "ly": 5797,
+     "yoy": 39.54,
+     "mom": 5.77
+    },
+    "HCV": {
+     "units": 35127,
+     "ly": 26071,
+     "yoy": 34.74,
+     "mom": 2.45
+    },
+    "TOTAL": {
+     "units": 2409362,
+     "ly": 1917934,
+     "yoy": 25.62,
+     "mom": -11.5
+    }
+   },
+   "src": "https://fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 6.57,
+     "prev": 6.63,
+     "ly": 5.64
+    },
+    "3W": {
+     "now": 56.7,
+     "prev": 59.6,
+     "ly": 56.37
+    },
+    "CV": {
+     "now": 2.03,
+     "prev": 1.92,
+     "ly": 1.02
+    },
+    "PV": {
+     "now": 3.48,
+     "prev": 3.6,
+     "ly": 3.04
+    }
+   }
+  },
+  "2026-01": {
+   "seg": {
+    "2W": {
+     "units": 1852870,
+     "ly": 1533640,
+     "yoy": 20.82,
+     "derived": true
+    },
+    "3W": {
+     "units": 127134,
+     "ly": 107013,
+     "yoy": 18.8,
+     "derived": true
+    },
+    "PV": {
+     "units": 513475,
+     "ly": 478998,
+     "yoy": 7.2,
+     "derived": true
+    },
+    "TR": {
+     "units": 114759,
+     "ly": 93372,
+     "yoy": 22.91,
+     "derived": true
+    },
+    "CE": {
+     "units": 6834,
+     "ly": 8690,
+     "yoy": -21.36,
+     "derived": true
+    },
+    "CV": {
+     "units": 107486,
+     "ly": 93499,
+     "yoy": 14.96,
+     "derived": true
+    },
+    "LCV": {
+     "units": 65505
+    },
+    "MCV": {
+     "units": 7648
+    },
+    "HCV": {
+     "units": 34287
+    },
+    "TOTAL": {
+     "units": 2722558,
+     "ly": 2315212,
+     "yoy": 17.59,
+     "derived": true
+    }
+   },
+   "src": "https://fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf",
+   "note": "Last-year figures derived from FADA's FY year-to-date tables"
+  },
+  "2026-03": {
+   "seg": {
+    "2W": {
+     "units": 1951006,
+     "ly": 1516150,
+     "yoy": 28.68,
+     "mom": 14.73
+    },
+    "3W": {
+     "units": 109777,
+     "ly": 99325,
+     "yoy": 10.52,
+     "mom": -6.28
+    },
+    "PV": {
+     "units": 440144,
+     "ly": 362304,
+     "yoy": 21.48,
+     "mom": 11.49
+    },
+    "TR": {
+     "units": 82080,
+     "ly": 74032,
+     "yoy": 10.87,
+     "mom": -8.21
+    },
+    "CE": {
+     "units": 6906,
+     "ly": 8238,
+     "yoy": -16.17,
+     "mom": 2.75
+    },
+    "CV": {
+     "units": 102536,
+     "ly": 89067,
+     "yoy": 15.12,
+     "mom": 1.7
+    },
+    "LCV": {
+     "units": 59379,
+     "ly": 53021,
+     "yoy": 11.99,
+     "mom": 3.18
+    },
+    "MCV": {
+     "units": 8326,
+     "ly": 6634,
+     "yoy": 25.5,
+     "mom": 2.93
+    },
+    "HCV": {
+     "units": 34775,
+     "ly": 29333,
+     "yoy": 18.55,
+     "mom": -1.0
+    },
+    "TOTAL": {
+     "units": 2692449,
+     "ly": 2149116,
+     "yoy": 25.28,
+     "mom": 11.75
+    }
+   },
+   "src": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 9.79,
+     "prev": 6.57,
+     "ly": 8.67
+    },
+    "3W": {
+     "now": 57.89,
+     "prev": 56.69,
+     "ly": 59.9
+    },
+    "CV": {
+     "now": 2.4,
+     "prev": 2.03,
+     "ly": 1.08
+    }
+   }
+  },
+  "2026-04": {
+   "seg": {
+    "2W": {
+     "units": 1916258,
+     "ly": 1695638,
+     "yoy": 13.01,
+     "mom": -1.78
+    },
+    "3W": {
+     "units": 106908,
+     "ly": 99741,
+     "yoy": 7.19,
+     "mom": -2.61
+    },
+    "PV": {
+     "units": 407355,
+     "ly": 363028,
+     "yoy": 12.21,
+     "mom": -7.45
+    },
+    "TR": {
+     "units": 75109,
+     "ly": 60956,
+     "yoy": 23.22,
+     "mom": -8.49
+    },
+    "CE": {
+     "units": 6348,
+     "ly": 6494,
+     "yoy": -2.25,
+     "mom": -8.08
+    },
+    "CV": {
+     "units": 99339,
+     "ly": 86364,
+     "yoy": 15.02,
+     "mom": -3.12
+    },
+    "LCV": {
+     "units": 55949,
+     "ly": 47510,
+     "yoy": 17.76,
+     "mom": -5.78
+    },
+    "MCV": {
+     "units": 9177,
+     "ly": 7222,
+     "yoy": 27.07,
+     "mom": 10.22
+    },
+    "HCV": {
+     "units": 34170,
+     "ly": 31567,
+     "yoy": 8.25,
+     "mom": -1.74
+    },
+    "TOTAL": {
+     "units": 2611317,
+     "ly": 2312221,
+     "yoy": 12.94,
+     "mom": -3.01
+    }
+   },
+   "src": "https://fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 7.76,
+     "prev": 9.79,
+     "ly": 5.46
+    },
+    "3W": {
+     "now": 60.38,
+     "prev": 57.88,
+     "ly": 62.65
+    },
+    "CV": {
+     "now": 2.26,
+     "prev": 2.4,
+     "ly": 1.04
+    },
+    "PV": {
+     "now": 5.77,
+     "prev": 5.11,
+     "ly": 3.7
+    }
+   }
+  },
+  "2026-05": {
+   "seg": {
+    "2W": {
+     "units": 1844947,
+     "ly": 1715581,
+     "yoy": 7.54,
+     "mom": -7.19
+    },
+    "3W": {
+     "units": 111526,
+     "ly": 107688,
+     "yoy": 3.56,
+     "mom": 1.29
+    },
+    "PV": {
+     "units": 402591,
+     "ly": 326656,
+     "yoy": 23.25,
+     "mom": -6.1
+    },
+    "TR": {
+     "units": 83092,
+     "ly": 74744,
+     "yoy": 11.17,
+     "mom": 5.96
+    },
+    "CE": {
+     "units": 5088,
+     "ly": 6168,
+     "yoy": -17.51,
+     "mom": -22.93
+    },
+    "CV": {
+     "units": 83823,
+     "ly": 79614,
+     "yoy": 5.29,
+     "mom": -18.33
+    },
+    "LCV": {
+     "units": 50348,
+     "ly": 46766,
+     "yoy": 7.66,
+     "mom": -13.28
+    },
+    "MCV": {
+     "units": 7630,
+     "ly": 7287,
+     "yoy": 4.71,
+     "mom": -19.28
+    },
+    "HCV": {
+     "units": 25797,
+     "ly": 25510,
+     "yoy": 1.13,
+     "mom": -26.48
+    },
+    "TOTAL": {
+     "units": 2531067,
+     "ly": 2310451,
+     "yoy": 9.55,
+     "mom": -6.75
+    }
+   },
+   "src": "https://fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 9.25,
+     "prev": 7.92,
+     "ly": 6.11
+    },
+    "3W": {
+     "now": 64.45,
+     "prev": 59.17,
+     "ly": 61.46
+    },
+    "CV": {
+     "now": 2.86,
+     "prev": 2.26,
+     "ly": 1.37
+    },
+    "PV": {
+     "now": 6.63,
+     "prev": 6.11,
+     "ly": 4.51
+    }
+   }
+  },
+  "2026-07": {
+   "seg": {
+    "2W": {
+     "units": 1818289,
+     "ly": 1417767,
+     "yoy": 28.25,
+     "mom": -1.26
+    },
+    "3W": {
+     "units": 133778,
+     "ly": 115166,
+     "yoy": 16.16,
+     "mom": 6.89
+    },
+    "PV": {
+     "units": 416555,
+     "ly": 349674,
+     "yoy": 19.13,
+     "mom": -1.68
+    },
+    "TR": {
+     "units": 117349,
+     "ly": 91604,
+     "yoy": 28.1,
+     "mom": 12.1
+    },
+    "CE": {
+     "units": 5501,
+     "ly": 3766,
+     "yoy": 46.07,
+     "mom": 3.64
+    },
+    "CV": {
+     "units": 99666,
+     "ly": 80348,
+     "yoy": 24.04,
+     "mom": 4.94
+    },
+    "LCV": {
+     "units": 61634,
+     "ly": 48284,
+     "yoy": 27.65,
+     "mom": 3.5
+    },
+    "MCV": {
+     "units": 9925,
+     "ly": 7940,
+     "yoy": 25.0,
+     "mom": -5.76
+    },
+    "HCV": {
+     "units": 28070,
+     "ly": 24048,
+     "yoy": 16.72,
+     "mom": 13.0
+    },
+    "TOTAL": {
+     "units": 2591138,
+     "ly": 2058325,
+     "yoy": 25.89,
+     "mom": -0.16
+    }
+   },
+   "src": "https://fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 11.24,
+     "prev": 10.59,
+     "ly": 7.65
+    },
+    "3W": {
+     "now": 65.08,
+     "prev": 62.66,
+     "ly": 60.33
+    },
+    "CV": {
+     "now": 3.57,
+     "prev": 3.54,
+     "ly": 1.65
+    },
+    "PV": {
+     "now": 7.9,
+     "prev": 7.91,
+     "ly": 5.14
+    }
+   }
+  },
+  "2026-06": {
+   "seg": {
+    "2W": {
+     "units": 1841460,
+     "ly": 1508422,
+     "yoy": 22.08,
+     "derived": true
+    },
+    "3W": {
+     "units": 125158,
+     "ly": 104030,
+     "yoy": 20.31,
+     "derived": true
+    },
+    "PV": {
+     "units": 423677,
+     "ly": 319468,
+     "yoy": 32.62,
+     "derived": true
+    },
+    "TR": {
+     "units": 104687,
+     "ly": 80429,
+     "yoy": 30.16,
+     "derived": true
+    },
+    "CE": {
+     "units": 5308,
+     "ly": 8882,
+     "yoy": -40.24,
+     "derived": true
+    },
+    "CV": {
+     "units": 94972,
+     "ly": 77796,
+     "yoy": 22.08,
+     "derived": true
+    },
+    "LCV": {
+     "units": 59549
+    },
+    "MCV": {
+     "units": 10532
+    },
+    "HCV": {
+     "units": 24840
+    },
+    "TOTAL": {
+     "units": 2595262,
+     "ly": 2099027,
+     "yoy": 23.64,
+     "derived": true
+    }
+   },
+   "src": "https://fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf",
+   "note": "Last-year figures derived from FADA's FY year-to-date tables"
+  },
+  "2026-08": {
+   "seg": {
+    "2W": {
+     "units": 1714610,
+     "ly": 1432537,
+     "yoy": 19.69,
+     "mom": -5.7
+    },
+    "3W": {
+     "units": 122281,
+     "ly": 112553,
+     "yoy": 8.64,
+     "mom": -8.59
+    },
+    "PV": {
+     "units": 402398,
+     "ly": 346468,
+     "yoy": 16.14,
+     "mom": -3.4
+    },
+    "TR": {
+     "units": 87977,
+     "ly": 87244,
+     "yoy": 0.84,
+     "mom": -25.03
+    },
+    "CE": {
+     "units": 5166,
+     "ly": 3930,
+     "yoy": 31.45,
+     "mom": -6.09
+    },
+    "CV": {
+     "units": 90769,
+     "ly": 79306,
+     "yoy": 14.45,
+     "mom": -8.93
+    },
+    "LCV": {
+     "units": 55972,
+     "ly": 48536,
+     "yoy": 15.32,
+     "mom": -9.19
+    },
+    "MCV": {
+     "units": 8092,
+     "ly": 7331,
+     "yoy": 10.38,
+     "mom": -18.47
+    },
+    "HCV": {
+     "units": 26640,
+     "ly": 23372,
+     "yoy": 13.98,
+     "mom": -5.09
+    },
+    "TOTAL": {
+     "units": 2423201,
+     "ly": 2062038,
+     "yoy": 17.51,
+     "mom": -6.48
+    }
+   },
+   "src": "https://fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 10.68,
+     "prev": 11.24,
+     "ly": 7.66
+    },
+    "3W": {
+     "now": 65.3,
+     "prev": 65.07,
+     "ly": 56.63
+    },
+    "CV": {
+     "now": 5.18,
+     "prev": 3.57,
+     "ly": 2.06
+    }
+   }
+  },
+  "2026-09": {
+   "seg": {
+    "2W": {
+     "units": 1790188,
+     "ly": 1345153,
+     "yoy": 33.08,
+     "mom": 4.41
+    },
+    "3W": {
+     "units": 132570,
+     "ly": 108444,
+     "yoy": 22.25,
+     "mom": 8.41
+    },
+    "PV": {
+     "units": 427213,
+     "ly": 323391,
+     "yoy": 32.1,
+     "mom": 6.17
+    },
+    "TR": {
+     "units": 76906,
+     "ly": 67612,
+     "yoy": 13.75,
+     "mom": -12.58
+    },
+    "CE": {
+     "units": 6486,
+     "ly": 4700,
+     "yoy": 38.0,
+     "mom": 25.55
+    },
+    "CV": {
+     "units": 103557,
+     "ly": 75246,
+     "yoy": 37.62,
+     "mom": 14.09
+    },
+    "LCV": {
+     "units": 62398,
+     "ly": 46519,
+     "yoy": 34.13,
+     "mom": 11.48
+    },
+    "MCV": {
+     "units": 8789,
+     "ly": 6561,
+     "yoy": 33.96,
+     "mom": 8.61
+    },
+    "HCV": {
+     "units": 32310,
+     "ly": 22097,
+     "yoy": 46.22,
+     "mom": 21.28
+    },
+    "TOTAL": {
+     "units": 2536920,
+     "ly": 1924546,
+     "yoy": 31.82,
+     "mom": 4.69
+    }
+   },
+   "src": "https://fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 11.58,
+     "prev": 10.68,
+     "ly": 8.17
+    },
+    "3W": {
+     "now": 64.9,
+     "prev": 65.3,
+     "ly": 56.65
+    },
+    "CV": {
+     "now": 4.04,
+     "prev": 5.18,
+     "ly": 2.16
+    },
+    "PV": {
+     "now": 8.45,
+     "prev": 7.63,
+     "ly": 5.74
+    }
+   }
+  },
+  "2026-10": {
+   "seg": {
+    "2W": {
+     "units": 2321419,
+     "ly": 3239949,
+     "yoy": -28.35,
+     "mom": 29.67
+    },
+    "3W": {
+     "units": 141420,
+     "ly": 136025,
+     "yoy": 3.97,
+     "mom": 6.68
+    },
+    "PV": {
+     "units": 507768,
+     "ly": 592032,
+     "yoy": -14.23,
+     "mom": 18.86
+    },
+    "TR": {
+     "units": 79285,
+     "ly": 76898,
+     "yoy": 3.1,
+     "mom": 3.09
+    },
+    "CE": {
+     "units": 7434,
+     "ly": 6090,
+     "yoy": 22.07,
+     "mom": 14.62
+    },
+    "CV": {
+     "units": 115140,
+     "ly": 112561,
+     "yoy": 2.29,
+     "mom": 11.19
+    },
+    "LCV": {
+     "units": 69148,
+     "ly": 76463,
+     "yoy": -9.57,
+     "mom": 10.82
+    },
+    "MCV": {
+     "units": 9042,
+     "ly": 7463,
+     "yoy": 21.16,
+     "mom": 2.88
+    },
+    "HCV": {
+     "units": 36879,
+     "ly": 28599,
+     "yoy": 28.95,
+     "mom": 14.14
+    },
+    "TOTAL": {
+     "units": 3172466,
+     "ly": 4163555,
+     "yoy": -23.8,
+     "mom": 25.05
+    }
+   },
+   "src": "https://fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+   "ev": {
+    "2W": {
+     "now": 9.65,
+     "prev": 11.58,
+     "ly": 4.66
+    },
+    "3W": {
+     "now": 62.63,
+     "prev": 64.89,
+     "ly": 52.19
+    },
+    "CV": {
+     "now": 4.29,
+     "prev": 4.04,
+     "ly": 1.67
+    },
+    "PV": {
+     "now": 7.3,
+     "prev": 8.45,
+     "ly": 3.55
+    }
+   }
+  },
+  "2026-11": {
+   "seg": {
+    "2W": {
+     "units": 3385408,
+     "ly": 2644230,
+     "yoy": 28.03,
+     "mom": 45.83
+    },
+    "3W": {
+     "units": 128376,
+     "ly": 137669,
+     "yoy": -6.75,
+     "mom": -9.22
+    },
+    "PV": {
+     "units": 473673,
+     "ly": 427751,
+     "yoy": 10.74,
+     "mom": -6.71
+    },
+    "TR": {
+     "units": 78226,
+     "ly": 129675,
+     "yoy": -39.68,
+     "mom": -1.34
+    },
+    "CE": {
+     "units": 6784,
+     "ly": 5858,
+     "yoy": 15.81,
+     "mom": -8.74
+    },
+    "CV": {
+     "units": 99769,
+     "ly": 96424,
+     "yoy": 3.47,
+     "mom": -13.35
+    },
+    "LCV": {
+     "units": 61071,
+     "ly": 59264,
+     "yoy": 3.05,
+     "mom": -11.68
+    },
+    "MCV": {
+     "units": 7627,
+     "ly": 7440,
+     "yoy": 2.51,
+     "mom": -15.65
+    },
+    "HCV": {
+     "units": 31020,
+     "ly": 29640,
+     "yoy": 4.66,
+     "mom": -15.89
+    },
+    "TOTAL": {
+     "units": 4172236,
+     "ly": 3441607,
+     "yoy": 21.23,
+     "mom": 31.51
+    }
+   },
+   "src": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "ev": {
+    "2W": {
+     "now": 6.61,
+     "prev": 9.65,
+     "ly": 4.72
+    },
+    "3W": {
+     "now": 63.91,
+     "prev": 62.63,
+     "ly": 61.14
+    },
+    "CV": {
+     "now": 4.08,
+     "prev": 4.29,
+     "ly": 1.83
+    },
+    "PV": {
+     "now": 7.34,
+     "prev": 7.3,
+     "ly": 4.12
+    }
+   }
+  }
+ },
+ "fy_ytd": {
+  "fy": "FY27",
+  "frm": "Apr 2026",
+  "to": "Nov 2026",
+  "rows": {
+   "2W": {
+    "ytd": 16779449,
+    "ytd_ly": 15054071,
+    "g": 11.46
+   },
+   "3W": {
+    "ytd": 1022989,
+    "ytd_ly": 924262,
+    "g": 10.68
+   },
+   "CV": {
+    "ytd": 804222,
+    "ytd_ly": 690748,
+    "g": 16.43
+   },
+   "CE": {
+    "ytd": 49111,
+    "ytd_ly": 46068,
+    "g": 6.61
+   },
+   "PV": {
+    "ytd": 3557939,
+    "ytd_ly": 3063521,
+    "g": 16.14
+   },
+   "TR": {
+    "ytd": 716622,
+    "ytd_ly": 671318,
+    "g": 6.75
+   },
+   "TOTAL": {
+    "ytd": 22930332,
+    "ytd_ly": 20449988,
+    "g": 12.13
+   }
+  },
+  "src": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf"
+ }
+}

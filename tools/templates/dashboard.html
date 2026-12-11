@@ -215,6 +215,11 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
  <p class="dek" id="demdek"></p>
  <div class="card"><div id="dem"></div><div class="note" id="demnote"></div></div>
  <div class="stat3" id="demstats"></div>
+ <div id="ftrend" style="display:none">
+  <h3 class="subh">Month, last year and year to date</h3><p class="lab" id="ftsub"></p>
+  <div class="card scroll"><table id="ftab"></table><div class="note" id="ftnote"></div></div>
+  <div class="card" style="margin-top:20px"><div class="seg" id="fseg"></div><p class="h3s" id="fchsub" style="margin:6px 0 10px"></p><div class="chartbox"><canvas id="fchart"></canvas></div></div>
+ </div>
  <div id="stmap" style="display:none">
   <h3 class="subh">Demand by state</h3><p class="lab" id="stsub"></p>
   <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between"><div class="seg" id="stpool"></div><div class="seg" id="stview"><button class="on" data-v="u">Units</button><button data-v="sh">Share of India</button><button data-v="g">YoY growth</button></div></div>
@@ -394,6 +399,30 @@ var MNC={Shell:1,Mobil:1,Motul:1,Valvoline:1,TotalEnergies:1,FUCHS:1,Idemitsu:1,
  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){grow();io.disconnect();}});},{threshold:.2});io.observe(document.getElementById("dem"));}else grow();
  window._grow=grow;})();
 
+/* FADA trends */
+(function(){var F=D.fada;if(!F)return;document.getElementById("ftrend").style.display="";
+ function L(x){return x==null?"–":x>=1e7?(x/1e7).toFixed(2)+" cr":x>=1e5?(x/1e5).toFixed(2)+" L":f(x);}
+ function sp(a){var v=a.filter(function(x){return x!=null;});if(v.length<2)return"";var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),r=hi-lo||1,W=90,H=22;
+  var pts=a.map(function(x,i){return x==null?null:(i/(a.length-1)*W).toFixed(1)+","+(H-2-(x-lo)/r*(H-4)).toFixed(1);}).filter(Boolean);
+  return'<svg width="90" height="22" viewBox="0 0 90 22"><polyline fill="none" stroke="'+cv("--accent")+'" stroke-width="1.6" points="'+pts.join(" ")+'"/></svg>';}
+ document.getElementById("ftsub").innerHTML="FADA retail registrations · "+esc(F.month)+" · financial year "+esc(F.fy_label||"")+" · calendar year "+esc(F.cy_label)+' · <a href="'+esc(F.src)+'" target="_blank" rel="noopener">FADA release ↗</a>';
+ document.getElementById("ftab").innerHTML='<tr><th>Segment</th><th>'+esc(F.month.slice(0,3))+'</th><th>Last year</th><th>YoY</th><th>MoM</th><th>FY YTD</th><th>FY YTD growth</th><th>CY YTD</th><th>CY YTD growth</th><th>12 months</th></tr>'+F.rows.map(function(r){
+  var sub=/^\s/.test(r.label),bold=r.k==="TOTAL";
+  return'<tr'+(bold?' style="font-weight:650"':'')+'><td'+(sub?' style="padding-left:18px;color:var(--muted)"':'')+'>'+esc(r.label.trim())+'</td><td class="num">'+L(r.units)+'</td><td class="num muted">'+L(r.ly)+'</td><td class="num">'+sg(r.yoy,1,"%")+'</td><td class="num">'+sg(r.mom,1,"%")+'</td>'+
+  '<td class="num">'+L(r.fy)+'</td><td class="num">'+sg(r.fy_g,1,"%")+'</td><td class="num">'+L(r.cy)+'</td><td class="num">'+sg(r.cy_g,1,"%")+'</td><td>'+sp(r.trend)+"</td></tr>";}).join("");
+ document.getElementById("ftnote").textContent="L = lakh, cr = crore. FY YTD is FADA's own financial-year table; CY YTD adds up FADA's monthly figures. "+(F.series.derived.length?"For "+F.series.derived.map(function(k){return new Date(k+"-15").toLocaleDateString("en-IN",{month:"short",year:"numeric"});}).join(" and ")+", last-year figures are derived from FADA's year-to-date tables and units are as revised in the following month's release. ":"")+"Commercial-vehicle sub-segments have no year-to-date totals in FADA's tables.";
+ var SEGL={"2W":"Two-wheelers","PV":"Passenger vehicles","CV":"Commercial vehicles","HCV":"Heavy CV","3W":"Three-wheelers","TR":"Tractors","TOTAL":"Total"},cur="2W",FC=null;
+ document.getElementById("fseg").innerHTML=Object.keys(SEGL).map(function(k,i){return'<button class="'+(i?"":"on")+'" data-k="'+k+'">'+SEGL[k]+"</button>";}).join("");
+ function draw(){var S=F.series,d=S.seg[cur],ev=S.ev[cur],labs=S.months.map(function(k){return new Date(k+"-15").toLocaleDateString("en-IN",{month:"short",year:"2-digit"});});
+  document.getElementById("fchsub").textContent=SEGL[cur]+": monthly retail this year (bars) vs the same month last year (line)"+(ev&&ev.some(function(x){return x!=null;})?"; EV share on the right axis":"");
+  if(!chartsOK("fchart"))return;if(FC)FC.destroy();
+  var ds=[{type:"bar",label:"This year",data:d.units,backgroundColor:C1+"cc",borderRadius:5,order:2,yAxisID:"y"},{type:"line",label:"Last year",data:d.ly,borderColor:C3,backgroundColor:C3,borderWidth:2,pointRadius:3,tension:.25,spanGaps:true,order:1,yAxisID:"y"}];
+  if(ev&&ev.some(function(x){return x!=null;}))ds.push({type:"line",label:"EV share %",data:ev,borderColor:C4,backgroundColor:C4,borderDash:[5,4],borderWidth:2,pointRadius:2,spanGaps:true,order:0,yAxisID:"y2"});
+  FC=new Chart(document.getElementById("fchart"),{data:{labels:labs,datasets:ds},options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+   plugins:{legend:LEG,tooltip:{callbacks:{label:function(t){return t.dataset.label+": "+(t.dataset.yAxisID==="y2"?t.parsed.y+"%":f(t.parsed.y));}}}},
+   scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:function(v){return v>=1e5?(v/1e5).toFixed(0)+"L":v>=1e3?(v/1e3).toFixed(0)+"k":v;}}},y2:{display:ds.length>2,position:"right",grid:{display:false},ticks:{callback:function(v){return v+"%";}}}}}});}
+ document.getElementById("fseg").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;cur=k;[].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});draw();});
+ draw();})();
 /* state demand map */
 (function(){var S=D.states;if(!S||!S.data)return;var SD=S.data,pool=Object.keys(S.pools)[0],view="u";
  document.getElementById("stmap").style.display="";

@@ -61,7 +61,7 @@ labelled **data-update**). Once a week, an agent works through that list:
 1. Get the repo: `gh repo clone lubricantsmso/energy-lubes-monitor` (or `git pull` an existing clone). Create a venv with `pandas certifi` if needed.
 2. Read `data/updates_due.md` (anything entered through the GitHub forms or picked up automatically is no longer listed). Do each item's **How** line. Typical cases:
    - **base_oil**: read each new Lubes'n'Greases weekly Asia report (URL number +1 per week; 132 = 7 Dec 2026) with your web-fetch tool. Take the **FOB Asia** ranges only. Re-read at least the newest report to confirm the numbers before writing. If a site refuses automated access, stop and report; never work around a block.
-   - **demand**: FADA's monthly release (or two independent reports of it). Units must sum to the total.
+   - **demand**: find FADA's monthly press-release PDF on fada.in and run the FADA form route locally: `ISSUE_LABELS=fada ISSUE_BODY=$'### FADA press-release PDF link\n\n<url>' .venv/bin/python tools/apply_form.py` (updates data/demand.json and data/fada_history.json).
    - **results**: Screener.in pages linked in each scoreboard row, or the BSE filing. Same quarter for all four listed companies.
    - **news / lube**: 5–6 dated articles per section from the last 7 days; update brand `move` texts and the two `themes`; mark single-source or undated claims with ⚠️.
 3. Run, in order: `fetch_public_data.py`, `fetch_prices.py`, `fetch_news.py`, `watch_calendar.py`, `build_dashboard.py --public`, `qa.py`, `check_updates.py`. Fix every QA error before committing.

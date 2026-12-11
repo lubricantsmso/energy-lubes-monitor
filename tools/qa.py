@@ -101,6 +101,16 @@ if MGd:
         for q, v in qs.items():
             if not (0 < v < 80): err(f"gross margin {co} {q}: {v}% is implausible")
 
+# FADA history
+FHd = load("data/fada_history.json") if (R/"data/fada_history.json").exists() else None
+if FHd:
+    for mk, mv in FHd["months"].items():
+        sg_ = mv.get("seg", {}); tot = sg_.get("TOTAL", {}).get("units")
+        parts = [sg_.get(k, {}).get("units") for k in ("2W", "3W", "PV", "TR", "CE", "CV")]
+        if tot and all(p_ is not None for p_ in parts) and abs(sum(parts) - tot) > tot * 0.01: err(f"FADA {mk}: segments add up to {sum(parts):,}, total {tot:,}")
+    if Dm and dt.datetime.strptime(Dm["month"], "%b %Y").strftime("%Y-%m") not in FHd["months"]:
+        warn(f"FADA history has no entry for {Dm['month']} (page summary and trends differ)")
+
 # State map
 STd = load("data/states.json") if (R/"data/states.json").exists() else None
 if STd:

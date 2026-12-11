@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install pandas certifi
+        run: pip install pandas certifi pypdf
       - name: Fetch public market data (FRED)
         run: python tools/fetch_public_data.py
       - name: Fetch latest futures, FX and index closes (Yahoo Finance)

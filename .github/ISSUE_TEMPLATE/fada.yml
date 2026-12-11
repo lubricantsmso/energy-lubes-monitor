@@ -6,19 +6,23 @@ body:
   - type: markdown
     attributes:
       value: |
-        From FADA's monthly press release (fada.in). Units are plain numbers (no commas needed); YoY is a percentage, negative if down.
+        **Easiest:** paste the link to FADA's monthly press-release PDF (fada.in → Press Release → right-click the PDF → Copy link). Everything is read from it: all segments, last year, MoM, YoY, FY year-to-date and EV share.
+        Without the PDF, fill in Month, Release date, Source URL, the segment lines and the total by hand.
+  - type: input
+    id: pdf
+    attributes: {label: FADA press-release PDF link, placeholder: "https://fada.in/images/press-release/...pdf"}
   - type: input
     id: month
     attributes: {label: Month, placeholder: "Dec 2026"}
-    validations: {required: true}
+    validations: {required: false}
   - type: input
     id: released
     attributes: {label: Release date, placeholder: "2027-01-07"}
-    validations: {required: true}
+    validations: {required: false}
   - type: input
     id: src
     attributes: {label: Source URL, placeholder: "https://fada.in/..."}
-    validations: {required: true}
+    validations: {required: false}
   - type: textarea
     id: segments
     attributes:
@@ -31,11 +35,11 @@ body:
         Three-wheeler: , 
         Tractor: , 
         Construction equipment: , 
-    validations: {required: true}
+    validations: {required: false}
   - type: input
     id: total
     attributes: {label: "Total: units, YoY%", placeholder: "4172236, 21.23"}
-    validations: {required: true}
+    validations: {required: false}
   - type: input
     id: ev
     attributes: {label: "EV retail: units, YoY%", placeholder: "345000, 50.87"}

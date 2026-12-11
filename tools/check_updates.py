@@ -43,7 +43,7 @@ if want > have and today.day >= 6:
     hits = [x for x in rss("FADA vehicle retail sales", "10d") if x["d"] and x["d"] >= today.replace(day=1)]
     due.append({"key": "demand", "what": f"FADA vehicle retail data for {want:%b %Y}",
                 "why": f"page has {D['month']}; " + (f"{len(hits)} FADA headline(s) this month" if hits else "release window open"),
-                "how": f"Fill in the FADA form ({FORM}fada.yml), or let the weekly Claude task do it. Manual route: from FADA's release (fada.in) or reliable coverage of it: units and YoY for 2W, 3W, PV, CV, tractor, CE and total; EV units/YoY and YTD share; rural vs urban 2W growth; PV inventory days; 2–3 notes. Update data/demand.json (month, released, src, rows, notes). Keep the 'lube' mapping text."})
+                "how": f"Paste the link to FADA's monthly press-release PDF into the FADA form ({FORM}fada.yml); everything (segments, last year, YTD, EV share) is read from it. Or let the weekly Claude task do it. Manual route: from FADA's release (fada.in) or reliable coverage of it: units and YoY for 2W, 3W, PV, CV, tractor, CE and total; EV units/YoY and YTD share; rural vs urban 2W growth; PV inventory days; 2–3 notes. Update data/demand.json (month, released, src, rows, notes). Keep the 'lube' mapping text."})
 # 2b. State-wise registrations (Vahan), monthly; usable from about the 5th once the previous month has settled
 sp = R/"data/states.json"; have_s = dt.datetime.strptime(json.load(open(sp))["month"], "%b %Y").date() if sp.exists() else None
 if today.day >= 5 and (have_s is None or want > have_s):

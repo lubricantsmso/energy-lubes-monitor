@@ -75,6 +75,53 @@ if "base-oil" in labels:
     json.dump(note, open(R/"data/base_oil_note.json", "w"), ensure_ascii=False, indent=1)
     done(True, [f"Added {len(new)} base oil prices for {d}: " + ", ".join(f"{r['grade']} {r['low']}-{r['high']}" for r in new), f"Source: {url}"])
 
+elif "fada" in labels and F.get("FADA press-release PDF link", "").startswith("http"):
+    import ssl, urllib.request, tempfile, certifi
+    sys.path.insert(0, str(R/"tools")); import fada_pdf
+    url = F["FADA press-release PDF link"].strip()
+    if not re.match(r"https://(www\.)?fada\.in/", url): done(False, ["The PDF link must be on fada.in"])
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "energy-briefer/1.0"}), timeout=90,
+                                     context=ssl.create_default_context(cafile=certifi.where())).read()
+        if not raw.startswith(b"%PDF"): raise ValueError("the link did not return a PDF")
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as tf:
+            tf.write(raw); tf.flush(); o = fada_pdf.parse(tf.name)
+    except Exception as e:
+        done(False, [f"Could not read the PDF: {e}"])
+    r = o["rows"]; need = ["2W", "3W", "PV", "TR", "CE", "CV", "TOTAL"]
+    miss = [k for k in need if k not in r]
+    if miss: done(False, [f"PDF read, but these rows were not found: {', '.join(miss)}"])
+    ssum = sum(r[k]["units"] for k in need[:-1])
+    if abs(ssum - r["TOTAL"]["units"]) > r["TOTAL"]["units"] * 0.01: done(False, [f"segments add up to {ssum:,} but the PDF total is {r['TOTAL']['units']:,}"])
+    mk = dt.datetime.strptime(o["month"], "%b %Y").strftime("%Y-%m")
+    hp = R/"data/fada_history.json"; FH = json.load(open(hp)) if hp.exists() else {"months": {}}
+    if mk in FH["months"] and FH["months"][mk].get("seg", {}).get("TOTAL", {}).get("ly") is not None and FH["months"][mk].get("src") == url:
+        done(False, [f"{o['month']} from this PDF is already on the page"])
+    FH["months"][mk] = {"seg": {k: {"units": v["units"], "ly": v["ly"], "yoy": v["yoy"], "mom": v["mom"]} for k, v in r.items()}, "src": url, "ev": o["ev"]}
+    y, m_ = map(int, mk.split("-")); pk = f"{y - (m_ == 1)}-{(m_ - 2) % 12 + 1:02d}"
+    FH["months"].setdefault(pk, {"seg": {}, "src": url})
+    for k, v in r.items(): FH["months"][pk]["seg"].setdefault(k, {}).update(units=v["prev"])  # revised previous month
+    if o.get("ytd"): FH["fy_ytd"] = dict(o["ytd"], src=url)
+    json.dump(FH, open(hp, "w"), ensure_ascii=False, indent=1)
+    path = R/"data/demand.json"; D = json.load(open(path)); lube = {x["seg"]: x["lube"] for x in D["rows"]}
+    MAP = {"Two-wheeler": "2W", "Passenger vehicle": "PV", "Commercial vehicle": "CV", "Three-wheeler": "3W", "Tractor": "TR", "Construction equipment": "CE"}
+    D.update(month=o["month"], released=str(TODAY), src=url, source="FADA vehicle retail data (press release)", total=r["TOTAL"]["units"], total_yoy=r["TOTAL"]["yoy"],
+             rows=[{"seg": sname, "units": r[k]["units"], "yoy": r[k]["yoy"], "lube": lube.get(sname, "")} for sname, k in MAP.items()])
+    def pair(label):
+        v = F.get(label, "")
+        try: return two(v)
+        except Exception: return None, None
+    es, esp = pair("EV share of retail, year to date: this year %, last year %"); ru, ur = pair("Two-wheeler growth: rural %, urban %")
+    for k_, v_ in (("ev_pen_ytd", es), ("ev_pen_ytd_py", esp), ("rural_2w_yoy", ru), ("urban_2w_yoy", ur)): D[k_] = v_
+    D["ev_units"] = D["ev_yoy"] = None
+    D["pv_inventory_days"] = F.get("Passenger vehicle inventory (days)") or None
+    D["notes"] = [l.strip("-• ").strip() for l in F.get("Notes (optional, one per line)", "").splitlines() if l.strip()]
+    json.dump(D, open(path, "w"), ensure_ascii=False, indent=1)
+    done(True, [f"FADA {o['month']} read from the PDF: total {r['TOTAL']['units']:,} ({r['TOTAL']['yoy']:+.2f}% YoY); "
+                + ", ".join(f"{k} {r[k]['units']:,} ({r[k]['yoy']:+.1f}%)" for k in need[:-1]),
+                (f"FY year-to-date ({o['ytd']['frm']} – {o['ytd']['to']}) updated." if o.get("ytd") else "No FY year-to-date table found in this PDF."),
+                "EV share by segment: " + (", ".join(f"{k} {v['now']}%" for k, v in o["ev"].items()) or "not found"), f"Source: {url}"])
+
 elif "fada" in labels:
     path = R/"data/demand.json"; D = json.load(open(path)); lube = {r["seg"]: r["lube"] for r in D["rows"]}
     try:

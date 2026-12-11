@@ -41,7 +41,7 @@ cp config/highlights.example.json config/highlights.json   # optional: TL;DR, wa
 - **Top stories:** `tools/fetch_news.py` ranks the day's lube headlines with fixed rules: market share, results, pricing, capacity, launches, campaigns and schemes score highest; trusted outlets and recent stories get a boost; same-story duplicates are merged and each brand is capped at two. Each brand card shows its latest India headline.
 - **Forms for the two things no free feed provides** (Issues → New issue):
   - *Base oil prices (weekly)*: five ranges from the Monday Lubes'n'Greases Asia report.
-  - *Vehicle demand (FADA, monthly)*: units and YoY by segment.
+  - *Vehicle demand (FADA, monthly)*: just paste the link to FADA's press-release PDF. `tools/fada_pdf.py` reads the month, previous month, same month last year, MoM/YoY, FY year-to-date and EV share; `data/fada_history.json` keeps the series behind the month / last-year / YTD table and the 12-month chart.
 
   - *State-wise registrations (Vahan, monthly)*: paste Vahan's State × Vehicle Category table; `tools/vahan.py` maps categories to lubricant pools and reports the mapping back. The state demand map (tile map: two-wheelers, cars, CVs, 3W, tractors; units, share, YoY) appears once the first month is in.
 

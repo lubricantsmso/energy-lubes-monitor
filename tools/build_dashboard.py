@@ -185,11 +185,42 @@ def _state_map():
                 pools={pk: {f_: v_[f_] for f_ in ("label", "lube")} for pk, v_ in sc["pools"].items()}, data=sd)
 STATES = _state_map()
 
+# ---------- FADA trends: month, last year, YTD ----------
+def _fada_trends():
+    fp = R/"data/fada_history.json"
+    if not fp.exists(): return None
+    FH = json.load(open(fp)); M = FH["months"]; keys = sorted(M)
+    last = keys[-1]; ly_ = lambda k: f"{int(k[:4]) - 1}{k[4:]}"
+    SEGS = [("2W", "Two-wheelers"), ("PV", "Passenger vehicles"), ("CV", "Commercial vehicles"), ("LCV", "  Light CV"), ("MCV", "  Medium CV"), ("HCV", "  Heavy CV"),
+            ("3W", "Three-wheelers"), ("TR", "Tractors"), ("CE", "Construction equipment"), ("TOTAL", "Total")]
+    yr = last[:4]; cy = [k for k in keys if k.startswith(yr)]
+    fy_rows = FH.get("fy_ytd", {}).get("rows", {})
+    rows = []
+    for sk, lab in SEGS:
+        cur = M[last]["seg"].get(sk)
+        if not cur: continue
+        cy_u = [M[k]["seg"].get(sk, {}).get("units") for k in cy]; cy_l = [M[k]["seg"].get(sk, {}).get("ly") for k in cy]
+        cy_ok = all(v is not None for v in cy_u + cy_l)
+        trend = [M[k]["seg"].get(sk, {}).get("units") for k in keys[-12:]]
+        rows.append(dict(k=sk, label=lab, units=cur["units"], ly=cur.get("ly"), yoy=cur.get("yoy"), mom=cur.get("mom"),
+                         fy=fy_rows.get(sk, {}).get("ytd"), fy_ly=fy_rows.get(sk, {}).get("ytd_ly"), fy_g=fy_rows.get(sk, {}).get("g"),
+                         cy=sum(cy_u) if cy_ok else None, cy_ly=sum(cy_l) if cy_ok else None,
+                         cy_g=round((sum(cy_u) / sum(cy_l) - 1) * 100, 2) if cy_ok and sum(cy_l) else None, trend=trend))
+    series = {"months": keys[-12:], "seg": {sk: {"units": [M[k]["seg"].get(sk, {}).get("units") for k in keys[-12:]],
+                                                 "ly": [M[k]["seg"].get(sk, {}).get("ly") for k in keys[-12:]]} for sk, _ in SEGS},
+              "ev": {sk: [M[k].get("ev", {}).get(sk, {}).get("now") for k in keys[-12:]] for sk in ("2W", "3W", "PV", "CV")},
+              "derived": [k for k in keys[-12:] if M[k].get("note")]}
+    fy = FH.get("fy_ytd", {})
+    return dict(month=dt.datetime.strptime(last, "%Y-%m").strftime("%b %Y"), cy_label=f"Jan–{dt.datetime.strptime(last, '%Y-%m'):%b %Y}",
+                fy_label=f"{fy.get('frm', '')[:3]}–{fy.get('to', '')} ({fy.get('fy', '')})" if fy else None, rows=rows, series=series,
+                src=M[last].get("src"), fy_src=fy.get("src"))
+FT = _fada_trends()
+
 hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json").exists() and not PUBLIC else {}
 TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
+            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, fada=FT, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
             prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=json.load(open(R/"data/watch.json")),
