@@ -59,7 +59,7 @@ hand-curated data that is due (`tools/check_updates.py` → `data/updates_due.md
 labelled **data-update**). Once a week, an agent works through that list:
 
 1. Get the repo: `gh repo clone lubricantsmso/energy-lubes-monitor` (or `git pull` an existing clone). Create a venv with `pandas certifi` if needed.
-2. Read `data/updates_due.md`. Do each item's **How** line. Typical cases:
+2. Read `data/updates_due.md` (anything entered through the GitHub forms or picked up automatically is no longer listed). Do each item's **How** line. Typical cases:
    - **base_oil**: read each new Lubes'n'Greases weekly Asia report (URL number +1 per week; 132 = 7 Dec 2026) with your web-fetch tool. Take the **FOB Asia** ranges only. Re-read at least the newest report to confirm the numbers before writing. If a site refuses automated access, stop and report; never work around a block.
    - **demand**: FADA's monthly release (or two independent reports of it). Units must sum to the total.
    - **results**: Screener.in pages linked in each scoreboard row, or the BSE filing. Same quarter for all four listed companies.

@@ -98,19 +98,27 @@ insights = [
 ]
 if DEM:
     tw = D2["Two-wheeler"]
+    ev = f" EVs {DEM['ev_pen_ytd']}% of retail YTD." if DEM.get("ev_pen_ytd") is not None else ""
     insights.append(dict(e=f"Demand · {DEM['month']} retail", big=f"{tw['yoy']:+.0f}%", u=" 2W", d=D2["Passenger vehicle"]["yoy"], dl="passenger vehicles",
-       t=f"Record {tw['units']/1e5:.1f} lakh two-wheelers (festive timing). Tractors {pp(D2['Tractor']['yoy'],0)}. EVs {DEM['ev_pen_ytd']}% of retail YTD."))
+       t=f"{tw['units']/1e5:.1f} lakh two-wheelers retailed. Tractors {pp(D2['Tractor']['yoy'],0)}.{ev}"))
 impl = []
 if g2 and g3:
     g1 = cg.get("Gr I SN150")
     impl.append(f"Base oil costs are moving in different directions. Over three months Group II 150N is {pp(g2['c13'])}, Group I SN150 {pp(g1['c13'])} and Group III 4cSt {pp(g3['c13'])}. "
                 + ("Blends that can move from Group I to Group II gain cost room; full synthetics need firm pricing." if g2["c13"] < g1["c13"] else "Watch the spread between grades for pricing room by tier."))
-impl.append(f"Pass-through is uneven. Listed peers grew sales {pp(peer_g)} but {short(worst['co'])}'s operating margin fell {abs(worst['dopm']):.0f} pts to {worst['opm']}% "
-            f"while {short(best['co'])} gained {best['dopm']:.0f} pts. Expect the squeezed players to lean on price action and channel schemes.")
+spread = best["dopm"] - worst["dopm"]
+impl.append((f"Pass-through is uneven. Listed peers' combined sales were {pp(peer_g)} year on year, but {short(worst['co'])}'s operating margin moved {pts(worst['dopm'])} to {worst['opm']}% "
+             f"while {short(best['co'])}'s moved {pts(best['dopm'])}. Expect the squeezed players to lean on price action and channel schemes.") if spread >= 4 else
+            (f"Margins moved together. Listed peers' combined sales were {pp(peer_g)} year on year, with operating margins within {spread:.0f} pts of each other's change."))
 if DEM:
-    impl.append(f"Two-wheelers are running hot: {pp(D2['Two-wheeler']['yoy'])} in {DEM['month']}, rural {pp(DEM['rural_2w_yoy'])}. Prioritise MCO availability and mechanic programmes outside the metros; "
-                f"tractors at {pp(D2['Tractor']['yoy'])} soften tractor-oil (TOU/UTTO) demand.")
-    impl.append(f"EVs are {DEM['ev_pen_ytd']}% of retail so far this year (was {DEM['ev_pen_ytd_py']}%). E-fluids, coolants and greases are the hedge as the engine-oil pool shifts.")
+    y2 = D2["Two-wheeler"]["yoy"]; yt = D2["Tractor"]["yoy"]
+    lead = "Two-wheelers are running hot" if y2 > 10 else "Two-wheeler demand is growing" if y2 >= 0 else "Two-wheeler demand is falling"
+    rural = f", rural {pp(DEM['rural_2w_yoy'])}" if DEM.get("rural_2w_yoy") is not None else ""
+    act = "Prioritise MCO availability and mechanic programmes outside the metros" if y2 >= 0 else "Expect slower MCO offtake; protect share with retail and mechanic schemes"
+    impl.append(f"{lead}: {pp(y2)} in {DEM['month']}{rural}. {act}; tractors at {pp(yt)} {'soften' if yt < 0 else 'support'} tractor-oil (TOU/UTTO) demand.")
+    if DEM.get("ev_pen_ytd") is not None:
+        was = f" (was {DEM['ev_pen_ytd_py']}%)" if DEM.get("ev_pen_ytd_py") is not None else ""
+        impl.append(f"EVs are {DEM['ev_pen_ytd']}% of retail so far this year{was}. E-fluids, coolants and greases are the hedge as the engine-oil pool shifts.")
 impl += LUBE.get("themes", [])
 
 hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json").exists() and not PUBLIC else {}

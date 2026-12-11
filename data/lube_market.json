@@ -9,7 +9,8 @@
    "q": "FY26",
    "src": "https://www.iocl.com/uploads/Integrated-Annual-Report-2025-26/assets/pdfs/statutory-reports/directors-report.pdf",
    "move": "FY26 lube sales 899 TMT (+17.8%), automotive 286 TMT (+27%); 41 new OEM approvals; 'Servo Dost' loyalty programme; new integrated lube blending complex at Manali; Group III/III+ base oil production started.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Indian_Oil_Logo.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Indian_Oil_Logo.svg",
+   "tag": "SERVO"
   },
   {
    "co": "Castrol India",
@@ -22,10 +23,12 @@
    "pat": 176,
    "pat_py": 228,
    "ttm": 6591,
-   "mcap": 18995,
+   "mcap": 18982,
    "src": "https://www.screener.in/company/CASTROLIND/",
    "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and a SEBI-regulated open offer to minority shareholders is under way.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg",
+   "mcap_date": "2026-12-11",
+   "tag": "Castrol"
   },
   {
    "co": "HP Lubricants (HPCL)",
@@ -34,7 +37,8 @@
    "q": "FY26",
    "src": "https://www.hindustanpetroleum.com/documents/pdf/HPCL_IR%202026_C2C%20Design_v19_30.07.2026_Single_24%20MB.pdf",
    "move": "FY26 sales 686 TMT incl. >6 TMT exports; 16% of branded commercial-auto and 15% of industrial lubes; 50+ OEM tie-ups incl. exclusive Bajaj 3W supply; Futur-X premium DEO and scooter oils; 340 TMT blending capacity across four plants.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Hindustan_Petroleum_logo.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Hindustan_Petroleum_logo.svg",
+   "tag": "HP Lubes"
   },
   {
    "co": "Bharat Petroleum MAK",
@@ -43,7 +47,8 @@
    "q": "FY26",
    "src": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/bc601ffe-f7af-421d-a32e-d6c2ea3f4454.pdf",
    "move": "FY26 sales 429 TMT, down from 472; share among PSU oil companies 22.1% (24.6%). Added 1,509 MAK Serve garages (2,100+ total), 22 new grades, Rasayani plant Phase 1 (₹527 cr); Rahul Dravid as ambassador; 10,000+ mechanics BS6-certified.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bharat_Petroleum_logo.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bharat_Petroleum_logo.svg",
+   "tag": "MAK"
   },
   {
    "co": "Gulf Oil Lubricants",
@@ -56,10 +61,12 @@
    "pat": 115,
    "pat_py": 84,
    "ttm": 4809,
-   "mcap": 5424,
+   "mcap": 5494,
    "src": "https://www.screener.in/company/GULFOILLUB/consolidated/",
    "move": "'Kuch Behad Kar' platform with MS Dhoni for everyday commuter bikes (Sep 2026); B2B 'Dream Beyond, Do Beyond' (Jun 2026); marketing spend >₹100 cr/yr, ~50:50 ATL/BTL.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg",
+   "mcap_date": "2026-12-11",
+   "tag": "Gulf"
   },
   {
    "co": "Shell Lubricants India",
@@ -70,7 +77,8 @@
    "pat": null,
    "src": "https://www.autocarpro.in/news/shell-launches-four-synthetic-lubricants-for-indian-auto-aftermarket-136182",
    "move": "Aims for India's top five and market leadership in segments by 2030; 4 aftermarket synthetics from ₹590/L (Nov 2026); Ferrari-led 'Unleash the Power Within' campaign for Helix Ultra API SQ.",
-   "logo": "logos/shell.png"
+   "logo": "logos/shell.png",
+   "tag": "Shell"
   },
   {
    "co": "Mobil (ExxonMobil Lubricants India)",
@@ -81,7 +89,8 @@
    "pat": null,
    "src": "https://themachinemaker.com/amtex/mobil-reinforces-its-commitment-to-indias-manufacturing-future-at-amtex-2026/",
    "move": "First Indian lubricant plant (Raigad, Maharashtra, ~₹900 cr) began operations Dec 2026; 'Fill With Mobil' industrial push; Mobil 1 campaign with Hrithik and Rakesh Roshan; Delvac trucker campaign.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Mobil_logo.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Mobil_logo.svg",
+   "tag": "Mobil"
   },
   {
    "co": "Valvoline Cummins",
@@ -90,7 +99,8 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/34/Valvoline_company_logo.svg",
    "src": "https://www.autocarpro.in/news/valvoline-cummins-india-launches-indias-first-full-synthetic-ck4-engine-oil-128956",
    "move": "50:50 JV of Valvoline Global and Cummins India; FY26 revenue ≈₹3,010 cr, +28% ⚠️ (secondary source). Launched India's first full-synthetic CK-4 diesel oil for fleets; supplies Mahindra's Maximile lubricants through Mahindra dealers and spares outlets; FIFA World Cup 2026 campaign 'The Original Engine Oil. For the Driven.' rolled out first in India.",
-   "kp": "Joint venture · not listed; partner Cummins India is"
+   "kp": "Joint venture · not listed; partner Cummins India is",
+   "tag": "Valvoline"
   },
   {
    "co": "APAR Industries (lubricants)",
@@ -100,7 +110,8 @@
    "logo": null,
    "src": "https://tele.net.in/finance/apar-reports-strong-financial-and-operational-performance-for-year-ended-march-31-2026-12510455",
    "move": "Specialty oils & lubricants segment (transformer and process oils plus automotive lubes) earned ≈₹5,373 cr in FY26, about 22% of group revenue; volume +9% to ≈632,000 KL. Q4 slowed on Middle East disruption; new specialty-oil supply deal with Saudi Aramco's Luberef at Yanbu.",
-   "kp": "Listed (APAR) · lubes reported inside the specialty-oils segment"
+   "kp": "Listed (APAR) · lubes reported inside the specialty-oils segment",
+   "tag": "APAR"
   },
   {
    "co": "Savita Oil Technologies",
@@ -113,10 +124,12 @@
    "pat": 212,
    "pat_py": 41,
    "ttm": 5487,
-   "mcap": 3909,
+   "mcap": 3915,
    "src": "https://www.screener.in/company/SOTL/consolidated/",
    "move": "Transformer oils and specialty plus the Savsol auto brand; margins jumped as higher input costs were passed through.",
-   "logo": "logos/savita.png"
+   "logo": "logos/savita.png",
+   "mcap_date": "2026-12-11",
+   "tag": "Savita"
   },
   {
    "co": "Veedol (Tide Water)",
@@ -129,10 +142,12 @@
    "pat": 49,
    "pat_py": 41,
    "ttm": 2403,
-   "mcap": 2308,
+   "mcap": 2246,
    "src": "https://www.screener.in/company/VEEDOL/consolidated/",
    "move": "Renamed from Tide Water Oil to Veedol Corporation; leadership change reported Nov 2026 ⚠️.",
-   "logo": null
+   "logo": null,
+   "mcap_date": "2026-12-11",
+   "tag": "Veedol"
   },
   {
    "co": "Motul India",
@@ -143,7 +158,8 @@
    "pat": null,
    "src": "https://www.autocarpro.in/news/exclusive-motul-india-plans-new-manufacturing-line-to-support-growth-132627",
    "move": "Targets #1 in India's 2W lubricant market; MotoGP-licensed GP Series 2W oils launched Dec 2026; local-for-local reboot and a new production line; eyeing data-centre cooling fluids. Reported FY27 revenue target ₹1,220–1,250 cr ⚠️ (single source).",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Motul_logo.svg"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Motul_logo.svg",
+   "tag": "Motul"
   },
   {
    "co": "TotalEnergies Marketing India",
@@ -151,7 +167,8 @@
    "q": "—",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Logo_TotalEnergies_%282021%29.png",
    "src": "https://themachinemaker.com/news/totalenergies-marketing-india-private-limited-hosts-annual-distributor-convention/",
-   "move": "Quartz car oils relaunched to API SQ / ILSAC GF-7 (incl. 0W-16 and 0W-20), blended in India. Feb 2026 convention with 200 distributors launched Hi-Perf Royal Cruiser 15W-50, Hi-Perf Scooter 5W-30 and ELF Moto 4 Scooter 5W-30, plus new packaging; 2026 focus on distributor empowerment."
+   "move": "Quartz car oils relaunched to API SQ / ILSAC GF-7 (incl. 0W-16 and 0W-20), blended in India. Feb 2026 convention with 200 distributors launched Hi-Perf Royal Cruiser 15W-50, Hi-Perf Scooter 5W-30 and ELF Moto 4 Scooter 5W-30, plus new packaging; 2026 focus on distributor empowerment.",
+   "tag": "TotalEnergies"
   },
   {
    "co": "FUCHS Lubricants India",
@@ -162,7 +179,8 @@
    "move": "100% subsidiary of Germany's FUCHS SE; an industrial and specialty specialist competing with ExxonMobil on application-specific formulations and total cost of ownership. Management says it aims to double turnover in four years ⚠️ (interview, undated).",
    "share": "Not published. FY25 revenue over ₹500 cr, +6.4% (company filings, via Tofler)",
    "share_note": "Revenue only: no volume or share is disclosed. Tracxn puts FY25 revenue at ₹500–1,000 cr.",
-   "share_src": "https://www.tofler.in/fuchs-lubricants-india-private-limited/company/U99999MH1994FTC129240"
+   "share_src": "https://www.tofler.in/fuchs-lubricants-india-private-limited/company/U99999MH1994FTC129240",
+   "tag": "FUCHS"
   },
   {
    "co": "Idemitsu Lube India",
@@ -170,7 +188,8 @@
    "q": "—",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Idemitsu_Kosan_wordmark.svg",
    "src": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQb3hTaGMxM3pQTk8zaEtKV0pKU0tBN1Q5cmpMTFc0RzVlOV9pV0hISWRuUkxjTF9PTC1lQm45UVQ0T0FJNzBJS0hGTzBjVkRtRGt4WS1Wd1pOQ3JCcXBwZmJRWFZzaDY3TlJGX2k4MkRSQ2lQN1AzZTFzVTBkUWhCUUFlZHhzZkF6aGMxM19QQ3UxSm9LSXAzVFNMM2xJUzRyS09fR29lM1AtdGZIcDYzb0Qtckd1LUdBQVcyTVRvaFdKNkIySUthTVBBdDhCUno4bVotadIB2gFBVV95cUxNVnFWTlI4aUN2OU40dlRkVDdFeTF2Wkhwd0N0bjFOMFZJOHUtdXFNTjJBRW5uTzBJUGVtU005MFRyZjB5UmhWWEJ3SmVxWmNaeVRNR0xzekU4RlFfejVXOFB1YkMwQmo1NzF5eHpCX1ljeFF2QUJldjJIS2l5STRMQXhsd2g3c1V3bjlCUXdIaWlfZExsVWNUR0ZqV0FQN0tKVFUxLVJnVDBEWWtFazE4cXhKTUg0U2RlakFLNy11S0dUbEw2TTh0a2syRF82ZE5hSzZTUUZNNlZzZw?oc=5",
-   "move": "Racing-led brand building with two-wheeler riders: partnered Honda BB Racing for Season 3 of the Indian Supersport Racing League (Nov 2026)."
+   "move": "Racing-led brand building with two-wheeler riders: partnered Honda BB Racing for Season 3 of the Indian Supersport Racing League (Nov 2026).",
+   "tag": "Idemitsu"
   },
   {
    "co": "PETRONAS Lubricants India",
@@ -181,7 +200,8 @@
    "move": "Reported plan for its first Indian blending plant: US$50m, 60 kt a year, at Patalganga near Mumbai ⚠️ (report date unclear; confirm status).",
    "share": "≈1.1% of India's market, ~22 million litres a year; aimed for 4–5%",
    "share_note": "Last disclosed in 2017 (Business Standard). No newer figure published.",
-   "share_src": "https://www.business-standard.com/article/companies/petronas-lubricants-targets-5-market-share-in-india-make-it-exports-hub-117033000813_1.html"
+   "share_src": "https://www.business-standard.com/article/companies/petronas-lubricants-targets-5-market-share-in-india-make-it-exports-hub-117033000813_1.html",
+   "tag": "PETRONAS"
   },
   {
    "co": "Repsol (GP Petroleums)",
@@ -190,7 +210,8 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Repsol_logo.svg",
    "src": "https://nsearchives.nseindia.com/corporate/GULFPETRO_24072026155609_LettertoExchangesforPressReleaseQ1202526.pdf",
    "move": "Made and sold in India under an exclusive licence by NSE-listed GP Petroleums (reconfirmed in its July 2026 results release), alongside its own IPOL brand; range covers two-wheelers, cars and commercial vehicles.",
-   "kp": "Licensee GP Petroleums is listed on NSE"
+   "kp": "Licensee GP Petroleums is listed on NSE",
+   "tag": "Repsol"
   },
   {
    "co": "Liqui Moly India",
@@ -198,7 +219,8 @@
    "q": "—",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/50/Liqui-moly.svg",
    "src": "https://aftermarketandservice.in/liqui-moly-showcases-top-tier-motor-oils-expands-market-reach/",
-   "move": "Premium German import through official importer Safety Impex plus regional distributors; adding ultra-low-viscosity grades such as 0W-8 ⚠️ (article undated). Globally the group plans more filling capacity and three new foreign subsidiaries in 2026."
+   "move": "Premium German import through official importer Safety Impex plus regional distributors; adding ultra-low-viscosity grades such as 0W-8 ⚠️ (article undated). Globally the group plans more filling capacity and three new foreign subsidiaries in 2026.",
+   "tag": "Liqui Moly"
   }
  ],
  "articles": [

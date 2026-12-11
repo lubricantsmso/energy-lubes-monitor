@@ -1,0 +1,68 @@
+name: Data entry from forms
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-refresh   # never run alongside the daily refresh
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    # Only form submissions from people with write access to the organisation's repos
+    if: >-
+      contains(github.event.issue.labels.*.name, 'data-entry') &&
+      github.event.issue.state == 'open' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install pandas certifi
+      - name: Validate and apply the form
+        id: apply
+        run: python tools/apply_form.py
+      - name: Rebuild the page
+        run: |
+          python tools/watch_calendar.py
+          python tools/build_dashboard.py --public
+      - name: Quality gate
+        id: qa
+        run: python tools/qa.py
+      - name: Refresh the update tracker
+        run: python tools/check_updates.py
+      - name: Commit and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/base_oil_public.csv data/base_oil_note.json data/demand.json data/watch.json data/updates_due.json data/updates_due.md data/qa_report.md docs/index.html
+          git commit -m "Data entry from issue #$ISSUE" -m "$(cat data/form_result.md)"
+          git pull --rebase origin main
+          git push
+      - name: Report back and close
+        run: |
+          { cat data/form_result.md; echo; echo "Published. The page updates in about a minute."; } > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md
+          gh issue close "$ISSUE"
+      - name: Explain what went wrong
+        if: failure()
+        run: |
+          {
+            if [ -f data/form_result.md ] && [ "${{ steps.apply.outcome }}" = "failure" ]; then cat data/form_result.md; echo; echo "Fix the values by editing this issue (… menu → Edit); saving re-runs the check.";
+            elif [ "${{ steps.qa.outcome }}" = "failure" ]; then echo "❌ **Not published.** The values were accepted but the page's quality check failed:"; echo; cat data/qa_report.md;
+            else echo "❌ Something went wrong while publishing. See the run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; fi
+          } > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md

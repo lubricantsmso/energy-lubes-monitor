@@ -1,0 +1,53 @@
+name: "Vehicle demand (FADA, monthly)"
+description: Add FADA's monthly vehicle retail data. The page updates within a few minutes.
+title: "FADA vehicle retail: "
+labels: ["data-entry", "fada"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        From FADA's monthly press release (fada.in). Units are plain numbers (no commas needed); YoY is a percentage, negative if down.
+  - type: input
+    id: month
+    attributes: {label: Month, placeholder: "Dec 2026"}
+    validations: {required: true}
+  - type: input
+    id: released
+    attributes: {label: Release date, placeholder: "2027-01-07"}
+    validations: {required: true}
+  - type: input
+    id: src
+    attributes: {label: Source URL, placeholder: "https://fada.in/..."}
+    validations: {required: true}
+  - type: textarea
+    id: segments
+    attributes:
+      label: Units and YoY % by segment
+      description: One line each, format `Segment: units, YoY%`
+      value: |
+        Two-wheeler: , 
+        Passenger vehicle: , 
+        Commercial vehicle: , 
+        Three-wheeler: , 
+        Tractor: , 
+        Construction equipment: , 
+    validations: {required: true}
+  - type: input
+    id: total
+    attributes: {label: "Total: units, YoY%", placeholder: "4172236, 21.23"}
+    validations: {required: true}
+  - type: input
+    id: ev
+    attributes: {label: "EV retail: units, YoY%", placeholder: "345000, 50.87"}
+  - type: input
+    id: ev_share
+    attributes: {label: "EV share of retail, year to date: this year %, last year %", placeholder: "10.4, 7.9"}
+  - type: input
+    id: rural_urban
+    attributes: {label: "Two-wheeler growth: rural %, urban %", placeholder: "33.77, 20.26"}
+  - type: input
+    id: pv_inventory
+    attributes: {label: Passenger vehicle inventory (days), placeholder: "41–43"}
+  - type: textarea
+    id: notes
+    attributes: {label: Notes (optional, one per line), placeholder: "Festive timing flatters growth this month."}

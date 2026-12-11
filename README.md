@@ -34,9 +34,15 @@ cp config/highlights.example.json config/highlights.json   # optional: TL;DR, wa
 - **Demand:** FADA retail by vehicle type mapped to lubricant pools. Data: `data/demand.json`, updated monthly after FADA's release.
 - **▶ Present:** full-screen slides; ← → to move, Esc to exit. Add `#present` to the link to open straight into slides.
 
-## Automation
-- **Daily, 06:00 IST (GitHub Actions):** prices, FRED data, headlines, the watch list from `config/calendar.json`, the page, then `tools/qa.py`. If QA finds an error, nothing is published and a **qa-failed** issue is opened. On Mondays QA also checks every source link.
-- **Update tracker:** `tools/check_updates.py` works out which hand-curated data is due: weekly base oil, monthly FADA, quarterly results (SEBI 45/60-day deadlines), curated news older than 7 days, and yearly PSU annual reports. It keeps one open **data-update** issue in sync, so the to-do list lives on GitHub.
-- **Weekly (Claude):** an agent follows AGENT.md → *Weekly maintenance* to clear that issue.
-- **Test the rules:** `BRIEF_TODAY=2027-01-25 BRIEF_OFFLINE=1 python tools/check_updates.py`.
+## Automation (runs without Claude)
+- **Daily, 06:00 IST (GitHub Actions):** prices, FRED data, headlines, listed-company market caps, the watch list from `config/calendar.json`, the page, then `tools/qa.py`. If QA finds an error, nothing is published and a **qa-failed** issue is opened. On Mondays QA also checks every source link.
+- **Company results:** `tools/fetch_results.py` rolls the scoreboard to a new quarter by itself once Yahoo Finance has complete data for Castrol, Gulf, Savita and Veedol. Operating margin = EBITDA ÷ revenue, within about two points of Screener.in. `data/results_history.json` fills quarters Yahoo lacks.
+- **Top stories:** `tools/fetch_news.py` ranks the day's lube headlines with fixed rules: market share, results, pricing, capacity, launches, campaigns and schemes score highest; trusted outlets and recent stories get a boost; same-story duplicates are merged and each brand is capped at two. Each brand card shows its latest India headline.
+- **Forms for the two things no free feed provides** (Issues → New issue):
+  - *Base oil prices (weekly)*: five ranges from the Monday Lubes'n'Greases Asia report.
+  - *Vehicle demand (FADA, monthly)*: units and YoY by segment.
 
+  `.github/workflows/data-entry.yml` validates the entry (plausible ranges, moves over 12% need a tick, segments must add up to the total), publishes and closes the issue. If something is wrong it explains why; edit the issue to retry. Only organisation members can submit.
+- **Update tracker:** `tools/check_updates.py` keeps one **data-update** issue listing what is due, with links to the forms.
+- **Optional weekly Claude task:** does the form work and the news curation for you (AGENT.md → *Weekly maintenance*).
+- **Test the rules offline:** `BRIEF_TODAY=2027-01-25 BRIEF_OFFLINE=1 python tools/check_updates.py`.

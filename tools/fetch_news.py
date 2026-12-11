@@ -18,7 +18,9 @@ LUBE = {
    ("Veedol", '"Tide Water Oil" OR Veedol'), ("Valvoline", '"Valvoline Cummins" OR Valvoline India'), ("Savita", '"Savita Oil"'),
    ("SERVO", 'IndianOil SERVO lubricants OR "SERVO engine oil"'), ("MAK", 'BPCL MAK lubricants OR "Bharat Petroleum" lube'),
    ("HP Lubes", 'HPCL lubricants OR "HP Lubricants"'), ("TotalEnergies", 'TotalEnergies lubricants India OR "Elf" engine oil India'),
-   ("Repsol", 'Repsol lubricants India'), ("Liqui Moly", '"Liqui Moly" India lubricants')],
+   ("Repsol", 'Repsol lubricants India OR "GP Petroleums"'), ("Liqui Moly", '"Liqui Moly" India lubricants'),
+   ("Idemitsu", '"Idemitsu Lube India" OR Idemitsu lubricants India'), ("PETRONAS", 'PETRONAS Lubricants India OR "PETRONAS Sprinta"'),
+   ("FUCHS", '"FUCHS Lubricants India" OR FUCHS lubricants India'), ("APAR", 'APAR Industries lubricants OR "APAR" specialty oils')],
  "Lube: Strategy & share": [("Market share", 'lubricant "market share" India'), ("Results", 'lubricant revenue OR profit quarterly results India'),
    ("Launch", 'engine oil launch India'), ("Pricing", 'lubricant price hike OR price cut India'),
    ("Campaign", 'engine oil campaign OR brand ambassador India'), ("Channel", 'lubricant distributor OR dealer OR mechanic India'),
@@ -31,7 +33,8 @@ LUBE = {
 LUBEWORD = r"lubric|lube|engine oil|motor oil|base oil|grease|gear oil|coolant|fluid|tribolog|oil change|castrol|gulf oil|motul|shell|mobil|veedol|tide water|valvoline|savita|servo|liqui moly|repsol|totalenergies|acea|api s[np]"
 BRAND = {"Castrol": "castrol", "Gulf": "gulf oil", "Motul": "motul", "Shell": "shell", "Mobil": "mobil|exxon", "Veedol": "veedol|tide water",
          "Valvoline": "valvoline", "Savita": "savita|sotl", "SERVO": "servo", "MAK": "\\bmak\\b|bpcl|bharat petroleum", "HP Lubes": "hp lub|hpcl",
-         "TotalEnergies": "totalenergies|elf", "Repsol": "repsol", "Liqui Moly": "liqui moly"}
+         "TotalEnergies": "totalenergies|elf", "Repsol": "repsol|gp petroleums", "Liqui Moly": "liqui moly",
+         "Idemitsu": "idemitsu", "PETRONAS": "petronas", "FUCHS": "fuchs", "APAR": "apar"}
 TRUSTED = {"Lubes'n'Greases", "F+L", "Lube Media", "Lubricants World"}
 def relevant(group, tag, t):
     t = t.lower()
@@ -74,8 +77,39 @@ for k, qs in LUBE.items():
             if key in seen: continue
             seen.add(key); x["g"] = tag; items.append(x)
     if items: out[k] = sorted(items, key=lambda x: x["d"], reverse=True)[:30]
+# "Top stories": rank every lube item by how much it matters to a lubricant business (no LLM; transparent rules)
+import datetime as dt
+W = [(r"market share|top (position|five)|leader", 5), (r"results|revenue|profit|quarter|q[1-4]\b|turnover|margin", 4),
+     (r"price (hike|increase|cut)|pricing", 4), (r"plant|capacity|acquisit|stake|open offer|merger|jv|joint venture", 4),
+     (r"launch|unveil|introduc|new range|series", 3), (r"campaign|ambassador|sponsor|scheme|loyalty|mechanic|garage|dealer|distributor", 3),
+     (r"ev |e-fluid|data cent(re|er) cooling|immersion", 2), (r"base oil", 2), (r"india", 1)]
+TRUST = {"ET Auto", "Autocar Professional", "Lubes'N'Greases", "BusinessLine", "Moneycontrol.com", "Business Standard", "The Economic Times",
+         "Mint", "The Hindu", "ET EnergyWorld", "Lube Media", "Manufacturing Today India", "Motorindia", "exchange4media"}
+today = dt.date.today(); pool, seen = [], set()
+for k in ("Lube: Companies", "Lube: Strategy & share", "Lube: Trade press"):
+    for x in out.get(k, []):
+        key = re.sub(r"\W+", "", x["t"].lower())[:60]
+        if key in seen: continue
+        seen.add(key); t = x["t"].lower()
+        sc = sum(w for pat, w in W if re.search(pat, t)) + (2 if x["s"] in TRUST else 0)
+        try: age = (today - dt.date.fromisoformat(x["d"])).days
+        except ValueError: age = 30
+        sc += 3 if age <= 3 else 1 if age <= 7 else 0
+        pool.append(dict(x, score=sc))
+STOP = {"the", "a", "an", "in", "of", "for", "to", "and", "its", "with", "on", "at", "india", "india's", "indian", "lubricants", "lubricant", "oil", "oils"}
+def toks(t): return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if w not in STOP}
+def brand(t):
+    t = t.lower(); return next((b for b, rx in BRAND.items() if re.search(rx, t)), None)
+top, per = [], {}
+for x in sorted(pool, key=lambda x: (x["score"], x["d"]), reverse=True):
+    tk = toks(x["t"]); b = brand(x["t"])
+    if any(len(tk & toks(y["t"])) / max(1, len(tk | toks(y["t"]))) >= 0.3 for y in top): continue  # same story, another outlet
+    if b and per.get(b, 0) >= 2: continue  # keep the list varied
+    top.append(x); per[b] = per.get(b, 0) + 1
+    if len(top) == 12: break
+out["Lube: Top"] = top
 out["Lube market"] = out.get("Lube: Companies", [])[:12]  # back-compat for older pages
 prev = json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}
-for k in list(Q) + list(LUBE) + ["Lube market"]: out.setdefault(k, prev.get(k, []))
+for k in list(Q) + list(LUBE) + ["Lube market", "Lube: Top"]: out.setdefault(k, prev.get(k, []))
 json.dump(out, open(R/"data/live_news.json", "w"), ensure_ascii=False, indent=1)
 print({k: len(v) for k, v in out.items()})

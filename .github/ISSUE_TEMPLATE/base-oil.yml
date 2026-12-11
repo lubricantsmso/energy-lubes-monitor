@@ -1,0 +1,46 @@
+name: "Base oil prices (weekly)"
+description: Add one Lubes'n'Greases weekly Asia report. The page updates within a few minutes.
+title: "Base oil prices: "
+labels: ["data-entry", "base-oil"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open the newest **Weekly Asia Base Oil Price Report** on lubesngreases.com and copy the **FOB Asia** ranges in USD/t (not ex-tank Singapore).
+        Write each range as `low-high`, for example `1440-1480`. Leave a grade blank if the report doesn't give it.
+  - type: input
+    id: date
+    attributes: {label: Report date, description: "As printed on the report, YYYY-MM-DD", placeholder: "2026-12-14"}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: Report URL, placeholder: "https://www.lubesngreases.com/bor-asia/weekly-asia-base-oil-price-report-133/"}
+    validations: {required: true}
+  - type: input
+    id: gr1_sn150
+    attributes: {label: Gr I SN150, placeholder: "1380-1420"}
+  - type: input
+    id: gr2_150n
+    attributes: {label: Gr II 150N, placeholder: "1440-1480"}
+    validations: {required: true}
+  - type: input
+    id: gr2_500n
+    attributes: {label: Gr II 500N, placeholder: "1480-1520"}
+  - type: input
+    id: gr3_4cst
+    attributes: {label: Gr III 4cSt, placeholder: "3690-3730"}
+    validations: {required: true}
+  - type: input
+    id: gr3_6cst
+    attributes: {label: Gr III 6cSt, placeholder: "3640-3690"}
+  - type: textarea
+    id: driver
+    attributes: {label: Market driver (one line, your own words), description: "Optional. Shown under the Costs heading.", placeholder: "Group III firm on Middle East outages; Group II softer on ample supply."}
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: These are FOB Asia figures.
+          required: true
+        - label: I have double-checked any price that moved more than 12% since the last report.

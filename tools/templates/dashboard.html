@@ -90,6 +90,7 @@ td .r{display:block;font-size:12px;margin-top:2px}
 .vbar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#ffb26b);margin-top:6px}
 .pb .t a{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
 .pb p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.pb .ln{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--ink2);border-left:2px solid var(--accent);padding-left:9px}.pb .ln b{color:var(--accent);font-weight:650;margin-right:4px}.pb .ln span{color:var(--muted);white-space:nowrap}.pb .ln:hover{color:var(--accent)}
 .pb .sh{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;color:var(--ink2);line-height:1.45}.pb .sh b{color:var(--accent);font-weight:650;margin-right:4px}.pb .sh a{color:var(--accent)}.pb .sh span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 .pb .kp{display:flex;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 @media(max-width:940px){.play{grid-template-columns:1fr 1fr}}@media(max-width:600px){.play{grid-template-columns:1fr}}
@@ -206,8 +207,8 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 </section>
 
 <section id="lubenewsS" class="slide"><p class="eyebrow">05 <b>·</b> Market intelligence</p><h2>Lube market news</h2>
- <p class="dek">Curated stories on strategy, schemes and results, plus feeds refreshed every morning from brand news, strategy coverage and the trade press.</p>
- <div class="card"><div class="seg" id="lubeseg"><button class="on" data-k="cur">Curated</button><button data-k="Lube: Companies">Companies</button><button data-k="Lube: Strategy &amp; share">Strategy &amp; share</button><button data-k="Lube: Trade press">Trade press</button></div><p class="lab" id="lubesrc"></p><ul class="news" id="lubenews"></ul></div>
+ <p class="dek">Top stories ranked automatically every morning, hand-picked background stories, and the full feeds from brand news, strategy coverage and the trade press.</p>
+ <div class="card"><div class="seg" id="lubeseg"><button class="on" data-k="Lube: Top">Top stories</button><button data-k="cur">Hand-picked</button><button data-k="Lube: Companies">Companies</button><button data-k="Lube: Strategy &amp; share">Strategy &amp; share</button><button data-k="Lube: Trade press">Trade press</button></div><p class="lab" id="lubesrc"></p><ul class="news" id="lubenews"></ul></div>
 </section>
 
 <section id="energy" class="slide"><p class="eyebrow">06 <b>·</b> Energy backdrop</p><h2>Crude, products and the rupee</h2>
@@ -294,11 +295,13 @@ function initials(n){return n.replace(/\(.*?\)/g,"").split(/\s+/).filter(Boolean
 var LGC=["#e8590c","#2f6fde","#13a07a","#8b5cf6","#c2410c","#0e7490"];
 function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm?" sm":"")+'" style="background:'+c+';border-color:'+c+'">'+esc(initials(r.co))+"</span>";
  if(!r.logo)return fb;return'<span class="lg'+(sm?" sm":"")+'"><img src="'+esc(r.logo)+'" alt="'+esc(r.co)+' logo" loading="lazy" referrerpolicy="no-referrer" data-fb="'+esc(initials(r.co))+'" data-c="'+c+'" onerror="var p=this.parentNode;p.style.background=this.dataset.c;p.style.borderColor=this.dataset.c;p.textContent=this.dataset.fb;"></span>';}
+var MNC={Shell:1,Mobil:1,Motul:1,Valvoline:1,TotalEnergies:1,FUCHS:1,Idemitsu:1,PETRONAS:1,Repsol:1,"Liqui Moly":1};  // global brands: only India headlines on their cards
 /* competition */
 (function(){var L=D.lube,listed=L.scoreboard.filter(function(r){return r.listed;});
  function nm(s){return s.replace(" (Tide Water)","").replace(" Oil Technologies","").replace(" Lubricants","").replace(" India","");}
  var best=listed.slice().sort(function(a,b){return b.dopm-a.dopm;})[0],worst=listed.slice().sort(function(a,b){return a.dopm-b.dopm;})[0];
- document.getElementById("compdek").innerHTML="Listed peers grew sales "+sg(D.peer.g,1,"%")+" and net profit "+sg(D.peer.pg,1,"%")+" in the "+esc(listed[0].q)+" quarter, year on year. "+esc(nm(best.co))+" turned higher input costs into wider margins; "+esc(nm(worst.co))+" absorbed them.";
+ document.getElementById("compdek").innerHTML="Listed peers' combined sales were "+sg(D.peer.g,1,"%")+" and net profit "+sg(D.peer.pg,1,"%")+" in the "+esc(listed[0].q)+" quarter, year on year. "+
+  (best.dopm>0&&worst.dopm<0?esc(nm(best.co))+" widened its operating margin; "+esc(nm(worst.co))+" absorbed higher costs.":"Biggest margin change: "+esc(nm(Math.abs(best.dopm)>=Math.abs(worst.dopm)?best.co:worst.co))+".");
  document.getElementById("opmsub").textContent=listed[0].q+" quarter vs a year earlier · %";
  document.getElementById("score").innerHTML='<tr><th>Listed company</th><th>Quarter sales</th><th>Op. margin</th><th>Net profit</th><th>TTM sales</th><th>Mkt cap</th></tr>'+listed.map(function(r){
   return'<tr><td><a href="'+r.src+'" target="_blank" rel="noopener"><b>'+esc(r.co)+'</b> ↗</a><span class="sub">'+esc(r.q)+' quarter · Screener.in</span></td>'+
@@ -309,7 +312,9 @@ function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm
  document.getElementById("play").innerHTML=L.scoreboard.map(function(r){
   var kp=r.listed?'<div class="kp num"><span>Sales '+sg(r.g,0,"%")+'</span><span>Margin '+r.opm+'%</span><span>Profit '+sg(r.pg,0,"%")+'</span></div>':r.kp?'<div class="kp"><span>'+esc(r.kp)+'</span></div>':r.psu?'<div class="kp"><span>State-owned · figures from FY26 annual report</span></div>':'<div class="kp"><span>Not listed in India · no quarterly filing</span></div>';
   var lr=L.scoreboard.filter(function(x){return x.co===r.co;})[0];var sh=r.share?'<div class="sh"><b>Market share</b> '+esc(r.share)+(r.share_src?' <a href="'+r.share_src+'" target="_blank" rel="noopener">↗</a>':'')+(r.share_note?'<span>'+esc(r.share_note)+'</span>':'')+'</div>':'';
-  return'<div class="pb"><div class="t"><span class="nm">'+logo(lr)+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+sh+kp+"</div>";}).join("");
+  var nw=r.tag?((D.live&&D.live["Lube: Companies"])||[]).filter(function(x){return x.g===r.tag&&(Date.now()-new Date(x.d+"T12:00:00Z"))/864e5<=30&&(!MNC[r.tag]||/india|indian/i.test(x.t));}).sort(function(a,b){return a.d<b.d?1:-1;})[0]:null;
+  var ln=nw?'<a class="ln" href="'+nw.u+'" target="_blank" rel="noopener"><b>Latest</b> '+esc(nw.t)+' <span>'+esc(nw.s)+" · "+dfmt(nw.d)+'</span></a>':'';
+  return'<div class="pb"><div class="t"><span class="nm">'+logo(lr)+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+ln+sh+kp+"</div>";}).join("");
  (function(){var P=L.psu;if(!P)return;var mx=Math.max.apply(null,P.rows.map(function(r){return r.vol;}));
   document.getElementById("psuh").textContent="State oil companies · "+P.fy+" annual reports";
   document.getElementById("psus").textContent="Indian lubricant market "+P.market_mmt+" MMT, "+(P.market_g>0?"+":"")+P.market_g+"% YoY ("+P.market_src+")";
@@ -338,9 +343,11 @@ function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm
   return'<div class="dr"><div class="n">'+esc(r.seg)+'<span>'+esc(r.lube)+'</span></div><div class="u num">'+(r.units>=1e5?(r.units/1e5).toFixed(1)+" lakh":f(r.units))+'<span>units</span></div>'+
   '<div class="track"><div class="fill '+(pos?"p":"n")+'" data-w="'+w.toFixed(1)+'" style="width:0"></div><span class="fl num '+(pos?"up":"down")+'" style="'+(pos?"left":"right")+':calc(50% + '+(w+1).toFixed(1)+'%)">'+(pos?"+":"−")+Math.abs(r.yoy).toFixed(1)+'%</span></div></div>';}).join("");
  document.getElementById("demnote").innerHTML=M.notes.map(esc).join(" ")+' Source: <a href="'+M.src+'" target="_blank" rel="noopener">'+esc(M.source)+" ↗</a>";
- document.getElementById("demstats").innerHTML='<div class="st"><div class="v num">'+M.ev_pen_ytd+'%</div><div class="l">EV share of retail, Jan–Nov (was '+M.ev_pen_ytd_py+'%). EV retail '+sg(M.ev_yoy,0,"%")+' in '+esc(M.month)+'.</div></div>'+
-  '<div class="st"><div class="v num">'+sg(M.rural_2w_yoy,1,"%")+'</div><div class="l">Rural two-wheeler growth, vs '+sg(M.urban_2w_yoy,1,"%")+' urban. Reach beyond the metros matters.</div></div>'+
-  '<div class="st"><div class="v num">'+esc(M.pv_inventory_days)+' days</div><div class="l">Passenger vehicle dealer inventory, against FADA\'s recommended 21 days.</div></div>';
+ var ST=[];
+ if(M.ev_pen_ytd!=null)ST.push('<div class="st"><div class="v num">'+M.ev_pen_ytd+'%</div><div class="l">EV share of retail so far this year'+(M.ev_pen_ytd_py!=null?' (was '+M.ev_pen_ytd_py+'%)':'')+'.'+(M.ev_yoy!=null?' EV retail '+sg(M.ev_yoy,0,"%")+' in '+esc(M.month)+'.':'')+'</div></div>');
+ if(M.rural_2w_yoy!=null)ST.push('<div class="st"><div class="v num">'+sg(M.rural_2w_yoy,1,"%")+'</div><div class="l">Rural two-wheeler growth'+(M.urban_2w_yoy!=null?', vs '+sg(M.urban_2w_yoy,1,"%")+' urban':'')+'. Reach beyond the metros matters.</div></div>');
+ if(M.pv_inventory_days)ST.push('<div class="st"><div class="v num">'+esc(M.pv_inventory_days)+' days</div><div class="l">Passenger vehicle dealer inventory, against FADA\'s recommended 21 days.</div></div>');
+ document.getElementById("demstats").innerHTML=ST.join("");
  function grow(){[].forEach.call(document.querySelectorAll("#dem .fill"),function(x){x.style.width=x.dataset.w+"%";});}
  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){grow();io.disconnect();}});},{threshold:.2});io.observe(document.getElementById("dem"));}else grow();
  window._grow=grow;})();
@@ -350,14 +357,15 @@ function liveItems(k){return (D.live&&D.live[k])||[];}
 function liveLi(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener">'+(n.g?'<span class="tag">'+esc(n.g)+'</span>':'<span class="live">LATEST</span>')+esc(n.t)+'</a><span class="s">'+esc(n.s)+" · "+esc(n.d)+"</span></li>";}
 (function(){var cur=D.lube.articles.map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("");
  var box=document.getElementById("lubenews"),src=document.getElementById("lubesrc");
- var SRC={cur:"Hand-picked: marketing moves, schemes, results and market share.",
+ var SRC={cur:"Hand-picked background: marketing moves, schemes, results and market share.",
+  "Lube: Top":"Ranked daily by fixed rules: market share, results, pricing, capacity, launches, campaigns and schemes score highest; trusted outlets and recent stories get a boost; one story per event, at most two per brand.",
   "Lube: Companies":"Refreshed daily · Castrol, Gulf, Motul, Shell, Mobil, Veedol, Valvoline, Savita, SERVO, MAK, HP Lubes, TotalEnergies, Repsol, Liqui Moly · last 14 days",
   "Lube: Strategy & share":"Refreshed daily · market share, results, launches, pricing, campaigns, dealer & mechanic schemes, EV fluids · last 14 days",
   "Lube: Trade press":"Refreshed daily · Lubes'n'Greases, F+L, Lube Media, Lubricants World, ET Auto, ET EnergyWorld, Autocar Pro, Motorindia · last 21 days"};
- box.innerHTML=cur;src.textContent=SRC.cur;
+ function show(k){box.innerHTML=k==="cur"?cur:(liveItems(k).slice(0,20).map(liveLi).join("")||'<li class="muted">No recent headlines.</li>');src.textContent=SRC[k]||"";}
+ show(liveItems("Lube: Top").length?"Lube: Top":"cur");if(!liveItems("Lube: Top").length){[].forEach.call(document.getElementById("lubeseg").children,function(b){b.classList.toggle("on",b.dataset.k==="cur");});}
  document.getElementById("lubeseg").addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;
-  [].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});src.textContent=SRC[k]||"";
-  box.innerHTML=k==="cur"?cur:(liveItems(k).slice(0,20).map(liveLi).join("")||'<li class="muted">No recent headlines.</li>');});})();
+  [].forEach.call(this.children,function(b){b.classList.toggle("on",b.dataset.k===k);});show(k);});})();
 
 /* energy */
 (function(){var P=D.prices||[];
@@ -386,7 +394,9 @@ document.getElementById("cseg").addEventListener("click",function(e){var k=e.tar
 (function(){var S=D.news.sections,keys=Object.keys(S),cur=keys[0];
  document.getElementById("nupd").textContent="Curated "+dfmt(D.news.updated)+", with the latest headlines refreshed every morning.";
  var seg=document.getElementById("nseg");seg.innerHTML=keys.map(function(k,i){return'<button class="'+(i?"":"on")+'" data-k="'+esc(k)+'">'+esc(k)+"</button>";}).join("");
- function render(){document.getElementById("nlist").innerHTML=S[cur].map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("")+liveItems(cur).slice(0,6).map(liveLi).join("");}
+ var stale=(Date.now()-new Date(D.news.updated+"T12:00:00Z"))/864e5>14;
+ if(stale)document.getElementById("nupd").textContent="Latest headlines, refreshed every morning (hand-picked list is more than two weeks old, so it is hidden).";
+ function render(){document.getElementById("nlist").innerHTML=(stale?[]:S[cur]).map(function(a){return'<li><a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="s">'+esc(a.s)+" · "+esc(a.d)+"</span></li>";}).join("")+liveItems(cur).slice(0,stale?12:6).map(liveLi).join("");}
  seg.addEventListener("click",function(e){var k=e.target.dataset.k;if(!k)return;cur=k;[].forEach.call(seg.children,function(b){b.classList.toggle("on",b.dataset.k===k);});render();});render();})();
 document.getElementById("wl").innerHTML=D.watch.map(function(w){if(typeof w==="string")return"<li><span>"+esc(w)+"</span></li>";
  return"<li><span>"+esc(w.t)+(w.s?'<br><span class="muted" style="font-size:12.5px">'+esc(w.s)+"</span>":"")+'</span><a href="'+w.u+'" target="_blank" rel="noopener">Open ↗</a></li>';}).join("");

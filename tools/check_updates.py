@@ -25,6 +25,7 @@ def rss(q, when="21d"):
         out.append({"t": it.findtext("title") or "", "d": d, "u": it.findtext("link")})
     return out
 
+FORM = "https://github.com/lubricantsmso/energy-lubes-monitor/issues/new?template="
 due = []
 # 1. Base oil: a newer Lubes'n'Greases Asia report than our latest row
 rows = list(csv.DictReader(open(R/"data/base_oil_public.csv"))); last_bo = max(dt.date.fromisoformat(r["date"]) for r in rows)
@@ -34,7 +35,7 @@ newer = [x for x in rss('site:lubesngreases.com "Weekly Asia Base Oil Price Repo
 if expected > last_bo or newer:
     due.append({"key": "base_oil", "what": "Base oil prices (Asia, weekly)",
                 "why": f"latest row {last_bo}; report for {expected} expected" + (f"; {len(newer)} newer report(s) seen in news" if newer else ""),
-                "how": "Read each newer https://www.lubesngreases.com/bor-asia/weekly-asia-base-oil-price-report-NNN/ (NNN increments weekly; 132 = 7 Dec 2026). Append FOB Asia rows for Gr I SN150, Gr II 150N, Gr II 500N, Gr III 4cSt, Gr III 6cSt to data/base_oil_public.csv with the URL; update data/base_oil_note.json (date, one-line driver in your own words, URL)."})
+                "how": f"Fill in the base oil form ({FORM}base-oil.yml), or let the weekly Claude task do it. Manual route: read each newer https://www.lubesngreases.com/bor-asia/weekly-asia-base-oil-price-report-NNN/ (NNN increments weekly; 132 = 7 Dec 2026). Append FOB Asia rows for Gr I SN150, Gr II 150N, Gr II 500N, Gr III 4cSt, Gr III 6cSt to data/base_oil_public.csv with the URL; update data/base_oil_note.json (date, one-line driver in your own words, URL)."})
 # 2. Vehicle demand: FADA releases around the 4th–9th for the previous month
 D = json.load(open(R/"data/demand.json")); have = dt.datetime.strptime(D["month"], "%b %Y").date()
 want = (today.replace(day=1) - dt.timedelta(days=1)).replace(day=1)  # previous calendar month
@@ -42,7 +43,7 @@ if want > have and today.day >= 6:
     hits = [x for x in rss("FADA vehicle retail sales", "10d") if x["d"] and x["d"] >= today.replace(day=1)]
     due.append({"key": "demand", "what": f"FADA vehicle retail data for {want:%b %Y}",
                 "why": f"page has {D['month']}; " + (f"{len(hits)} FADA headline(s) this month" if hits else "release window open"),
-                "how": "From FADA's release (fada.in) or reliable coverage of it: units and YoY for 2W, 3W, PV, CV, tractor, CE and total; EV units/YoY and YTD share; rural vs urban 2W growth; PV inventory days; 2–3 notes. Update data/demand.json (month, released, src, rows, notes). Keep the 'lube' mapping text."})
+                "how": f"Fill in the FADA form ({FORM}fada.yml), or let the weekly Claude task do it. Manual route: from FADA's release (fada.in) or reliable coverage of it: units and YoY for 2W, 3W, PV, CV, tractor, CE and total; EV units/YoY and YTD share; rural vs urban 2W growth; PV inventory days; 2–3 notes. Update data/demand.json (month, released, src, rows, notes). Keep the 'lube' mapping text."})
 # 3. Listed-company results: SEBI allows 45 days after quarter end (60 for the March quarter)
 L = json.load(open(R/"data/lube_market.json"))
 q = next((r["q"] for r in L["scoreboard"] if r.get("listed")), None)
@@ -53,7 +54,7 @@ if q:
     if today > nxt_end + dt.timedelta(days=20):
         due.append({"key": "results", "what": f"Quarterly results for the {nxt_end:%b %Y} quarter",
                     "why": f"scoreboard shows {q}; filing deadline {deadline}" + (" (passed)" if today > deadline else ""),
-                    "how": "For Castrol India, Gulf Oil Lubricants (consolidated), Savita (consolidated) and Veedol (consolidated) take sales, OPM %, net profit for the new quarter and the same quarter last year, plus TTM sales and market cap, from Screener.in or the BSE filing. Update scoreboard fields q, sales, sales_py, opm, opm_py, pat, pat_py, ttm, mcap. Castrol reports Jan–Dec; the rest Apr–Mar."})
+                    "how": "Usually automatic: the daily job rolls the table forward once Yahoo Finance has the quarter for all four companies. If it stays due past the deadline, do it by hand: for Castrol India, Gulf Oil Lubricants (consolidated), Savita (consolidated) and Veedol (consolidated) take sales, OPM %, net profit for the new quarter and the same quarter last year, plus TTM sales and market cap, from Screener.in or the BSE filing. Update scoreboard fields q, sales, sales_py, opm, opm_py, pat, pat_py, ttm, mcap. Castrol reports Jan–Dec; the rest Apr–Mar."})
 # 4. Curated news and analyst notes age
 nu = dt.date.fromisoformat(json.load(open(R/"data/news.json"))["updated"]); lu = dt.date.fromisoformat(L["updated"])
 if (today - nu).days >= 7:

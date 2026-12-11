@@ -1,0 +1,61 @@
+{
+ "_help": "Per-quarter results (₹ crore, OPM %) kept as a fallback when Yahoo Finance lacks a quarter. tools/fetch_results.py adds each new quarter.",
+ "data": {
+  "Castrol India": {
+   "2026-09-30": {
+    "rev": 1735,
+    "opm": 15,
+    "ni": 176,
+    "src": "Screener.in"
+   },
+   "2025-09-30": {
+    "rev": 1363,
+    "opm": 24,
+    "ni": 228,
+    "src": "Screener.in"
+   }
+  },
+  "Gulf Oil Lubricants": {
+   "2026-09-30": {
+    "rev": 1409,
+    "opm": 12,
+    "ni": 115,
+    "src": "Screener.in"
+   },
+   "2025-09-30": {
+    "rev": 967,
+    "opm": 12,
+    "ni": 84,
+    "src": "Screener.in"
+   }
+  },
+  "Savita Oil Technologies": {
+   "2026-09-30": {
+    "rev": 1709,
+    "opm": 17,
+    "ni": 212,
+    "src": "Screener.in"
+   },
+   "2025-09-30": {
+    "rev": 1076,
+    "opm": 4.8,
+    "ni": 41,
+    "src": "Screener.in"
+   }
+  },
+  "Veedol (Tide Water)": {
+   "2026-09-30": {
+    "rev": 649,
+    "opm": 9,
+    "ni": 49,
+    "src": "Screener.in"
+   },
+   "2025-09-30": {
+    "rev": 509,
+    "opm": 10,
+    "ni": 41,
+    "src": "Screener.in"
+   }
+  }
+ }
+}
