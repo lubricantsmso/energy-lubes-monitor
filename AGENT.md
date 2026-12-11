@@ -51,3 +51,19 @@ Never use subscription or internal documents as data. Reference documents a user
 ## Rules
 - Do not apply to jobs or contact anyone; only list jobs.
 - Never copy paywalled text. Use headlines and public figures only.
+
+## Weekly maintenance (the "India lubricants brief")
+The daily GitHub Action (`.github/workflows/daily-refresh.yml`) refreshes everything mechanical: prices, headlines,
+the watch list (`config/calendar.json` → `data/watch.json`), the page, a QA gate (`tools/qa.py`) and a list of
+hand-curated data that is due (`tools/check_updates.py` → `data/updates_due.md`, mirrored in the open GitHub issue
+labelled **data-update**). Once a week, an agent works through that list:
+
+1. Get the repo: `gh repo clone lubricantsmso/energy-lubes-monitor` (or `git pull` an existing clone). Create a venv with `pandas certifi` if needed.
+2. Read `data/updates_due.md`. Do each item's **How** line. Typical cases:
+   - **base_oil**: read each new Lubes'n'Greases weekly Asia report (URL number +1 per week; 132 = 7 Dec 2026) with your web-fetch tool. Take the **FOB Asia** ranges only. Re-read at least the newest report to confirm the numbers before writing. If a site refuses automated access, stop and report; never work around a block.
+   - **demand**: FADA's monthly release (or two independent reports of it). Units must sum to the total.
+   - **results**: Screener.in pages linked in each scoreboard row, or the BSE filing. Same quarter for all four listed companies.
+   - **news / lube**: 5–6 dated articles per section from the last 7 days; update brand `move` texts and the two `themes`; mark single-source or undated claims with ⚠️.
+3. Run, in order: `fetch_public_data.py`, `fetch_prices.py`, `fetch_news.py`, `watch_calendar.py`, `build_dashboard.py --public`, `qa.py`, `check_updates.py`. Fix every QA error before committing.
+4. Commit with a message that lists what changed and the sources, then push. Comment on the data-update issue with a one-line summary per item; the next daily run closes it when nothing is due.
+5. Rules: public sources only; never copy paywalled text; never fabricate or estimate a figure without labelling it; keep IndianOil SERVO first in the playbook; never put personal data (`config/profile.yaml`, jobs) in `docs/`.

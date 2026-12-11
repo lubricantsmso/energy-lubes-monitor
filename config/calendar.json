@@ -1,0 +1,20 @@
+{
+ "_help": "Recurring and dated events for the 'Watch this week' list. Rules: weekly (weekday 0=Mon..6=Sun), monthly (day range in month), dated (from/to, YYYY-MM-DD). 'q' builds a Google News search link for the last 7 days; 'u' is a fixed link. Edit freely; the daily job regenerates data/watch.json from this file.",
+ "events": [
+  {"t": "Lubes'n'Greases weekly Asia base oil report", "rule": "weekly", "weekday": 0, "q": "\"Weekly Asia Base Oil Price Report\"", "why": "Group I/II/III price direction; feeds the Costs section"},
+  {"t": "EIA weekly petroleum status report", "rule": "weekly", "weekday": 2, "u": "https://www.eia.gov/petroleum/supply/weekly/", "why": "US crude and product stocks; moves Brent and diesel cracks"},
+  {"t": "Indian fuel, ATF and commercial LPG price revisions", "rule": "monthly", "days": [1, 1], "q": "India ATF commercial LPG price revision", "why": "Monthly reset by oil marketing companies on the 1st"},
+  {"t": "FADA monthly vehicle retail data", "rule": "monthly", "days": [4, 9], "q": "FADA vehicle retail sales", "why": "Demand driver for MCO, PCMO, DEO and tractor oils"},
+  {"t": "SIAM monthly wholesale despatches", "rule": "monthly", "days": [10, 15], "q": "SIAM wholesale despatches", "why": "OEM factory-fill demand signal"},
+  {"t": "OPEC Monthly Oil Market Report", "rule": "monthly", "days": [10, 15], "q": "OPEC \"Monthly Oil Market Report\"", "why": "Demand and supply outlook; OPEC+ policy signals"},
+  {"t": "IEA Oil Market Report", "rule": "monthly", "days": [11, 16], "q": "IEA \"Oil Market Report\"", "why": "Global balance and refinery margins"},
+  {"t": "PPAC monthly consumption data (incl. lubricants)", "rule": "monthly", "days": [15, 25], "u": "https://ppac.gov.in/consumption/products-wise", "why": "Official India lubricant consumption trend"},
+  {"t": "Results season: listed lube companies (Dec quarter)", "rule": "dated", "from": "2027-01-20", "to": "2027-02-15", "q": "Castrol India OR Gulf Oil Lubricants OR Savita Oil OR Veedol quarterly results", "why": "Margins and volume growth; Castrol reports Jan–Dec, others Apr–Mar"},
+  {"t": "Results season: listed lube companies (Mar quarter)", "rule": "dated", "from": "2027-04-25", "to": "2027-05-30", "q": "Castrol India OR Gulf Oil Lubricants OR Savita Oil OR Veedol quarterly results", "why": "Full-year numbers and dividend"},
+  {"t": "OPEC+ decision on 2027 production targets", "rule": "dated", "from": "2027-06-01", "to": "2027-06-06", "q": "OPEC+ 2027 production targets", "why": "Deferred to June 2027 at the last meeting"}
+ ],
+ "always": [
+  {"t": "Castrol strategy under Stonepeak", "q": "Castrol Stonepeak", "why": "Ownership change completed 2 Nov 2026; open offer for Castrol India"},
+  {"t": "Strait of Hormuz shipping and Gulf base oil supply", "q": "Strait of Hormuz shipping tanker", "why": "Main driver of Group III tightness"}
+ ]
+}

@@ -1,32 +1,42 @@
 [
  {
-  "t": "IEA Oil Market Report and OPEC monthly report (mid-December)",
-  "u": "https://news.google.com/search?q=IEA%20%22Oil%20Market%20Report%22%20OR%20OPEC%20%22monthly%20oil%20market%20report%22%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
-  "s": "Google News, last 7 days"
+  "t": "SIAM monthly wholesale despatches",
+  "u": "https://news.google.com/search?q=SIAM+wholesale+despatches+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Fri 11 Dec – 15 Dec · OEM factory-fill demand signal"
  },
  {
-  "t": "EU gas storage draw rate",
-  "u": "https://agsi.gie.eu/",
-  "s": "AGSI+ (Gas Infrastructure Europe), live data"
+  "t": "OPEC Monthly Oil Market Report",
+  "u": "https://news.google.com/search?q=OPEC+%22Monthly+Oil+Market+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Fri 11 Dec – 15 Dec · Demand and supply outlook; OPEC+ policy signals"
  },
  {
-  "t": "Gulf shipping and Strait of Hormuz security",
-  "u": "https://news.google.com/search?q=Strait%20of%20Hormuz%20shipping%20tanker%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
-  "s": "Google News, last 7 days"
+  "t": "IEA Oil Market Report",
+  "u": "https://news.google.com/search?q=IEA+%22Oil+Market+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Fri 11 Dec – 16 Dec · Global balance and refinery margins"
  },
  {
-  "t": "India December fuel and LPG pricing",
-  "u": "https://news.google.com/search?q=India%20petrol%20diesel%20LPG%20price%20OMC%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
-  "s": "Google News, last 7 days"
+  "t": "Lubes'n'Greases weekly Asia base oil report",
+  "u": "https://news.google.com/search?q=%22Weekly+Asia+Base+Oil+Price+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Mon 14 Dec · Group I/II/III price direction; feeds the Costs section"
  },
  {
-  "t": "Latest public base oil assessments",
-  "u": "https://news.google.com/search?q=%22base%20oil%22%20prices%20Asia%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
-  "s": "Google News, last 7 days"
+  "t": "PPAC monthly consumption data (incl. lubricants)",
+  "u": "https://ppac.gov.in/consumption/products-wise",
+  "s": "Tue 15 Dec – 25 Dec · Official India lubricant consumption trend"
+ },
+ {
+  "t": "EIA weekly petroleum status report",
+  "u": "https://www.eia.gov/petroleum/supply/weekly/",
+  "s": "Wed 16 Dec · US crude and product stocks; moves Brent and diesel cracks"
  },
  {
   "t": "Castrol strategy under Stonepeak",
-  "u": "https://news.google.com/search?q=Castrol%20Stonepeak%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en",
-  "s": "Google News, last 7 days"
+  "u": "https://news.google.com/search?q=Castrol+Stonepeak+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Ongoing · Ownership change completed 2 Nov 2026; open offer for Castrol India"
+ },
+ {
+  "t": "Strait of Hormuz shipping and Gulf base oil supply",
+  "u": "https://news.google.com/search?q=Strait+of+Hormuz+shipping+tanker+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Ongoing · Main driver of Group III tightness"
  }
 ]

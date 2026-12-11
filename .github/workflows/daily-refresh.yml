@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-refresh
@@ -15,6 +16,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -28,13 +31,40 @@ jobs:
         run: python tools/fetch_prices.py
       - name: Fetch latest headlines (Google News RSS)
         run: python tools/fetch_news.py
+      - name: Build watch list from the event calendar
+        run: python tools/watch_calendar.py
       - name: Build shareable page
         run: python tools/build_dashboard.py --public
+      - name: Quality gate (blocks publishing on errors; link check on Mondays)
+        id: qa
+        run: |
+          if [ "$(TZ=Asia/Kolkata date +%u)" = "1" ]; then python tools/qa.py --links; else python tools/qa.py; fi
+      - name: Work out which hand-curated data is due
+        if: always()
+        run: python tools/check_updates.py
       - name: Commit and push if anything changed
+        if: steps.qa.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.csv data/monthly.csv data/live_news.json data/live_prices.json docs/index.html
+          git add data/market.csv data/monthly.csv data/live_news.json data/live_prices.json data/watch.json data/updates_due.json data/updates_due.md data/qa_report.md docs/index.html
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
           git push
+      - name: Keep the "Data updates due" issue in sync
+        if: always()
+        run: |
+          gh label create data-update --color E8590C --description "Hand-curated data due for refresh" --force >/dev/null
+          n=$(gh issue list --label data-update --state open --json number -q '.[0].number')
+          cnt=$(python -c "import json;print(len(json.load(open('data/updates_due.json'))['due']))")
+          if [ "$cnt" -gt 0 ]; then
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file data/updates_due.md; else gh issue create --title "Data updates due" --label data-update --body-file data/updates_due.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "All hand-curated data is current."
+          fi
+      - name: Open an issue if the quality gate failed
+        if: steps.qa.outcome == 'failure'
+        run: |
+          gh label create qa-failed --color C33A2F --description "Daily refresh blocked by QA" --force >/dev/null
+          gh issue create --title "Daily refresh blocked by QA $(date -u +%Y-%m-%d)" --label qa-failed --body-file data/qa_report.md
+          exit 1

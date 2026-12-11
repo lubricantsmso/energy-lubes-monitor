@@ -34,3 +34,9 @@ cp config/highlights.example.json config/highlights.json   # optional: TL;DR, wa
 - **Demand:** FADA retail by vehicle type mapped to lubricant pools. Data: `data/demand.json`, updated monthly after FADA's release.
 - **▶ Present:** full-screen slides; ← → to move, Esc to exit. Add `#present` to the link to open straight into slides.
 
+## Automation
+- **Daily, 06:00 IST (GitHub Actions):** prices, FRED data, headlines, the watch list from `config/calendar.json`, the page, then `tools/qa.py`. If QA finds an error, nothing is published and a **qa-failed** issue is opened. On Mondays QA also checks every source link.
+- **Update tracker:** `tools/check_updates.py` works out which hand-curated data is due: weekly base oil, monthly FADA, quarterly results (SEBI 45/60-day deadlines), curated news older than 7 days, and yearly PSU annual reports. It keeps one open **data-update** issue in sync, so the to-do list lives on GitHub.
+- **Weekly (Claude):** an agent follows AGENT.md → *Weekly maintenance* to clear that issue.
+- **Test the rules:** `BRIEF_TODAY=2027-01-25 BRIEF_OFFLINE=1 python tools/check_updates.py`.
+

@@ -120,7 +120,7 @@ data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBL
             news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
             prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
-            watch=hl.get("watch") or json.load(open(R/"data/watch.json")),
+            watch=json.load(open(R/"data/watch.json")),
             jobs=[] if PUBLIC else (json.load(open(R/"config/jobs.json")) if (R/"config/jobs.json").exists() else []))
 html = open(R/"tools/templates/dashboard.html").read().replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False))
 out = R/"docs/index.html" if PUBLIC else R/"dashboard.html"
