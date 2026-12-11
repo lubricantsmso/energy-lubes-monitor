@@ -63,6 +63,8 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,38px);let
 .g2{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}.g2e{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:940px){.g2,.g2e{grid-template-columns:1fr}}
 .lab{font-size:12px;color:var(--muted);margin:0 0 10px}
+.subh{font-family:var(--serif);font-weight:500;font-size:24px;margin:40px 0 4px}
+.stack{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:6px;min-width:110px}.stack i{display:block;height:100%}
 .note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
 
 .impl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;counter-reset:i}
@@ -164,7 +166,7 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 </style></head><body>
 <div class="bar"><div class="wrap">
  <div class="logo"><i></i><div>Lubricants Intelligence<small>India · crude to finished lubes</small></div></div>
- <nav id="nav"><a href="#brief">Brief</a><a href="#costs">Costs</a><a href="#competition">Competition</a><a href="#demand">Demand</a><a href="#lubenewsS">Market news</a><a href="#energy">Energy</a><a href="#news">Reading</a><a href="#watch">Watch</a><a href="#jobs" id="navjobs">Jobs</a></nav>
+ <nav id="nav"><a href="#brief">Brief</a><a href="#costs">Costs</a><a href="#cmi">Margins</a><a href="#competition">Competition</a><a href="#demand">Demand</a><a href="#lubenewsS">Market news</a><a href="#energy">Energy</a><a href="#news">Reading</a><a href="#watch">Watch</a><a href="#jobs" id="navjobs">Jobs</a></nav>
  <div class="right"><span class="clock num" id="clk"></span><button class="btn" id="pbtn" title="Full-screen slides · ← → to move · Esc to exit">▶ Present</button></div>
 </div></div>
 <div class="tape"><div class="wrap"><div class="tv" id="tape"></div><a class="chip num" id="nifty" href="https://www.google.com/finance/quote/NIFTY_50:INDEXNSE" target="_blank" rel="noopener">NIFTY 50 ↗</a></div></div>
@@ -188,6 +190,11 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
  <div class="g2"><div class="card"><h3>Asia base oil prices, indexed</h3><p class="h3s" id="bosub">Weekly public assessments · Lubes'n'Greases · hover for $/t</p><div class="chartbox s"><canvas id="bochart"></canvas></div></div>
  <div class="card scroll"><h3>Latest by grade, converted to rupees</h3><p class="h3s" id="costsub"></p><table id="cost"></table>
  <div class="note">₹/L assumes 0.86 kg/L. FOB Asia, before freight, duty and blending. Public data lags paid assessments.</div></div></div>
+ <h3 class="subh" id="cmi">Cost &amp; margin index</h3><p class="lab" id="cmisub"></p>
+ <div class="card scroll"><h3>What a litre costs to make now</h3><p class="h3s" id="ctsub"></p><table id="ctier"></table><div class="note" id="ctnote"></div></div>
+ <div class="g2e" style="margin-top:20px"><div class="card"><h3>Raw-material cost per litre, by product tier</h3><p class="h3s" id="cisub"></p><div class="chartbox s"><canvas id="cichart"></canvas></div></div>
+ <div class="card"><h3>Reported gross margin, listed peers</h3><p class="h3s">Revenue minus cost of materials, % of revenue · Yahoo Finance quarterly data</p><div class="chartbox s"><canvas id="gmchart"></canvas></div></div></div>
+ <div class="card" style="margin-top:20px"><h3>How to read this</h3><ul class="tldr" id="cmread"></ul></div>
 </section>
 
 <section id="competition" class="slide"><p class="eyebrow">03 <b>·</b> Competitive landscape</p><h2>Who is turning growth into margin</h2>
@@ -296,6 +303,31 @@ var LGC=["#e8590c","#2f6fde","#13a07a","#8b5cf6","#c2410c","#0e7490"];
 function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm?" sm":"")+'" style="background:'+c+';border-color:'+c+'">'+esc(initials(r.co))+"</span>";
  if(!r.logo)return fb;return'<span class="lg'+(sm?" sm":"")+'"><img src="'+esc(r.logo)+'" alt="'+esc(r.co)+' logo" loading="lazy" referrerpolicy="no-referrer" data-fb="'+esc(initials(r.co))+'" data-c="'+c+'" onerror="var p=this.parentNode;p.style.background=this.dataset.c;p.style.borderColor=this.dataset.c;p.textContent=this.dataset.fb;"></span>';}
 var MNC={Shell:1,Mobil:1,Motul:1,Valvoline:1,TotalEnergies:1,FUCHS:1,Idemitsu:1,PETRONAS:1,Repsol:1,"Liqui Moly":1};  // global brands: only India headlines on their cards
+/* cost & margin index */
+(function(){var C=D.ci;if(!C)return;var T=C.tiers,M=C.margin,TC=[C3,C2,C1];
+ document.getElementById("cmisub").textContent="What it costs to make a litre at today's base oil prices and exchange rate, against the gross margins companies actually report. No selling prices are used: trade prices vary too much with schemes and discounts to track from public data.";
+ document.getElementById("cisub").textContent="Base oil + additives + packaging, "+dfmt(C.series.dates[0])+" = 100 · base oil weekly, rupee daily, additives and packaging held constant";
+ document.getElementById("ctsub").textContent="₹ per litre at base oil prices of "+dfmt(C.asof)+" and ₹"+C.fx.toFixed(2)+"/$ · change since "+dfmt(C.since)+" split into base oil price and rupee effects";
+ var mx=Math.max.apply(null,T.map(function(t){return t.inr_l;}));
+ document.getElementById("ctier").innerHTML="<tr><th>Tier</th><th>₹/L</th><th>4 wk</th><th>3 mo</th><th>Base oil effect</th><th>Rupee effect</th><th>Price move to hold margin</th></tr>"+T.map(function(t,i){
+  var w=function(v){return(v/mx*100).toFixed(1)+"%";};
+  return'<tr><td><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.example)+'</span></td><td class="num"><b>'+f(t.inr_l,0)+'</b><div class="stack" title="Base oil ₹'+f(t.bo_l,0)+' · additives ₹'+f(t.add_l,0)+' · packaging ₹'+f(t.pack_l,0)+'" style="width:'+w(t.inr_l)+';margin-left:auto"><i style="width:'+(t.bo_l/t.inr_l*100)+'%;background:'+TC[i]+'"></i><i style="width:'+(t.add_l/t.inr_l*100)+'%;background:'+TC[i]+'88"></i><i style="flex:1;background:var(--line)"></i></div></td>'+
+  '<td class="num">'+sg(t.c4,1,"%")+'</td><td class="num">'+sg(t.c13,1,"%")+'</td><td class="num">'+sg(t.price_eff,1)+' ₹</td><td class="num">'+sg(t.fx_eff,1)+' ₹</td>'+
+  '<td class="num"><b>'+(t.need>0?'<span class="down">+'+t.need.toFixed(1)+'% needed</span>':'<span class="up">'+Math.abs(t.need).toFixed(1)+'% headroom</span>')+'</b></td></tr>';}).join("");
+ document.getElementById("ctnote").innerHTML="Bar: base oil (solid), additives (light), packaging (grey). Illustrative formulations in <a href=\"https://github.com/lubricantsmso/energy-lubes-monitor/blob/main/config/cost_model.json\" target=\"_blank\" rel=\"noopener\">config/cost_model.json ↗</a>: edit the blends, additive cost and packaging to match your own. Density "+0.87+" kg/L. Excludes freight, duty, blending and overheads.";
+ var last=M.last,names=Object.keys(last);
+ document.getElementById("cmread").innerHTML=[
+  "The cost index tracks <b>direction and size</b> of raw-material pressure by tier. Absolute ₹/L depends on the formulation assumptions.",
+  "<b>Price move to hold margin</b> = (1 − gross margin) × cost change. Raw materials are about "+(100-M.avg).toFixed(0)+"% of sales at the peers' median gross margin of "+M.avg.toFixed(1)+"%, so a 1% cost rise needs about "+((100-M.avg)/100).toFixed(2)+"% on price.",
+  "Latest gross margins: "+names.map(function(n){var x=last[n];return esc(n.replace(" (Tide Water)","").replace(" Oil Technologies","").replace(" Lubricants","").replace(" India",""))+" "+x.gm.toFixed(1)+"%"+(x.py!=null?" ("+sg(x.gm-x.py,1," pts")+" YoY)":"");}).join(", ")+".",
+  "Reported margins trail the cost index by about a quarter, because companies use inventory bought earlier. Savita's mix is mostly transformer and specialty oils, so its margin moves differently."
+ ].map(function(t){return"<li>"+t+"</li>";}).join("");
+ if(!chartsOK("cichart"))return;
+ new Chart(document.getElementById("cichart"),{type:"line",data:{labels:C.series.dates.map(dfmt),datasets:T.map(function(t,i){return{label:t.name,data:C.series[t.name],borderColor:TC[i],backgroundColor:TC[i],borderWidth:2.4,pointRadius:2.5,tension:.3};})},
+  options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:LEG,tooltip:{callbacks:{label:function(t){return t.dataset.label+": "+t.parsed.y.toFixed(1);}}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{grid:{color:GRID},title:{display:true,text:"Index"}}}}});
+ var qs=M.quarters,GC=[C1,C2,C4,"#8b5cf6"];
+ new Chart(document.getElementById("gmchart"),{type:"line",data:{labels:qs.map(function(q){return new Date(q+"T12:00:00Z").toLocaleDateString("en-IN",{month:"short",year:"2-digit"});}),datasets:names.map(function(n,i){return{label:n.replace(" (Tide Water)","").replace(" Oil Technologies","").replace(" Lubricants","").replace(" India",""),data:qs.map(function(q){return M.by[n][q]!=null?M.by[n][q]:null;}),borderColor:GC[i],backgroundColor:GC[i],borderWidth:2.2,pointRadius:3,tension:.25,spanGaps:true};})},
+  options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:LEG,tooltip:{callbacks:{label:function(t){return t.dataset.label+": "+t.parsed.y+"%";}}}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:function(v){return v+"%";}}}}}});})();
 /* competition */
 (function(){var L=D.lube,listed=L.scoreboard.filter(function(r){return r.listed;});
  function nm(s){return s.replace(" (Tide Water)","").replace(" Oil Technologies","").replace(" Lubricants","").replace(" India","");}
@@ -416,7 +448,7 @@ document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly pub
  function mark(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||p.closest(".term,a,script,style,button,input,canvas,#tip,.gl,svg"))return NodeFilter.FILTER_REJECT;rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),list=[];
   while(w.nextNode())list.push(w.currentNode);
   list.forEach(function(n){var fr=document.createDocumentFragment(),t=n.nodeValue,last=0,m;rx.lastIndex=0;while((m=rx.exec(t))){fr.appendChild(document.createTextNode(t.slice(last,m.index)));var s=document.createElement("span");s.className="term";s.tabIndex=0;s.dataset.g=G[m[1]];s.textContent=m[1];fr.appendChild(s);last=m.index+m[1].length;}fr.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(fr,n);});}
- ["#ins","#impl","#bodek","#cost","#compdek","#play","#psu","#dem","#demstats","#tldr","#kpis","#wl","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
+ ["#ins","#impl","#bodek","#cost","#ctier","#cmread","#compdek","#play","#psu","#dem","#demstats","#tldr","#kpis","#wl","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
  document.getElementById("gl").innerHTML=D.glossary.slice().sort(function(a,b){return a.t.localeCompare(b.t);}).map(function(e){return"<div><dt>"+esc(e.t)+"</dt><dd>"+esc(e.d)+"</dd></div>";}).join("");
  var tip=document.getElementById("tip"),pin=null;
  function show(el){var e=D.glossary[+el.dataset.g];tip.innerHTML="<b>"+esc(e.t)+"</b>"+esc(e.d)+'<div class="h">'+(pin?"Tap again or Esc to close":"Click to pin")+"</div>";tip.style.display="block";

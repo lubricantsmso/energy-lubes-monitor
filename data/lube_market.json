@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-11",
- "note": "Listed-company figures: Yahoo Finance quarterly data, Sep 2026 quarter vs Sep 2025 (₹ crore); operating margin = EBITDA ÷ revenue. Unlisted players: latest public disclosures. Market share figures in India are not officially published; treat estimates as indicative.",
+ "note": "Listed-company figures: Screener.in quarterly results, Sep-2026 quarter vs Sep-2025 (₹ crore). Unlisted players: latest public disclosures. Market share figures in India are not officially published; treat estimates as indicative.",
  "scoreboard": [
   {
    "co": "IndianOil SERVO",
@@ -18,18 +18,17 @@
    "q": "Sep 2026",
    "sales": 1735,
    "sales_py": 1363,
-   "opm": 14,
+   "opm": 15,
    "opm_py": 24,
    "pat": 176,
    "pat_py": 228,
    "ttm": 6591,
-   "mcap": 19001,
+   "mcap": 18964,
    "src": "https://www.screener.in/company/CASTROLIND/",
    "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and a SEBI-regulated open offer to minority shareholders is under way.",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg",
    "mcap_date": "2026-12-11",
-   "tag": "Castrol",
-   "data_src": "Yahoo Finance"
+   "tag": "Castrol"
   },
   {
    "co": "HP Lubricants (HPCL)",
@@ -57,18 +56,17 @@
    "q": "Sep 2026",
    "sales": 1409,
    "sales_py": 967,
-   "opm": 14,
-   "opm_py": 15,
+   "opm": 12,
+   "opm_py": 12,
    "pat": 115,
-   "pat_py": 86,
+   "pat_py": 84,
    "ttm": 4809,
-   "mcap": 5496,
+   "mcap": 5505,
    "src": "https://www.screener.in/company/GULFOILLUB/consolidated/",
    "move": "'Kuch Behad Kar' platform with MS Dhoni for everyday commuter bikes (Sep 2026); B2B 'Dream Beyond, Do Beyond' (Jun 2026); marketing spend >₹100 cr/yr, ~50:50 ATL/BTL.",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg",
    "mcap_date": "2026-12-11",
-   "tag": "Gulf",
-   "data_src": "Yahoo Finance"
+   "tag": "Gulf"
   },
   {
    "co": "Shell Lubricants India",
@@ -119,20 +117,19 @@
    "co": "Savita Oil Technologies",
    "listed": true,
    "q": "Sep 2026",
-   "sales": 1695,
-   "sales_py": 1067,
+   "sales": 1709,
+   "sales_py": 1076,
    "opm": 17,
-   "opm_py": 6,
+   "opm_py": 4.8,
    "pat": 212,
    "pat_py": 41,
-   "ttm": 5443,
-   "mcap": 3909,
+   "ttm": 5487,
+   "mcap": 3905,
    "src": "https://www.screener.in/company/SOTL/consolidated/",
    "move": "Transformer oils and specialty plus the Savsol auto brand; margins jumped as higher input costs were passed through.",
    "logo": "logos/savita.png",
    "mcap_date": "2026-12-11",
-   "tag": "Savita",
-   "data_src": "Yahoo Finance"
+   "tag": "Savita"
   },
   {
    "co": "Veedol (Tide Water)",
@@ -140,18 +137,17 @@
    "q": "Sep 2026",
    "sales": 649,
    "sales_py": 509,
-   "opm": 11,
-   "opm_py": 13,
+   "opm": 9,
+   "opm_py": 10,
    "pat": 49,
    "pat_py": 41,
    "ttm": 2403,
-   "mcap": 2243,
+   "mcap": 2241,
    "src": "https://www.screener.in/company/VEEDOL/consolidated/",
    "move": "Renamed from Tide Water Oil to Veedol Corporation; leadership change reported Nov 2026 ⚠️.",
    "logo": null,
    "mcap_date": "2026-12-11",
-   "tag": "Veedol",
-   "data_src": "Yahoo Finance"
+   "tag": "Veedol"
   },
   {
    "co": "Motul India",

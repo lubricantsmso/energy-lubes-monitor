@@ -9,7 +9,7 @@ import json, ssl, pathlib, datetime as dt, urllib.request, certifi
 R = pathlib.Path(__file__).resolve().parent.parent
 CTX = ssl.create_default_context(cafile=certifi.where())
 SYM = {"Castrol India": "CASTROLIND.NS", "Gulf Oil Lubricants": "GULFOILLUB.NS", "Savita Oil Technologies": "SOTL.NS", "Veedol (Tide Water)": "VEEDOL.NS"}
-TYPES = "quarterlyOperatingRevenue,quarterlyNormalizedEBITDA,quarterlyNetIncome,quarterlyOrdinarySharesNumber"
+TYPES = "quarterlyOperatingRevenue,quarterlyNormalizedEBITDA,quarterlyNetIncome,quarterlyOrdinarySharesNumber,quarterlyGrossProfit"
 
 def get(u):
     return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30, context=CTX).read())
@@ -45,8 +45,18 @@ for co, sym in SYM.items():
     except Exception as e:
         print("skip", co, e)
 
+# Gross margin history (revenue minus cost of materials) for the cost & margin index; keeps earlier quarters if Yahoo drops them
+mp = R/"data/margins.json"; M = json.load(open(mp)) if mp.exists() else {"_help": "Quarterly gross margin % = gross profit / revenue, Yahoo Finance. Written by tools/fetch_results.py.", "data": {}}
+for co, d in data.items():
+    rev, gp = d.get("quarterlyOperatingRevenue", {}), d.get("quarterlyGrossProfit", {})
+    for q in rev:
+        if q in gp and rev[q] > 0:
+            M["data"].setdefault(co, {})[q] = round(gp[q] / rev[q] * 100, 1)
+json.dump(M, open(mp, "w"), ensure_ascii=False, indent=1)
+
 # Quarter roll (atomic across all four)
-cur = dt.datetime.strptime(next(iter(rows.values()))["q"], "%b %Y").date()
+q0 = dt.datetime.strptime(next(iter(rows.values()))["q"], "%b %Y").date()
+cur = (q0.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)  # "Sep 2026" -> 2026-09-30, the quarter-end Yahoo uses
 if len(data) == len(SYM):
     common = set.intersection(*[set(d.get("quarterlyOperatingRevenue", {})) & set(d.get("quarterlyNetIncome", {})) & set(d.get("quarterlyNormalizedEBITDA", {})) for d in data.values()])
     newer = sorted(q for q in common if dt.date.fromisoformat(q) > cur)

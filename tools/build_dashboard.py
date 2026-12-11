@@ -121,11 +121,56 @@ if DEM:
         impl.append(f"EVs are {DEM['ev_pen_ytd']}% of retail so far this year{was}. E-fluids, coolants and greases are the hedge as the engine-oil pool shifts.")
 impl += LUBE.get("themes", [])
 
+# ---------- cost & margin index ----------
+CM = json.load(open(R/"config/cost_model.json")); DENS = CM["density_kg_per_l"]
+fx = d["usdinr"].dropna()
+def fx_at(day): 
+    s_ = fx[fx.index <= pd.Timestamp(day)]; return float(s_.iloc[-1]) if len(s_) else float(fx.iloc[0])
+piv = bdf.pivot_table(index="date", columns="grade", values="mid").sort_index().ffill()
+cdates = [x for x in piv.index if all(g in piv.columns and not pd.isna(piv.loc[x, g]) for t in CM["tiers"] for g in t["blend"])]
+def tier_cost(t, day):
+    """₹ per litre of finished oil: base oil + additives (USD-priced) + packaging (₹, constant)."""
+    r, f_ = piv.loc[day], fx_at(day)
+    bo_usd = sum(sh * r[g] / 1000 for g, sh in t["blend"].items()) * DENS          # $/L from base oil
+    add_usd = t["additive_share"] * t["additive_usd_kg"] * DENS                     # $/L from additives
+    return dict(bo=bo_usd * f_, add=add_usd * f_, pack=t["pack_inr_l"], fx=f_, bo_usd=bo_usd, add_usd=add_usd)
+def back_date(days):
+    last = cdates[-1]; c_ = [x for x in cdates if x <= last - pd.Timedelta(days=days)]
+    return c_[-1] if c_ else cdates[0]
+# Peer gross margin (latest quarter, simple average of the four listed companies) for "price rise needed"
+MG = json.load(open(R/"data/margins.json"))["data"] if (R/"data/margins.json").exists() else {}
+gm_last = {co: (max(v), v[max(v)]) for co, v in MG.items() if v}
+_g = sorted(x[1] for x in gm_last.values()); gm_avg = (_g[(len(_g)-1)//2] + _g[len(_g)//2]) / 2 if _g else 40.0  # median of the listed peers
+cost_tiers, cost_series = [], {"dates": [str(x.date()) for x in cdates]}
+for t in CM["tiers"]:
+    now, d4, d13 = tier_cost(t, cdates[-1]), tier_cost(t, back_date(28)), tier_cost(t, back_date(84))
+    tot = lambda c: c["bo"] + c["add"] + c["pack"]
+    base = tot(tier_cost(t, cdates[0]))
+    cost_series[t["name"]] = [round(tot(tier_cost(t, x)) / base * 100, 1) for x in cdates]
+    ch13 = tot(now) / tot(d13) - 1
+    # Split the 3-month change: base oil price effect at old FX, then currency effect
+    price_eff = (now["bo_usd"] - d13["bo_usd"]) * d13["fx"]
+    fx_eff = (now["bo_usd"] + now["add_usd"]) * (now["fx"] - d13["fx"])
+    # Raw materials ≈ (1 − gross margin) of sales: a ch13 rise in RM needs ≈ (1−GM)·ch13 price rise to hold GM %
+    need = (1 - gm_avg / 100) * ch13 * 100
+    cost_tiers.append(dict(name=t["name"], example=t["example"], inr_l=round(tot(now), 1), bo_l=round(now["bo"], 1), add_l=round(now["add"], 1), pack_l=t["pack_inr_l"],
+                           c4=round((tot(now) / tot(d4) - 1) * 100, 1), c13=round(ch13 * 100, 1), price_eff=round(price_eff, 1), fx_eff=round(fx_eff, 1),
+                           need=round(need, 1), blend=t["blend"], add_share=t["additive_share"]))
+margin = dict(avg=round(gm_avg, 1), basis="median", quarters=sorted({q for v in MG.values() for q in v}), by={co: MG[co] for co in MG},
+              last={co: dict(q=q, gm=g, py=MG[co].get(str((pd.Timestamp(q) - pd.DateOffset(years=1) + pd.offsets.MonthEnd(0)).date()))) for co, (q, g) in gm_last.items()})
+CI = dict(tiers=cost_tiers, series=cost_series, margin=margin, asof=str(cdates[-1].date()), since=str(back_date(84).date()), fx=round(fx_at(cdates[-1]), 2))
+mi, fs = cost_tiers[0], cost_tiers[-1]
+fxm = (CI["fx"] / fx_at(back_date(84)) - 1) * 100
+def need_txt(x): return f"about {abs(x):.1f}% of price {'increase' if x > 0 else 'headroom'}"
+impl.insert(1, f"Raw-material cost per litre is {'rising' if mi['c13'] > 0 else 'easing'}: {pp(mi['c13'])} for mineral and {pp(fs['c13'])} for full-synthetic grades over three months"
+               + (f", helped by a {abs(fxm):.1f}% stronger rupee" if fxm < -1 else f", hurt by a {fxm:.1f}% weaker rupee" if fxm > 1 else "") + ". "
+               f"With raw materials at about {100 - gm_avg:.0f}% of a typical peer's sales, that means {need_txt(mi['need'])} on mineral and {need_txt(fs['need'])} on synthetics to hold gross margin, before schemes and discounts.")
+
 hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json").exists() and not PUBLIC else {}
 TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
+            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, inr=INR, peer=dict(g=peer_g, pg=peer_pg),
             prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=json.load(open(R/"data/watch.json")),

@@ -571,5 +571,21 @@
   ],
   "t": "Group III+ base oil",
   "d": "High-VI hydrocracked base oil (VI ~130+), close to PAO synthetics in performance; used in premium low-viscosity oils."
+ },
+ {
+  "k": [
+   "gross margin",
+   "Gross margin",
+   "gross margins"
+  ],
+  "t": "Gross margin",
+  "d": "Revenue minus the cost of materials, as % of revenue. For lubricant makers this is mostly base oil, additives and packaging, so it shows pass-through of input costs before marketing and overheads."
+ },
+ {
+  "k": [
+   "headroom"
+  ],
+  "t": "Price headroom",
+  "d": "How far selling prices could fall, or schemes could rise, before gross margin % drops back, given the fall in raw-material cost."
  }
 ]

@@ -86,6 +86,21 @@ if G:
     if dup: err(f"glossary duplicate keys: {sorted(dup)}")
 if WT is not None and len(WT) < 3: warn("watch list has fewer than 3 items")
 
+# Cost model and margins
+CMd = load("config/cost_model.json")
+if CMd:
+    grades = {r["grade"] for r in rows}
+    for t in CMd["tiers"]:
+        tot = sum(t["blend"].values()) + t["additive_share"]
+        if abs(tot - 1) > 0.02: err(f"cost model '{t['name']}': blend + additives = {tot:.2f}, should be 1.00")
+        miss = [g for g in t["blend"] if g not in grades]
+        if miss: err(f"cost model '{t['name']}': no base oil prices for {miss}")
+MGd = load("data/margins.json")
+if MGd:
+    for co, qs in MGd["data"].items():
+        for q, v in qs.items():
+            if not (0 < v < 80): err(f"gross margin {co} {q}: {v}% is implausible")
+
 # Built page
 for page in ("docs/index.html",):
     h = (R/page).read_text()

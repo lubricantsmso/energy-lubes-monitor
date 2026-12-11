@@ -1,0 +1,9 @@
+{
+ "_help": "Illustrative formulations for the cost index. Shares are by weight of finished oil. Base oil prices move weekly (data/base_oil_public.csv) and the rupee daily (FRED); additive and packaging costs are held constant at the USD/kg and INR/L below, so the index isolates base oil and currency. Edit to match your own formulations; the page recalculates on the next build.",
+ "density_kg_per_l": 0.87,
+ "tiers": [
+  {"name": "Mineral", "example": "20W-40 MCO / 15W-40 DEO", "blend": {"Gr I SN150": 0.40, "Gr II 500N": 0.45}, "additive_share": 0.15, "additive_usd_kg": 3.0, "pack_inr_l": 18},
+  {"name": "Semi-synthetic", "example": "10W-30 MCO / 10W-30 PCMO", "blend": {"Gr II 150N": 0.55, "Gr III 4cSt": 0.30}, "additive_share": 0.15, "additive_usd_kg": 3.6, "pack_inr_l": 18},
+  {"name": "Full synthetic", "example": "5W-30 / 0W-20 PCMO", "blend": {"Gr III 4cSt": 0.70, "Gr III 6cSt": 0.17}, "additive_share": 0.13, "additive_usd_kg": 4.8, "pack_inr_l": 18}
+ ]
+}
