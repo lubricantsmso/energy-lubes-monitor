@@ -83,6 +83,11 @@ td .r{display:block;font-size:12px;margin-top:2px}
 .pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .2s,transform .2s}
 .pb:hover{border-color:var(--accent);transform:translateY(-2px)}
 .pb .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:650;font-size:14.5px}
+.lg{width:58px;height:44px;padding:0 5px;border-radius:11px;border:1px solid var(--line);background:#fff;display:inline-grid;place-items:center;overflow:hidden;flex:none;font:700 13px var(--sans);color:#fff}
+.lg img{max-width:100%;max-height:30px;display:block}.lg.sm{width:46px;height:34px;border-radius:8px;padding:0 4px}.lg.sm img{max-height:24px}
+.pb .nm{display:flex;align-items:center;gap:11px;line-height:1.25}
+.cobar{display:flex;align-items:center;gap:10px}.cobar a{display:flex;align-items:center;gap:10px}
+.vbar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#ffb26b);margin-top:6px}
 .pb .t a{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
 .pb p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
 .pb .kp{display:flex;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -187,6 +192,7 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
  <div class="g2e"><div class="card"><h3>Growth vs margin, latest quarter</h3><p class="h3s">Sales growth YoY (across) · operating margin (up) · bubble size = trailing 12-month sales</p><div class="chartbox s"><canvas id="bub"></canvas></div></div>
  <div class="card"><h3>Operating margin, now vs a year ago</h3><p class="h3s" id="opmsub"></p><div class="chartbox s"><canvas id="opm"></canvas></div></div></div>
  <div class="card scroll" style="margin-top:20px"><table id="score"></table></div>
+ <div class="card scroll" style="margin-top:20px"><h3 id="psuh"></h3><p class="h3s" id="psus"></p><table id="psu"></table><div class="note" id="psun"></div></div>
  <h3 style="margin:34px 0 4px;font-size:15px">Marketing playbook · latest moves by brand</h3><p class="lab">Campaigns, schemes, launches and capacity. Each card links to its source.</p>
  <div class="play" id="play"></div>
 </section>
@@ -279,6 +285,10 @@ if(window.Chart&&document.fonts&&document.fonts.ready)document.fonts.ready.then(
   options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:LEG,tooltip:{callbacks:{label:function(t){return t.dataset.label+": $"+f(t.dataset.raw[t.dataIndex])+"/t  (index "+t.parsed.y+")";}}}},
   scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{grid:{color:GRID},title:{display:true,text:"Index"}}}}});})();
 
+function initials(n){return n.replace(/\(.*?\)/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase();}
+var LGC=["#e8590c","#2f6fde","#13a07a","#8b5cf6","#c2410c","#0e7490"];
+function logo(r,sm){var c=LGC[(r.co.length)%LGC.length],fb='<span class="lg'+(sm?" sm":"")+'" style="background:'+c+';border-color:'+c+'">'+esc(initials(r.co))+"</span>";
+ if(!r.logo)return fb;return'<span class="lg'+(sm?" sm":"")+'"><img src="'+esc(r.logo)+'" alt="'+esc(r.co)+' logo" loading="lazy" referrerpolicy="no-referrer" data-fb="'+esc(initials(r.co))+'" data-c="'+c+'" onerror="var p=this.parentNode;p.style.background=this.dataset.c;p.style.borderColor=this.dataset.c;p.textContent=this.dataset.fb;"></span>';}
 /* competition */
 (function(){var L=D.lube,listed=L.scoreboard.filter(function(r){return r.listed;});
  function nm(s){return s.replace(" (Tide Water)","").replace(" Oil Technologies","").replace(" Lubricants","").replace(" India","");}
@@ -292,8 +302,20 @@ if(window.Chart&&document.fonts&&document.fonts.ready)document.fonts.ready.then(
   '<td class="num">₹'+f(r.pat)+' cr<span class="r">'+sg(r.pg,0,"%")+' YoY</span></td>'+
   '<td class="num">₹'+f(r.ttm)+' cr</td><td class="num">₹'+f(r.mcap)+' cr</td></tr>';}).join("")+'<tr><td colspan="6"><span class="sub">'+esc(L.note)+'</span></td></tr>';
  document.getElementById("play").innerHTML=L.scoreboard.map(function(r){
-  var kp=r.listed?'<div class="kp num"><span>Sales '+sg(r.g,0,"%")+'</span><span>Margin '+r.opm+'%</span><span>Profit '+sg(r.pg,0,"%")+'</span></div>':'<div class="kp"><span>Not listed in India · no quarterly filing</span></div>';
-  return'<div class="pb"><div class="t"><span>'+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+kp+"</div>";}).join("");
+  var kp=r.listed?'<div class="kp num"><span>Sales '+sg(r.g,0,"%")+'</span><span>Margin '+r.opm+'%</span><span>Profit '+sg(r.pg,0,"%")+'</span></div>':r.psu?'<div class="kp"><span>State-owned · figures from FY26 annual report</span></div>':'<div class="kp"><span>Not listed in India · no quarterly filing</span></div>';
+  var lr=L.scoreboard.filter(function(x){return x.co===r.co;})[0];return'<div class="pb"><div class="t"><span class="nm">'+logo(lr)+esc(r.co)+'</span><a href="'+r.src+'" target="_blank" rel="noopener">Source ↗</a></div><p>'+esc(r.move)+"</p>"+kp+"</div>";}).join("");
+ (function(){var P=L.psu;if(!P)return;var mx=Math.max.apply(null,P.rows.map(function(r){return r.vol;}));
+  document.getElementById("psuh").textContent="State oil companies · "+P.fy+" annual reports";
+  document.getElementById("psus").textContent="Indian lubricant market "+P.market_mmt+" MMT, "+(P.market_g>0?"+":"")+P.market_g+"% YoY ("+P.market_src+")";
+  document.getElementById("psu").innerHTML="<tr><th>Company</th><th>Lube sales</th><th>YoY</th><th>Share among PSUs</th><th>≈ India share</th><th style='text-align:left'>Also reported</th></tr>"+P.rows.map(function(r){
+   var lr=L.scoreboard.filter(function(x){return x.co===r.co;})[0]||{co:r.co};
+   return'<tr><td><div class="cobar">'+logo(lr,1)+'<a href="'+r.src+'" target="_blank" rel="noopener" title="'+esc(r.src_name)+'"><b>'+esc(r.co)+'</b> ↗</a></div></td>'+
+   '<td class="num" style="min-width:130px"><b>'+f(r.vol)+'</b> TMT<div class="vbar" style="width:'+(r.vol/mx*100).toFixed(0)+'%;margin-left:auto"></div></td>'+
+   '<td class="num">'+(r.g==null?'<span class="muted">n/r</span>':sg(r.g,1,"%"))+'</td>'+
+   '<td class="num">'+(r.psu_share==null?'<span class="muted">n/r</span>':r.psu_share+'%'+(r.psu_share_py!=null?'<span class="r muted">was '+r.psu_share_py+'%</span>':''))+'</td>'+
+   '<td class="num">'+(r.vol/(P.market_mmt*10)).toFixed(0)+'%</td>'+
+   '<td style="text-align:left"><span class="sub" style="margin-top:0">'+esc(r.share_note)+". "+esc(r.seg)+"</span></td></tr>";}).join("");
+  document.getElementById("psun").textContent=P.note+" n/r = not reported.";})();
  if(!chartsOK("bub"))return;var cols=[C1,C2,C4,"#8b5cf6"],maxT=Math.max.apply(null,listed.map(function(r){return r.ttm;}));
  var lbl={id:"lbl",afterDatasetsDraw:function(ch){var x=ch.ctx;x.save();x.font="600 12px Inter,sans-serif";x.fillStyle=cv("--ink");ch.data.datasets.forEach(function(ds,i){var p=ch.getDatasetMeta(i).data[0];if(p)x.fillText(ds.label,p.x+ds.data[0].r+6,p.y+4);});x.restore();}};
  new Chart(document.getElementById("bub"),{type:"bubble",data:{datasets:listed.map(function(r,i){return{label:nm(r.co),data:[{x:r.g,y:r.opm,r:8+20*Math.sqrt(r.ttm/maxT)}],backgroundColor:cols[i%4]+"8c",borderColor:cols[i%4],borderWidth:1.5};})},plugins:[lbl],
@@ -378,7 +400,7 @@ document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly pub
  function mark(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||p.closest(".term,a,script,style,button,input,canvas,#tip,.gl,svg"))return NodeFilter.FILTER_REJECT;rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),list=[];
   while(w.nextNode())list.push(w.currentNode);
   list.forEach(function(n){var fr=document.createDocumentFragment(),t=n.nodeValue,last=0,m;rx.lastIndex=0;while((m=rx.exec(t))){fr.appendChild(document.createTextNode(t.slice(last,m.index)));var s=document.createElement("span");s.className="term";s.tabIndex=0;s.dataset.g=G[m[1]];s.textContent=m[1];fr.appendChild(s);last=m.index+m[1].length;}fr.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(fr,n);});}
- ["#ins","#impl","#bodek","#cost","#compdek","#play","#dem","#demstats","#tldr","#kpis","#wl","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
+ ["#ins","#impl","#bodek","#cost","#compdek","#play","#psu","#dem","#demstats","#tldr","#kpis","#wl","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
  document.getElementById("gl").innerHTML=D.glossary.slice().sort(function(a,b){return a.t.localeCompare(b.t);}).map(function(e){return"<div><dt>"+esc(e.t)+"</dt><dd>"+esc(e.d)+"</dd></div>";}).join("");
  var tip=document.getElementById("tip"),pin=null;
  function show(el){var e=D.glossary[+el.dataset.g];tip.innerHTML="<b>"+esc(e.t)+"</b>"+esc(e.d)+'<div class="h">'+(pin?"Tap again or Esc to close":"Click to pin")+"</div>";tip.style.display="block";

@@ -15,7 +15,8 @@
    "ttm": 6591,
    "mcap": 18995,
    "src": "https://www.screener.in/company/CASTROLIND/",
-   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Stonepeak now owns 65%."
+   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Stonepeak now owns 65%.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg"
   },
   {
    "co": "Gulf Oil Lubricants",
@@ -30,7 +31,8 @@
    "ttm": 4809,
    "mcap": 5424,
    "src": "https://www.screener.in/company/GULFOILLUB/consolidated/",
-   "move": "'Kuch Behad Kar' platform with MS Dhoni for everyday commuter bikes (Sep 2026); B2B 'Dream Beyond, Do Beyond' (Jun 2026); marketing spend >₹100 cr/yr, ~50:50 ATL/BTL."
+   "move": "'Kuch Behad Kar' platform with MS Dhoni for everyday commuter bikes (Sep 2026); B2B 'Dream Beyond, Do Beyond' (Jun 2026); marketing spend >₹100 cr/yr, ~50:50 ATL/BTL.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg"
   },
   {
    "co": "Savita Oil Technologies",
@@ -45,7 +47,8 @@
    "ttm": 5487,
    "mcap": 3909,
    "src": "https://www.screener.in/company/SOTL/consolidated/",
-   "move": "Transformer oils and specialty plus the Savsol auto brand; margins jumped as higher input costs were passed through."
+   "move": "Transformer oils and specialty plus the Savsol auto brand; margins jumped as higher input costs were passed through.",
+   "logo": "logos/savita.png"
   },
   {
    "co": "Veedol (Tide Water)",
@@ -60,7 +63,8 @@
    "ttm": 2403,
    "mcap": 2308,
    "src": "https://www.screener.in/company/VEEDOL/consolidated/",
-   "move": "Renamed from Tide Water Oil to Veedol Corporation; leadership change reported Nov 2026 ⚠️."
+   "move": "Renamed from Tide Water Oil to Veedol Corporation; leadership change reported Nov 2026 ⚠️.",
+   "logo": null
   },
   {
    "co": "Motul India",
@@ -70,7 +74,8 @@
    "opm": null,
    "pat": null,
    "src": "https://www.autocarpro.in/news/exclusive-motul-india-plans-new-manufacturing-line-to-support-growth-132627",
-   "move": "Targets #1 in India's 2W lubricant market; MotoGP-licensed GP Series 2W oils launched Dec 2026; local-for-local reboot and a new production line; eyeing data-centre cooling fluids. Reported FY27 revenue target ₹1,220–1,250 cr ⚠️ (single source)."
+   "move": "Targets #1 in India's 2W lubricant market; MotoGP-licensed GP Series 2W oils launched Dec 2026; local-for-local reboot and a new production line; eyeing data-centre cooling fluids. Reported FY27 revenue target ₹1,220–1,250 cr ⚠️ (single source).",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Motul_logo.svg"
   },
   {
    "co": "Shell Lubricants India",
@@ -80,7 +85,8 @@
    "opm": null,
    "pat": null,
    "src": "https://www.autocarpro.in/news/shell-launches-four-synthetic-lubricants-for-indian-auto-aftermarket-136182",
-   "move": "Aims for India's top five and market leadership in segments by 2030; 4 aftermarket synthetics from ₹590/L (Nov 2026); Ferrari-led 'Unleash the Power Within' campaign for Helix Ultra API SQ."
+   "move": "Aims for India's top five and market leadership in segments by 2030; 4 aftermarket synthetics from ₹590/L (Nov 2026); Ferrari-led 'Unleash the Power Within' campaign for Helix Ultra API SQ.",
+   "logo": "logos/shell.png"
   },
   {
    "co": "Mobil (ExxonMobil Lubricants India)",
@@ -90,27 +96,35 @@
    "opm": null,
    "pat": null,
    "src": "https://themachinemaker.com/amtex/mobil-reinforces-its-commitment-to-indias-manufacturing-future-at-amtex-2026/",
-   "move": "First Indian lubricant plant (Raigad, Maharashtra, ~₹900 cr) began operations Dec 2026; 'Fill With Mobil' industrial push; Mobil 1 campaign with Hrithik and Rakesh Roshan; Delvac trucker campaign."
+   "move": "First Indian lubricant plant (Raigad, Maharashtra, ~₹900 cr) began operations Dec 2026; 'Fill With Mobil' industrial push; Mobil 1 campaign with Hrithik and Rakesh Roshan; Delvac trucker campaign.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Mobil_logo.svg"
   },
   {
    "co": "IndianOil SERVO",
    "listed": false,
-   "q": "—",
-   "sales": null,
-   "opm": null,
-   "pat": null,
-   "src": "https://www.autocarindia.com/industry/indian-oil-launches-premium-servo-hyper-series-lubricants-440107",
-   "move": "Volume leader (market reports cite >27% of finished lubes ⚠️); SERVO Hyper premium series (Jul 2026)."
+   "psu": true,
+   "q": "FY26",
+   "src": "https://www.iocl.com/uploads/Integrated-Annual-Report-2025-26/assets/pdfs/statutory-reports/directors-report.pdf",
+   "move": "FY26 lube sales 899 TMT (+17.8%), automotive 286 TMT (+27%); 41 new OEM approvals; 'Servo Dost' loyalty programme; new integrated lube blending complex at Manali; Group III/III+ base oil production started.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Indian_Oil_Logo.svg"
+  },
+  {
+   "co": "HP Lubricants (HPCL)",
+   "listed": false,
+   "psu": true,
+   "q": "FY26",
+   "src": "https://www.hindustanpetroleum.com/documents/pdf/HPCL_IR%202026_C2C%20Design_v19_30.07.2026_Single_24%20MB.pdf",
+   "move": "FY26 sales 686 TMT incl. >6 TMT exports; 16% of branded commercial-auto and 15% of industrial lubes; 50+ OEM tie-ups incl. exclusive Bajaj 3W supply; Futur-X premium DEO and scooter oils; 340 TMT blending capacity across four plants.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Hindustan_Petroleum_logo.svg"
   },
   {
    "co": "Bharat Petroleum MAK",
    "listed": false,
-   "q": "—",
-   "sales": null,
-   "opm": null,
-   "pat": null,
-   "src": "https://energy.economictimes.indiatimes.com/",
-   "move": "Commissioned an integrated lube blending plant and base oil terminal in Maharashtra (~₹100 cr, Nov 2026), adding capacity close to the western market."
+   "psu": true,
+   "q": "FY26",
+   "src": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/bc601ffe-f7af-421d-a32e-d6c2ea3f4454.pdf",
+   "move": "FY26 sales 429 TMT, down from 472; share among PSU oil companies 22.1% (24.6%). Added 1,509 MAK Serve garages (2,100+ total), 22 new grades, Rasayani plant Phase 1 (₹527 cr); Rahul Dravid as ambassador; 10,000+ mechanics BS6-certified.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bharat_Petroleum_logo.svg"
   }
  ],
  "articles": [
@@ -213,6 +227,48 @@
  ],
  "themes": [
   "Multinationals are investing for share. Motul is targeting #1 in two-wheelers, Shell wants the top five by 2030, and ExxonMobil has just started its first Indian plant at Raigad.",
-  "State oil companies are adding capacity. BPCL MAK has a new Maharashtra blending plant and SERVO has launched its Hyper premium range, so expect sharper competition in the premium tier and in B2B and OEM fills."
- ]
+  "The PSU tier is diverging. IndianOil SERVO grew 17.8% to 899 TMT in FY26 (about 18% of the 4.91 MMT Indian market) while BPCL MAK fell 9% to 429 TMT despite a new Rasayani plant and 2,100+ MAK Serve garages."
+ ],
+ "psu": {
+  "fy": "FY 2025-26",
+  "market_mmt": 4.91,
+  "market_g": 7.3,
+  "market_src": "PPAC, as cited in BPCL Annual Report 2025-26",
+  "rows": [
+   {
+    "co": "IndianOil SERVO",
+    "vol": 899,
+    "g": 17.8,
+    "psu_share": 44.9,
+    "psu_share_py": null,
+    "share_note": "Company-reported market share (basis not stated; matches PSU-peer basis)",
+    "seg": "Automotive 286 TMT (+27%)",
+    "src": "https://www.iocl.com/uploads/Integrated-Annual-Report-2025-26/assets/pdfs/statutory-reports/directors-report.pdf",
+    "src_name": "IndianOil Integrated Annual Report 2025-26, Directors' Report, p.102"
+   },
+   {
+    "co": "HP Lubricants (HPCL)",
+    "vol": 686,
+    "g": null,
+    "psu_share": null,
+    "psu_share_py": null,
+    "share_note": "16% of branded commercial automotive, 15% of industrial lubricants (company-reported)",
+    "seg": "Bazaar B2C 79 · B2B 174 · Retail 66 TMT",
+    "src": "https://www.hindustanpetroleum.com/documents/pdf/HPCL_IR%202026_C2C%20Design_v19_30.07.2026_Single_24%20MB.pdf",
+    "src_name": "HPCL Integrated Annual Report 2025-26, pp.78, 240"
+   },
+   {
+    "co": "Bharat Petroleum MAK",
+    "vol": 429,
+    "g": -9.1,
+    "psu_share": 22.1,
+    "psu_share_py": 24.6,
+    "share_note": "Share of PSU oil companies' lube despatches",
+    "seg": "2,100+ MAK Serve garages",
+    "src": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/bc601ffe-f7af-421d-a32e-d6c2ea3f4454.pdf",
+    "src_name": "BPCL Annual Report 2025-26 (BSE filing), pp.70, 300"
+   }
+  ],
+  "note": "Volumes as reported by each company; they may include exports, bulk and B2B. '≈ India share' is our estimate: volume ÷ the 4.91 MMT national market (PPAC). HPCL's FY26 report gives no year-on-year volume change."
+ }
 }
