@@ -192,7 +192,6 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
  <h1 id="h1"></h1>
  <p class="lede">Base oil costs, competitor results, vehicle demand and brand moves in the Indian lubricants market, with the energy backdrop behind them. Built from public sources and refreshed every morning.</p>
  <div class="hmeta" id="meta"></div>
- <div class="ins" id="ins"></div>
 </div></header>
 
 <div class="toc wrap" id="toc"><div class="tochead"><p class="eyebrow">In this brief</p><span class="muted" id="toccount"></span></div><div class="tiles2" id="tiles2"></div></div>
@@ -296,7 +295,7 @@ function tick(){document.getElementById("clk").textContent=new Date().toLocaleTi
  function due(lbl,s,max){var a=age(s);return esc(lbl)+" "+dfmt(s)+(a>max?' <span style="color:#ffb07a">(update due)</span>':"");}
  var bt=new Date(D.built.replace(" UTC","Z").replace(" ","T")),btx=isNaN(bt)?D.built:bt.toLocaleString("en-IN",Object.assign({day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:true},IST))+" IST";
  document.getElementById("meta").innerHTML=due("Base oil to",D.cost[0]&&D.cost[0].date,14)+" · "+(D.demand?due("FADA "+D.demand.month+" data, out",D.demand.released,40)+" · ":"")+"futures & FX to "+(P[0]?dfmt(P[0].date):"–")+" · EIA spot to "+dfmt(b.date)+" · built "+esc(btx);
- document.getElementById("ins").innerHTML=D.insights.map(function(x){return'<div class="in-card"><div class="e">'+esc(x.e)+'</div><div class="b num">'+esc(mn(x.big))+'<small>'+esc(x.u)+'</small></div><div class="d num">'+sg(x.d,1,"%")+' <span style="color:#93a3b6">'+esc(x.dl)+'</span></div><p>'+esc(mn(x.t))+'</p></div>';}).join("");
+
  document.getElementById("impl").innerHTML=D.impl.map(function(t){var m=t.match(/^(.+?[.:])\s+(.*)$/);return"<li><span>"+(m?"<b>"+esc(m[1])+"</b> "+esc(m[2]):esc(t))+"</span></li>";}).join("");})();
 
 /* ticker */
@@ -525,7 +524,7 @@ document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly pub
  function mark(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||p.closest(".term,a,script,style,button,input,canvas,#tip,.gl,svg"))return NodeFilter.FILTER_REJECT;rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),list=[];
   while(w.nextNode())list.push(w.currentNode);
   list.forEach(function(n){var fr=document.createDocumentFragment(),t=n.nodeValue,last=0,m;rx.lastIndex=0;while((m=rx.exec(t))){fr.appendChild(document.createTextNode(t.slice(last,m.index)));var s=document.createElement("span");s.className="term";s.tabIndex=0;s.dataset.g=G[m[1]];s.textContent=m[1];fr.appendChild(s);last=m.index+m[1].length;}fr.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(fr,n);});}
- ["#ins","#impl","#bodek","#cost","#ctier","#cmread","#compdek","#play","#psu","#dem","#demstats","#tldr","#kpis","#wl","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
+ ["#impl","#bodek","#cost","#ctier","#cmread","#compdek","#play","#psu","#dem","#demstats","#tldr","#kpis","#wl","#cnote"].forEach(function(s){document.querySelectorAll(s).forEach(mark);});
  document.getElementById("gl").innerHTML=D.glossary.slice().sort(function(a,b){return a.t.localeCompare(b.t);}).map(function(e){return"<div><dt>"+esc(e.t)+"</dt><dd>"+esc(e.d)+"</dd></div>";}).join("");
  var tip=document.getElementById("tip"),pin=null;
  function show(el){var e=D.glossary[+el.dataset.g];tip.innerHTML="<b>"+esc(e.t)+"</b>"+esc(e.d)+'<div class="h">'+(pin?"Tap again or Esc to close":"Click to pin")+"</div>";tip.style.display="block";
