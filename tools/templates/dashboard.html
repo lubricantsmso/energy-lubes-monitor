@@ -68,6 +68,17 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,38px);let
 .legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:10px}.legend i{flex:1;height:8px;border-radius:4px}
 @media(max-width:560px){.tile{font-size:9px;border-radius:5px}.tile span{display:none}}
 #ftab td.num,#ftab th{white-space:nowrap}#ftab td:first-child{white-space:nowrap}
+.toc{margin-top:-34px;position:relative;z-index:3}.tochead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.tochead .eyebrow{color:#ffb07a}.tochead .muted{font-size:12px;color:#93a3b6}
+.tiles2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tl{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px 14px;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;text-align:left;font:inherit;color:inherit;position:relative;min-height:118px}
+.tl:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,32,.10);border-color:var(--accent)}
+.tl .ic{font-size:18px;line-height:1}.tl .nm{font-weight:650;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}.tl .nm span{color:var(--muted);font-weight:500;transition:transform .18s}.tl:hover .nm span{transform:translateX(3px);color:var(--accent)}
+.tl .kpi{font-size:19px;font-weight:650;letter-spacing:-.01em}.tl .tx{font-size:12.5px;color:var(--muted);line-height:1.4}
+.tl.priv{border-style:dashed}
+@media(max-width:980px){.tiles2{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.tiles2{grid-template-columns:repeat(2,1fr)}.toc{margin-top:16px}.tochead .eyebrow{color:var(--accent)}}
+#fab{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);z-index:40;border:0;background:var(--ink);color:var(--bg);font:600 13px var(--sans);padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;transition:transform .3s ease}
+#fab.show{transform:translate(-50%,0)}body.present #fab,body.present .toc{display:none!important}
+@media print{.toc,#fab{display:none!important}}
 .subh{font-family:var(--serif);font-weight:500;font-size:24px;margin:40px 0 4px}
 .stack{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:6px;min-width:110px}.stack i{display:block;height:100%}
 .note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
@@ -104,7 +115,7 @@ td .r{display:block;font-size:12px;margin-top:2px}
 
 .dr{display:grid;grid-template-columns:minmax(180px,1.1fr) 100px 2fr;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .dr:first-child{border-top:0;padding-top:0}
-.dr .n{font-weight:600;font-size:14.5px}.dr .n span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.dr .n{font-weight:600;font-size:14.5px}.dr .n>span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 .dr .u{text-align:right;font-size:14px}.dr .u span{display:block;font-size:11.5px;color:var(--muted)}
 .track{position:relative;height:28px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
 .fill{position:absolute;top:5px;height:18px;border-radius:5px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
@@ -171,7 +182,7 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 </style></head><body>
 <div class="bar"><div class="wrap">
  <div class="logo"><i></i><div>Lubricants Intelligence<small>India · crude to finished lubes</small></div></div>
- <nav id="nav"><a href="#brief">Brief</a><a href="#costs">Costs</a><a href="#cmi">Margins</a><a href="#competition">Competition</a><a href="#demand">Demand</a><a href="#ftrend">Trends</a><a href="#lubenewsS">Market news</a><a href="#energy">Energy</a><a href="#news">Reading</a><a href="#watch">Watch</a><a href="#jobs" id="navjobs">Jobs</a></nav>
+ <nav id="nav"><a href="#brief">Brief</a><a href="#costs">Costs</a><a href="#cmi">Margins</a><a href="#competition">Competition</a><a href="#demand">Demand</a><a href="#ftrend">Trends</a><a href="#lubenewsS">Market news</a><a href="#energy">Energy</a><a href="#news">Reading</a><a href="#watch">Watch</a><a href="#glossary">Glossary</a><a href="#jobs" id="navjobs">Jobs</a></nav>
  <div class="right"><span class="clock num" id="clk"></span><button class="btn" id="pbtn" title="Full-screen slides · ← → to move · Esc to exit">▶ Present</button></div>
 </div></div>
 <div class="tape"><div class="wrap"><div class="tv" id="tape"></div><a class="chip num" id="nifty" href="https://www.google.com/finance/quote/NIFTY_50:INDEXNSE" target="_blank" rel="noopener">NIFTY 50 ↗</a></div></div>
@@ -184,6 +195,8 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
  <div class="ins" id="ins"></div>
 </div></header>
 
+<div class="toc wrap" id="toc"><div class="tochead"><p class="eyebrow">In this brief</p><span class="muted" id="toccount"></span></div><div class="tiles2" id="tiles2"></div></div>
+<button id="fab" aria-label="All sections">☰ Sections</button>
 <main>
 <div class="wrap" style="padding:0">
 <section id="brief" class="slide"><p class="eyebrow">01 <b>·</b> The brief</p><h2>What this means for a lubricant business</h2>
@@ -254,7 +267,7 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 <section id="glossary" class="noshow"><p class="eyebrow">Plain English</p><h2>Glossary</h2><p class="dek">Hover over or tap any dotted term anywhere on the page.</p>
  <details><summary>Show all terms</summary><dl class="gl" id="gl"></dl></details></section>
 
-<section id="jobs" class="noshow"><p class="eyebrow">Career</p><h2>Jobs matched to your profile</h2><p class="dek">Confirm each is still open before applying.</p><div class="card scroll"><table id="jobt"></table></div></section>
+<section id="jobs" class="noshow"><p class="eyebrow">Career</p><h2>Job openings matched to your profile</h2><p class="dek">Confirm each is still open before applying.</p><div class="card scroll"><table id="jobt"></table></div></section>
 </div>
 </main>
 <footer><div class="wrap"><div><h4>Sources &amp; method</h4><div id="foot"></div></div><div><h4>How to read this</h4>A briefing built from public information, not investment advice. Market-share figures in India are not officially published; estimates are marked ⚠️ and should be treated as indicative. Use ▶ Present for full-screen slides.</div></div></footer>
@@ -523,6 +536,35 @@ document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly pub
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".term");if(t){e.preventDefault();if(pin===t){hide();return;}if(pin)pin.classList.remove("pin");pin=t;t.classList.add("pin");show(t);return;}if(pin&&!e.target.closest("#tip"))hide();});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("term")){e.preventDefault();e.target.click();}});
  addEventListener("scroll",function(){if(pin)show(pin);else tip.style.display="none";},{passive:true,capture:true});})();
+
+/* home-page section launcher */
+function go(t){t.scrollIntoView({behavior:"smooth",block:"start"});var n=0,iv=setInterval(function(){var y=t.getBoundingClientRect().top;if(Math.abs(y-96)>30&&n<4)t.scrollIntoView({behavior:"auto",block:"start"});if(++n>4)clearInterval(iv);},450);}
+(function(){function el(id){return document.getElementById(id);}
+ function tx(fn){try{return fn();}catch(e){return null;}}
+ var P=D.prices||[],bz=P.filter(function(p){return p.sym==="BZ=F";})[0],g2=(D.cost||[]).filter(function(c){return c.grade==="Gr II 150N";})[0],mi=D.ci&&D.ci.tiers[0];
+ var top=tx(function(){return D.live["Lube: Top"][0].t;}),nextW=tx(function(){return D.watch[0];});
+ var T=[
+  ["brief","🧭","The brief",(D.impl||[]).length+" implications",tx(function(){return D.impl[0].split(". ")[0]+".";})],
+  ["costs","🛢️","Base oil costs",g2?"$"+f(g2.mid)+"/t":"",g2?"Group II 150N, "+(g2.c13>0?"+":"−")+Math.abs(g2.c13)+"% in 3 months":""],
+  ["cmi","⚖️","Cost & margins",mi?(mi.need>0?"+"+mi.need+"% needed":Math.abs(mi.need)+"% headroom"):"",mi?"Mineral grades · cost per litre "+(mi.c13>0?"+":"−")+Math.abs(mi.c13)+"% in 3 months":""],
+  ["competition","🏁","Competition",D.peer?(D.peer.g>0?"+":"")+D.peer.g+"% sales":"",(D.lube.scoreboard||[]).length+" brands · results, playbook, PSU data"],
+  ["demand","🏍️","Vehicle demand",tx(function(){var r=D.demand.rows[0];return(r.yoy>0?"+":"")+r.yoy.toFixed(0)+"% 2W";}),tx(function(){return"FADA "+D.demand.month+" retail by segment";})],
+  ["ftrend","📈","Demand trends",tx(function(){var t=D.fada.rows.filter(function(r){return r.k==="TOTAL";})[0];return(t.cy_g>0?"+":"")+t.cy_g.toFixed(1)+"% YTD";}),tx(function(){return"Month, last year, FY & CY to date · "+D.fada.month;})],
+  ["stmap","🗺️","Demand by state",D.states&&D.states.data?D.states.data.month:"",D.states&&D.states.data?"Vahan registrations by state":""],
+  ["lubenewsS","📰","Lube market news",(D.live&&D.live["Lube: Top"]||[]).length+" top stories",top],
+  ["energy","⚡","Energy backdrop",bz?"Brent $"+bz.v.toFixed(2):"",bz?"Futures, FX, cracks, gas · "+dfmt(bz.date):""],
+  ["news","🗞️","Energy reading","",Object.keys((D.news&&D.news.sections)||{}).length+" sections, refreshed daily"],
+  ["watch","📅","Watch this week",(D.watch||[]).length+" items",nextW?nextW.t:""],
+  ["glossary","📖","Glossary",(D.glossary||[]).length+" terms","Hover or tap any dotted term"],
+  ["jobs","💼","Job openings",(D.jobs||[]).length+" matched","Roles that fit your profile"]
+ ];
+ if(D.private&&D.private.icis&&D.private.icis.grades)T.splice(3,0,["icisbox","🔒","Base oil history",D.private.icis.n+" weeks","Private · licensed weekly prices since 2014",1]);
+ T=T.filter(function(t){var e=el(t[0]);if(t[5])return true;/* private section is added after this script */return e&&e.style.display!=="none"&&!(t[0]==="stmap"&&!(D.states&&D.states.data));});
+ el("tiles2").innerHTML=T.map(function(t){return'<button class="tl'+(t[5]?" priv":"")+'" data-go="'+t[0]+'"><span class="ic">'+t[1]+'</span><span class="nm">'+esc(t[2])+'<span>→</span></span>'+(t[3]?'<span class="kpi num">'+esc(t[3])+"</span>":"")+'<span class="tx">'+esc(t[4]||"")+"</span></button>";}).join("");
+ el("toccount").textContent=T.length+" sections · tap to jump";
+ el("tiles2").addEventListener("click",function(e){var b=e.target.closest(".tl");if(!b)return;var t=el(b.dataset.go);if(t){t.classList&&t.classList.add("seen");var sec=t.closest("section");if(sec)sec.classList.add("seen");go(t);}});
+ var fab=el("fab");fab.addEventListener("click",function(){go(el("toc"));});
+ addEventListener("scroll",function(){var r=el("toc").getBoundingClientRect();fab.classList.toggle("show",r.bottom<0);},{passive:true});})();
 
 /* reveal + nav */
 (function(){var secs=[].slice.call(document.querySelectorAll("main section"));
