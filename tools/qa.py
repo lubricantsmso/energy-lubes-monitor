@@ -111,6 +111,12 @@ if FHd:
     if Dm and dt.datetime.strptime(Dm["month"], "%b %Y").strftime("%Y-%m") not in FHd["months"]:
         warn(f"FADA history has no entry for {Dm['month']} (page summary and trends differ)")
 
+# Job openings
+JPd = load("data/jobs_public.json") if (R/"data/jobs_public.json").exists() else None
+if JPd:
+    if (today - dt.date.fromisoformat(JPd["updated"])).days > 3: warn(f"job openings last refreshed {JPd['updated']}")
+    if JPd.get("errors"): warn(f"job feeds: {len(JPd['errors'])} error(s), e.g. {JPd['errors'][0][:80]}")
+
 # State map
 STd = load("data/states.json") if (R/"data/states.json").exists() else None
 if STd:
@@ -123,7 +129,7 @@ if STd:
 for page in ("docs/index.html",):
     h = (R/page).read_text()
     if "/*__DATA__*/null" in h: err(f"{page}: data not injected")
-    for bad in ("amitesh", "foundit", "greenhouse", "profile.yaml"):
+    for bad in ("amitesh", "profile.yaml", "GATE AIR", "matched to your profile"):
         if bad.lower() in h.lower(): err(f"{page}: contains private marker '{bad}'")
     if '"jobs": []' not in h: err(f"{page}: public page carries jobs data")
     mD = re.search(r"var D=(\{.*?\});\n", h, re.S)

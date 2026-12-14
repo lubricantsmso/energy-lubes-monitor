@@ -182,7 +182,7 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 </style></head><body>
 <div class="bar"><div class="wrap">
  <div class="logo"><i></i><div>Lubricants Intelligence<small>India · crude to finished lubes</small></div></div>
- <nav id="nav"><a href="#brief">Brief</a><a href="#costs">Costs</a><a href="#cmi">Margins</a><a href="#competition">Competition</a><a href="#demand">Demand</a><a href="#ftrend">Trends</a><a href="#lubenewsS">Market news</a><a href="#energy">Energy</a><a href="#news">Reading</a><a href="#watch">Watch</a><a href="#glossary">Glossary</a><a href="#jobs" id="navjobs">Jobs</a></nav>
+ <nav id="nav"><a href="#brief">Brief</a><a href="#costs">Costs</a><a href="#cmi">Margins</a><a href="#competition">Competition</a><a href="#demand">Demand</a><a href="#ftrend">Trends</a><a href="#lubenewsS">Market news</a><a href="#energy">Energy</a><a href="#news">Reading</a><a href="#watch">Watch</a><a href="#glossary">Glossary</a><a href="#openings">Jobs</a><a href="#jobs" id="navjobs">My matches</a></nav>
  <div class="right"><span class="clock num" id="clk"></span><button class="btn" id="pbtn" title="Full-screen slides · ← → to move · Esc to exit">▶ Present</button></div>
 </div></div>
 <div class="tape"><div class="wrap"><div class="tv" id="tape"></div><a class="chip num" id="nifty" href="https://www.google.com/finance/quote/NIFTY_50:INDEXNSE" target="_blank" rel="noopener">NIFTY 50 ↗</a></div></div>
@@ -266,7 +266,12 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 <section id="glossary" class="noshow"><p class="eyebrow">Plain English</p><h2>Glossary</h2><p class="dek">Hover over or tap any dotted term anywhere on the page.</p>
  <details><summary>Show all terms</summary><dl class="gl" id="gl"></dl></details></section>
 
-<section id="jobs" class="noshow"><p class="eyebrow">Career</p><h2>Job openings matched to your profile</h2><p class="dek">Confirm each is still open before applying.</p><div class="card scroll"><table id="jobt"></table></div></section>
+<section id="openings" class="noshow"><p class="eyebrow">Careers</p><h2>Job openings in lubricants &amp; energy</h2><p class="dek" id="opsub"></p>
+ <div class="card scroll"><table id="optab"></table><div class="note" id="opnote"></div></div>
+ <div class="card" style="margin-top:20px"><h3>PSU recruitment notices</h3><p class="h3s">Oil &amp; gas public-sector recruitment news, last 30 days · check the official notification before applying</p><ul class="news" id="opnot"></ul></div>
+</section>
+
+<section id="jobs" class="noshow"><p class="eyebrow">Career</p><h2>My matches</h2><p class="dek">Confirm each is still open before applying.</p><div class="card scroll"><table id="jobt"></table></div></section>
 </div>
 </main>
 <footer><div class="wrap"><div><h4>Sources &amp; method</h4><div id="foot"></div></div><div><h4>How to read this</h4>A briefing built from public information, not investment advice. Market-share figures in India are not officially published; estimates are marked ⚠️ and should be treated as indicative. Use ▶ Present for full-screen slides.</div></div></footer>
@@ -536,6 +541,15 @@ document.getElementById("foot").innerHTML="Base oils: Lubes'n'Greases weekly pub
  document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("term")){e.preventDefault();e.target.click();}});
  addEventListener("scroll",function(){if(pin)show(pin);else tip.style.display="none";},{passive:true,capture:true});})();
 
+/* job openings (official company feeds, refreshed daily) */
+(function(){var O=D.openings,sec=document.getElementById("openings");if(!O||!(O.jobs||[]).length){sec.remove();return;}
+ document.getElementById("opsub").textContent=O.jobs.length+" current roles in India and the Gulf, ranked for technical sales, key accounts, technical service, quality and lubricant-business roles. Refreshed every morning from the companies' own job feeds ("+O.sources.join(", ")+").";
+ function fit(n){return n>=7?"★★★":n>=5?"★★":"★";}
+ document.getElementById("optab").innerHTML="<tr><th>Fit</th><th style='text-align:left'>Role</th><th style='text-align:left'>Company</th><th style='text-align:left'>Location</th><th>Posted</th><th></th></tr>"+O.jobs.map(function(j){
+  return'<tr><td class="stars">'+fit(j.score)+'</td><td style="text-align:left"><b>'+esc(j.t)+'</b></td><td style="text-align:left">'+esc(j.co)+'</td><td style="text-align:left">'+esc(j.loc.replace(/\s+/g," "))+'<span class="sub">'+esc(j.ctry)+'</span></td><td class="num muted">'+(j.d?dfmt(j.d):"–")+'</td><td><a href="'+j.u+'" target="_blank" rel="noopener">View ↗</a></td></tr>';}).join("");
+ document.getElementById("opnote").textContent="Fit is a keyword score on the job title (lubricants, technical service, key accounts, quality/lab, fuels), not a judgement on the role. Listings come straight from each company's careers site; check the posting is still open. Updated "+dfmt(O.updated)+", "+O.scanned+" India/Gulf roles scanned.";
+ document.getElementById("opnot").innerHTML=(O.notices||[]).map(function(n){return'<li><a href="'+n.u+'" target="_blank" rel="noopener">'+esc(n.t)+'</a><span class="s">'+esc(n.s)+" · "+esc(n.d)+"</span></li>";}).join("")||'<li class="muted">No notices in the last 30 days.</li>';})();
+
 /* home-page section launcher */
 function go(t){t.scrollIntoView({behavior:"smooth",block:"start"});var n=0,iv=setInterval(function(){var y=t.getBoundingClientRect().top;if(Math.abs(y-96)>30&&n<4)t.scrollIntoView({behavior:"auto",block:"start"});if(++n>4)clearInterval(iv);},450);}
 (function(){function el(id){return document.getElementById(id);}
@@ -555,7 +569,8 @@ function go(t){t.scrollIntoView({behavior:"smooth",block:"start"});var n=0,iv=se
   ["news","🗞️","Energy reading","",Object.keys((D.news&&D.news.sections)||{}).length+" sections, refreshed daily"],
   ["watch","📅","Watch this week",(D.watch||[]).length+" items",nextW?nextW.t:""],
   ["glossary","📖","Glossary",(D.glossary||[]).length+" terms","Hover or tap any dotted term"],
-  ["jobs","💼","Job openings",(D.jobs||[]).length+" matched","Roles that fit your profile"]
+  ["openings","💼","Job openings",((D.openings&&D.openings.jobs)||[]).length+" roles",(D.openings?"Lubricants & energy, India & Gulf · updated "+dfmt(D.openings.updated):"")],
+  ["jobs","⭐","My matches",(D.jobs||[]).length+" matched","Hand-picked roles, private view"]
  ];
  if(D.private&&D.private.icis&&D.private.icis.grades)T.splice(3,0,["icisbox","🔒","Base oil history",D.private.icis.n+" weeks","Private · licensed weekly prices since 2014",1]);
  T=T.filter(function(t){var e=el(t[0]);if(t[5])return true;/* private section is added after this script */return e&&e.style.display!=="none"&&!(t[0]==="stmap"&&!(D.states&&D.states.data));});

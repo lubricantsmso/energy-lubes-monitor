@@ -1,0 +1,57 @@
+{
+ "_help": "Official public job feeds read daily by tools/fetch_jobs.py. Only company-published feeds/APIs are used (no job-board scraping). Add a company here if its careers site offers an RSS feed (SuccessFactors: https://<host>/services/rss/job/?locale=en_US&keywords=<word>) or a Greenhouse board.",
+ "greenhouse": [
+  {
+   "company": "Castrol",
+   "board": "castrol"
+  }
+ ],
+ "rss": [
+  {
+   "company": "ExxonMobil",
+   "host": "jobs.exxonmobil.com"
+  },
+  {
+   "company": "Lubrizol",
+   "host": "jobs.lubrizol.com"
+  },
+  {
+   "company": "FUCHS",
+   "host": "jobs.fuchs.com"
+  }
+ ],
+ "rss_keywords": [
+  "India",
+  "Mumbai",
+  "Dubai",
+  "Abu Dhabi",
+  "Qatar",
+  "Saudi",
+  "lubricant",
+  "technical",
+  "sales",
+  "quality"
+ ],
+ "countries": {
+  "IN": "India",
+  "AE": "UAE",
+  "SA": "Saudi Arabia",
+  "QA": "Qatar",
+  "OM": "Oman",
+  "KW": "Kuwait",
+  "BH": "Bahrain"
+ },
+ "notices_query": "(IOCL OR \"Indian Oil\" OR BPCL OR HPCL OR ONGC OR GAIL OR \"Oil India\" OR MRPL OR CPCL OR \"Engineers India\") recruitment",
+ "keywords": {
+  "lubric|lube|grease|base oil|additive": 5,
+  "technical service|technical account|application|technolog": 4,
+  "key account|account manager|sales|business development|market activation|oem": 4,
+  "quality|laborator|\\blab\\b|testing|analyst chemist|chemist": 4,
+  "fuel|aviation|terminal|depot|refin": 3,
+  "product manager|category|brand|pricing": 3,
+  "manager|lead|head|advisor|specialist|engineer": 1,
+  "finance|account(ing|ant)|payroll|\\bhr\\b|people|legal|counsel|intern|trainee|graduate|apprentice|driver|it support|software|developer|recruit|treasury|tax|audit": -6,
+  "\\bassistant\\b|\\bexecutive\\b|operator|technician": -3
+ },
+ "notices_must": "IOCL|Indian Oil|BPCL|Bharat Petroleum|HPCL|Hindustan Petroleum|ONGC|GAIL|Oil India|MRPL|CPCL|Nayara|\\bEIL\\b|Engineers India|Numaligarh|\\bNRL\\b|Petronet|Reliance|ADNOC|Aramco"
+}

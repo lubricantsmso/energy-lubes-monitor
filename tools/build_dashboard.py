@@ -226,7 +226,7 @@ hl = json.load(open(R/"config/highlights.json")) if (R/"config/highlights.json")
 TITLES = ["Energy Warrior","Barrel Boss","Crack Spread Captain","Base Oil Baron","Lube Legend","Hydrocarbon Hero","OPEC Oracle","Viscosity Virtuoso"]
 data = dict(kpis=K, crude=crude, cracks=cracks, gas=gas, baseoil=bo, public=PUBLIC,
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, fada=FT, private=None if PUBLIC or not PRIV else PRIV["data"], inr=INR, peer=dict(g=peer_g, pg=peer_pg),
+            news=json.load(open(R/"data/news.json")), lube=LUBE, demand=DEM, cost=cost, bo_series=bo_series, bo_note=BON, insights=insights, impl=impl, ci=CI, states=STATES, fada=FT, openings=json.load(open(R/"data/jobs_public.json")) if (R/"data/jobs_public.json").exists() else None, private=None if PUBLIC or not PRIV else PRIV["data"], inr=INR, peer=dict(g=peer_g, pg=peer_pg),
             prices=LP, live=json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}, glossary=json.load(open(R/"data/glossary.json")),
             name=hl.get("name", TITLES), tldr=hl.get("tldr") or auto_tldr(),
             watch=json.load(open(R/"data/watch.json")),
