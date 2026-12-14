@@ -180,7 +180,7 @@ def _state_map():
                 u = x.get(pk, 0); pu = (py or {}).get(sid, {}).get(pk)
                 st[sid] = dict(u=u, sh=round(u / tot * 100, 2) if tot else 0, g=round((u / pu - 1) * 100, 1) if pu else None)
             pools[pk] = dict(total=tot, g=round((tot / tpy - 1) * 100, 1) if tpy else None, states=st)
-        sd = dict(month=mon, py=pym if py else None, src=st_all.get("src"), updated=st_all.get("updated"), pools=pools)
+        sd = dict(month=mon, py=pym if py else None, src=st_all.get("src"), updated=st_all.get("updated"), basis=st_all.get("basis"), pools=pools)
     return dict(layout=[{f_: s_[f_] for f_ in ("id", "name", "c", "r")} for s_ in sc["states"]],
                 pools={pk: {f_: v_[f_] for f_ in ("label", "lube")} for pk, v_ in sc["pools"].items()}, data=sd)
 STATES = _state_map()
