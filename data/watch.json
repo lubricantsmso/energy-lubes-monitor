@@ -1,33 +1,23 @@
 [
  {
-  "t": "Lubes'n'Greases weekly Asia base oil report",
-  "u": "https://news.google.com/search?q=%22Weekly+Asia+Base+Oil+Price+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
-  "s": "Mon 14 Dec · Group I/II/III price direction; feeds the Costs section"
- },
- {
-  "t": "SIAM monthly wholesale despatches",
-  "u": "https://news.google.com/search?q=SIAM+wholesale+despatches+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
-  "s": "Mon 14 Dec – 15 Dec · OEM factory-fill demand signal"
- },
- {
-  "t": "OPEC Monthly Oil Market Report",
-  "u": "https://news.google.com/search?q=OPEC+%22Monthly+Oil+Market+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
-  "s": "Mon 14 Dec – 15 Dec · Demand and supply outlook; OPEC+ policy signals"
+  "t": "EIA weekly petroleum status report",
+  "u": "https://www.eia.gov/petroleum/supply/weekly/",
+  "s": "Wed 16 Dec · US crude and product stocks; moves Brent and diesel cracks"
  },
  {
   "t": "IEA Oil Market Report",
   "u": "https://news.google.com/search?q=IEA+%22Oil+Market+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
-  "s": "Mon 14 Dec – 16 Dec · Global balance and refinery margins"
+  "s": "Wed 16 Dec · Global balance and refinery margins"
  },
  {
   "t": "PPAC monthly consumption data (incl. lubricants)",
   "u": "https://ppac.gov.in/consumption/products-wise",
-  "s": "Tue 15 Dec – 25 Dec · Official India lubricant consumption trend"
+  "s": "Wed 16 Dec – 25 Dec · Official India lubricant consumption trend"
  },
  {
-  "t": "EIA weekly petroleum status report",
-  "u": "https://www.eia.gov/petroleum/supply/weekly/",
-  "s": "Wed 16 Dec · US crude and product stocks; moves Brent and diesel cracks"
+  "t": "Lubes'n'Greases weekly Asia base oil report",
+  "u": "https://news.google.com/search?q=%22Weekly+Asia+Base+Oil+Price+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+  "s": "Mon 21 Dec · Group I/II/III price direction; feeds the Costs section"
  },
  {
   "t": "Castrol strategy under Stonepeak",
