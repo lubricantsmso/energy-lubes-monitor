@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "sources": [
   "Castrol",
   "ExxonMobil",
   "Lubrizol",
   "FUCHS"
  ],
- "scanned": 25,
+ "scanned": 24,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -61,15 +61,6 @@
    "d": "2026-10-30",
    "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5001365101",
    "score": 5
-  },
-  {
-   "t": "Commercial Deal Desk & Pricing Lead",
-   "co": "Castrol",
-   "loc": "Mumbai Office; Pune",
-   "ctry": "India",
-   "d": "2026-11-04",
-   "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/4970503101",
-   "score": 4
   }
  ],
  "notices": [
