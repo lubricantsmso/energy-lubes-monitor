@@ -1,4 +1,11 @@
 {
- "checked": "2026-12-16",
- "due": []
+ "checked": "2026-12-17",
+ "due": [
+  {
+   "key": "news",
+   "what": "Curated energy reading list",
+   "why": "last curated 2026-12-10",
+   "how": "Refresh data/news.json: 5–6 best articles per section from the last 7 days (title, outlet, date, URL); set 'updated'."
+  }
+ ]
 }

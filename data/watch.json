@@ -1,23 +1,18 @@
 [
  {
-  "t": "EIA weekly petroleum status report",
-  "u": "https://www.eia.gov/petroleum/supply/weekly/",
-  "s": "Wed 16 Dec · US crude and product stocks; moves Brent and diesel cracks"
- },
- {
-  "t": "IEA Oil Market Report",
-  "u": "https://news.google.com/search?q=IEA+%22Oil+Market+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
-  "s": "Wed 16 Dec · Global balance and refinery margins"
- },
- {
   "t": "PPAC monthly consumption data (incl. lubricants)",
   "u": "https://ppac.gov.in/consumption/products-wise",
-  "s": "Wed 16 Dec – 25 Dec · Official India lubricant consumption trend"
+  "s": "Thu 17 Dec – 25 Dec · Official India lubricant consumption trend"
  },
  {
   "t": "Lubes'n'Greases weekly Asia base oil report",
   "u": "https://news.google.com/search?q=%22Weekly+Asia+Base+Oil+Price+Report%22+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
   "s": "Mon 21 Dec · Group I/II/III price direction; feeds the Costs section"
+ },
+ {
+  "t": "EIA weekly petroleum status report",
+  "u": "https://www.eia.gov/petroleum/supply/weekly/",
+  "s": "Wed 23 Dec · US crude and product stocks; moves Brent and diesel cracks"
  },
  {
   "t": "Castrol strategy under Stonepeak",
