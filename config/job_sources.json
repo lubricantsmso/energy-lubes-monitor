@@ -1,5 +1,5 @@
 {
- "_help": "Official public job feeds read daily by tools/fetch_jobs.py. Only company-published feeds/APIs are used (no job-board scraping). Add a company here if its careers site offers an RSS feed (SuccessFactors: https://<host>/services/rss/job/?locale=en_US&keywords=<word>) or a Greenhouse board. Workday career sites expose a public job sitemap listed in robots.txt; Avature career sites expose an RSS feed (filtered here by country).",
+ "_help": "Official public job feeds read daily by tools/fetch_jobs.py. Only company-published feeds/APIs are used (no job-board scraping). Add a company here if its careers site offers an RSS feed (SuccessFactors: https://<host>/services/rss/job/?locale=en_US&keywords=<word>) or a Greenhouse board. Workday career sites expose a public job sitemap listed in robots.txt; Avature career sites expose an RSS feed (filtered here by country). Chevron's careers site publishes job URLs in its sitemap.xml (robots.txt only blocks /search-jobs/). Phenom career sites (ADNOC) embed the job list as JSON in the public search-results page.",
  "greenhouse": [
   {
    "company": "Castrol",
@@ -46,19 +46,26 @@
   "lubric|lube|grease|base oil|additive": 5,
   "technical service|technical account|application|technolog": 4,
   "key account|account manager|sales|business development|market activation|oem": 4,
-  "quality|laborator|\\blab\\b|testing|analyst chemist|chemist": 4,
-  "fuel|aviation|terminal|depot|refin": 3,
+  "quality|qa/qc|\\bqa\\b|\\bqc\\b|laborator|\\blab\\b|testing|analyst chemist|chemist": 4,
+  "fuel|aviation|terminal|depot|refin|\\blpg\\b|\\bcng\\b": 3,
   "product manager|category|brand|pricing": 3,
+  "retail|network development|marketing|channel|distributor|dealer|car care": 3,
   "manager|lead|head|advisor|specialist|engineer": 1,
   "finance|account(ing|ant)|payroll|\\bhr\\b|people|legal|counsel|intern|trainee|graduate|apprentice|driver|it support|software|developer|recruit|treasury|tax|audit": -6,
   "\\bassistant\\b|\\bexecutive\\b|operator|technician": -3,
-  "health|beauty|home care|personal care|pharma|life science|lls|drilling|\\bwells?\\b|octg|subsurface|reservoir": -4
+  "health|beauty|home care|personal care|pharma|life science|lls|drilling|\\bwells?\\b|octg|subsurface|reservoir|cloud|cyber|\\bai\\b|java": -4
  },
  "notices_must": "IOCL|Indian Oil|BPCL|Bharat Petroleum|HPCL|Hindustan Petroleum|ONGC|GAIL|Oil India|MRPL|CPCL|Nayara|\\bEIL\\b|Engineers India|Numaligarh|\\bNRL\\b|Petronet|Reliance|ADNOC|Aramco",
  "workday_sitemap": [
   {
    "company": "Shell",
    "url": "https://shell.wd3.myworkdayjobs.com/ShellCareers/siteMap.xml"
+  },
+  {
+   "company": "Chevron",
+   "url": "https://careers.chevron.com/sitemap.xml",
+   "pattern": "/job/([^/]+)/([^/]+)/\\d+/\\d+$",
+   "no_dates": true
   }
  ],
  "avature_rss": [
@@ -84,5 +91,11 @@
   "Oman": "muscat|sohar|oman",
   "Kuwait": "kuwait",
   "Bahrain": "manama|bahrain"
- }
+ },
+ "phenom": [
+  {
+   "company": "ADNOC",
+   "base": "https://jobs.adnoc.ae/us/en"
+  }
+ ]
 }
