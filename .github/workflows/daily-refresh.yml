@@ -26,14 +26,19 @@ jobs:
       - name: Install dependencies
         run: pip install pandas certifi pypdf
       - name: Fetch public market data (FRED)
+        continue-on-error: true   # one source being down must not block the refresh
         run: python tools/fetch_public_data.py
       - name: Fetch latest futures, FX and index closes (Yahoo Finance)
+        continue-on-error: true   # one source being down must not block the refresh
         run: python tools/fetch_prices.py
       - name: Listed lube companies (Yahoo Finance; market cap daily, results when a new quarter is complete)
+        continue-on-error: true   # one source being down must not block the refresh
         run: python tools/fetch_results.py
       - name: Fetch latest headlines (Google News RSS)
+        continue-on-error: true   # one source being down must not block the refresh
         run: python tools/fetch_news.py
       - name: Job openings (official company job feeds)
+        continue-on-error: true   # one source being down must not block the refresh
         run: python tools/fetch_jobs.py
       - name: Build watch list from the event calendar
         run: python tools/watch_calendar.py
