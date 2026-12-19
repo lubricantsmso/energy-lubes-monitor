@@ -8,7 +8,7 @@ import json, re, ssl, time, pathlib, urllib.request, urllib.parse, email.utils, 
 R = pathlib.Path(__file__).resolve().parent.parent
 CTX = ssl.create_default_context(cafile=certifi.where())
 C = json.load(open(R/"config/job_sources.json"))
-UA = {"User-Agent": "energy-briefer/1.0 (jobs digest)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; energy-briefer/1.0; jobs digest)"}
 CC = C["countries"]; today = dt.date.today()
 
 def get(url):
@@ -47,12 +47,43 @@ for s in C["rss"]:
             m = re.match(r"^(.*)\(([^()]*)\)\s*$", title)
             if not m or link in seen: continue
             name, loc = m.group(1).strip(), m.group(2)
-            ctry = country_of("(" + loc + ")")
+            parts = [x.strip() for x in loc.split(",")]
+            # SuccessFactors format is "City, State, CC, Zip": the country code is the third part ("IN" in second place is Indiana)
+            ctry = CC.get(parts[2]) if len(parts) >= 3 else country_of("(" + loc + ")")
             if not ctry: continue
             seen.add(link); pd = it.findtext("pubDate")
             try: d = email.utils.parsedate_to_datetime(pd).date().isoformat()
             except Exception: d = ""
             jobs.append(dict(t=name, co=s["company"], loc=", ".join(loc.split(",")[:2]), ctry=ctry, d=d, u=link))
+# Workday sites: the public job sitemap (listed in the site's robots.txt); title and location come from the job URL
+for w in C.get("workday_sitemap", []):
+    try:
+        xml = get(w["url"]).decode("utf-8", "replace")
+        for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
+            loc_url = re.search(r"<loc>([^<]+)</loc>", block).group(1)
+            m = re.search(r"/job/([^/]+)/([^/]+)$", loc_url)
+            if not m or loc_url in seen: continue
+            place = m.group(1).replace("---", " – ").replace("-", " ")
+            ctry = next((k for k, rx in C["city_country"].items() if re.search(rx, m.group(1), re.I)), None)
+            if not ctry: continue
+            title = re.sub(r"_R?\d+(-\d+)?$", "", m.group(2)).replace("---", " – ").replace("-", " ").strip()
+            lm = re.search(r"<lastmod>([^<]+)</lastmod>", block)
+            seen.add(loc_url); jobs.append(dict(t=title, co=w["company"], loc=place, ctry=ctry, d=lm.group(1)[:10] if lm else "", u=loc_url))
+    except Exception as e: errs.append(f"{w['company']}: {e}")
+# Avature sites: RSS feed filtered by country (the feed itself carries no location)
+for a in C.get("avature_rss", []):
+    for ctry, cid in a["countries"].items():
+        time.sleep(0.6)
+        try:
+            root = ET.fromstring(get(f"{a['base']}?{a['country_field']}={cid}&listFilterMode=1&jobRecordsPerPage=50"))
+        except Exception as e: errs.append(f"{a['company']} {ctry}: {e}"); continue
+        for it in root.iter("item"):
+            link = it.findtext("link") or ""
+            if link in seen: continue
+            pd = it.findtext("pubDate")
+            try: d = email.utils.parsedate_to_datetime(pd).date().isoformat()
+            except Exception: d = ""
+            seen.add(link); jobs.append(dict(t=(it.findtext("title") or "").strip(), co=a["company"], loc=ctry, ctry=ctry, d=d, u=link))
 for j in jobs: j["score"] = score(j["t"])
 keep = sorted([j for j in jobs if j["score"] >= 3], key=lambda j: (j["score"], j["d"]), reverse=True)[:30]
 # PSU recruitment notices (news), last 30 days
@@ -69,7 +100,7 @@ try:
         notices.append(dict(t=t, s=src, d=d, u=it.findtext("link")))
         if len(notices) >= 8: break
 except Exception as e: errs.append(f"notices: {e}")
-out = dict(updated=str(today), sources=[g["company"] for g in C["greenhouse"]] + [s["company"] for s in C["rss"]], scanned=len(jobs), jobs=keep, notices=notices, errors=errs)
+out = dict(updated=str(today), sources=[g["company"] for g in C["greenhouse"]] + [s["company"] for s in C["rss"]] + [w["company"] for w in C.get("workday_sitemap", [])] + [a["company"] for a in C.get("avature_rss", [])], scanned=len(jobs), jobs=keep, notices=notices, errors=errs)
 prev = R/"data/jobs_public.json"
 if not keep and prev.exists():  # keep yesterday's list if every feed failed
     out = json.load(open(prev)); out["errors"] = errs

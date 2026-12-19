@@ -1,5 +1,5 @@
 {
- "_help": "Official public job feeds read daily by tools/fetch_jobs.py. Only company-published feeds/APIs are used (no job-board scraping). Add a company here if its careers site offers an RSS feed (SuccessFactors: https://<host>/services/rss/job/?locale=en_US&keywords=<word>) or a Greenhouse board.",
+ "_help": "Official public job feeds read daily by tools/fetch_jobs.py. Only company-published feeds/APIs are used (no job-board scraping). Add a company here if its careers site offers an RSS feed (SuccessFactors: https://<host>/services/rss/job/?locale=en_US&keywords=<word>) or a Greenhouse board. Workday career sites expose a public job sitemap listed in robots.txt; Avature career sites expose an RSS feed (filtered here by country).",
  "greenhouse": [
   {
    "company": "Castrol",
@@ -51,7 +51,38 @@
   "product manager|category|brand|pricing": 3,
   "manager|lead|head|advisor|specialist|engineer": 1,
   "finance|account(ing|ant)|payroll|\\bhr\\b|people|legal|counsel|intern|trainee|graduate|apprentice|driver|it support|software|developer|recruit|treasury|tax|audit": -6,
-  "\\bassistant\\b|\\bexecutive\\b|operator|technician": -3
+  "\\bassistant\\b|\\bexecutive\\b|operator|technician": -3,
+  "health|beauty|home care|personal care|pharma|life science|lls|drilling|\\bwells?\\b|octg|subsurface|reservoir": -4
  },
- "notices_must": "IOCL|Indian Oil|BPCL|Bharat Petroleum|HPCL|Hindustan Petroleum|ONGC|GAIL|Oil India|MRPL|CPCL|Nayara|\\bEIL\\b|Engineers India|Numaligarh|\\bNRL\\b|Petronet|Reliance|ADNOC|Aramco"
+ "notices_must": "IOCL|Indian Oil|BPCL|Bharat Petroleum|HPCL|Hindustan Petroleum|ONGC|GAIL|Oil India|MRPL|CPCL|Nayara|\\bEIL\\b|Engineers India|Numaligarh|\\bNRL\\b|Petronet|Reliance|ADNOC|Aramco",
+ "workday_sitemap": [
+  {
+   "company": "Shell",
+   "url": "https://shell.wd3.myworkdayjobs.com/ShellCareers/siteMap.xml"
+  }
+ ],
+ "avature_rss": [
+  {
+   "company": "TotalEnergies",
+   "base": "https://jobs.totalenergies.com/en_US/careers/SearchJobs/feed/",
+   "country_field": "3834",
+   "countries": {
+    "India": "41604",
+    "UAE": "41568",
+    "Saudi Arabia": "41652",
+    "Qatar": "41638",
+    "Oman": "41632",
+    "Kuwait": "41670"
+   }
+  }
+ ],
+ "city_country": {
+  "India": "bangalore|bengaluru|chennai|mumbai|gurgaon|gurugram|delhi|noida|hyderabad|pune|kolkata|taloja|vadodara|hazira|india",
+  "UAE": "dubai|abu-dhabi|abu dhabi|sharjah|uae",
+  "Saudi Arabia": "riyadh|jeddah|dammam|khobar|saudi",
+  "Qatar": "doha|ras-laffan|qatar",
+  "Oman": "muscat|sohar|oman",
+  "Kuwait": "kuwait",
+  "Bahrain": "manama|bahrain"
+ }
 }
