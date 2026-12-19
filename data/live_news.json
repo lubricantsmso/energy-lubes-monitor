@@ -1,16 +1,16 @@
 {
  "Crude & OPEC": [
   {
-   "t": "Current price of oil as of December 18, 2026",
-   "s": "Fortune",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE43eGdqUDVkZmpfZmUwR1VTdlhVUEVKZmVoZzd4MFBvaDA2WFhuYU4yNHFzeGZ5MlRRNlZVdm5oNWtrcGw0MUd6RjdYakxNamllWFp2OUZmZDNsbTRjcVVFMVl3?oc=5"
-  },
-  {
    "t": "On-going attacks resurrect the risk premium in oil prices",
    "s": "Oil & Gas Journal",
    "d": "2026-12-19",
    "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMWwyV0RjYXNaVVJpT2F3REs2T0NGM0FoQlhLLVR3Q3JpeExtX2piRVNDaTJTWk1ENGdJODdKY2ZxMUJZUE9VY1NaN2tnb0EyOGZKTXYtRmFxcWFGd2NGNWhDMmQ0V0dXTEtXTlZZNUduZjFZNXp2VkRCVVhBR1hndW54YmhxTmxRTFh6MVQ1QzlQdjUtY0xkLTU2TnQya3JIOUlxUU9uM19wU1F2V0ROczRTNlJxRU4yWkZXLU94Zm9CUDJ2VGpJRA?oc=5"
+  },
+  {
+   "t": "Current price of oil as of December 18, 2026",
+   "s": "Fortune",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE43eGdqUDVkZmpfZmUwR1VTdlhVUEVKZmVoZzd4MFBvaDA2WFhuYU4yNHFzeGZ5MlRRNlZVdm5oNWtrcGw0MUd6RjdYakxNamllWFp2OUZmZDNsbTRjcVVFMVl3?oc=5"
   },
   {
    "t": "Brent crude may remain at $80-90 a barrel through 2027, fall below $80 only in Q4: ICICI Report",
@@ -43,12 +43,6 @@
    "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNeHg2bkJZMWdtR0dCcFRYZUxzR3FDekhkU21xQmJKbGJzTkJMM1o5Sm5ReFVIUDZqR2FpN1FSNjlCbFB6Y01jakd2M3Vfc0xxRmZNVnNPVlV5UW1zejRZMEpTb0FHOXZYVXFlbEQxM1JoWnB0WDNMczRSQkNLLTFESHZkVTl4d09QNGNwQmRCUmU5akVvTk42R2ZaUW1vbXpkRHhSRE93a0Q4VDdQbWgya2FMRkZIX2RjQXJMWnRZc0NtdzVhYzNUSTh1MHRnRDEyczFqbmYxWHpNQQ?oc=5"
   },
   {
-   "t": "Technical Analysis of WisdomTree WTI Crude Oil 2x Daily Leveraged (AQUIS:LOIL.GB)",
-   "s": "TradingView",
-   "d": "2026-12-19",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9lOXBUelpYVmxjNmJqc3I4LXRMMlhLSU9CRk9RTVVUajI1SUlDTUo0OHVOVTdmV1NWWklHRlZFMEFYMWw4Z3UxMzNMVnIyTFJhRFc3XzlzNnM3ZmJSUTZlSExKS1FXT1J5aFVjWXNR?oc=5"
-  },
-  {
    "t": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
    "s": "CNBC",
    "d": "2026-12-18",
@@ -71,6 +65,12 @@
    "s": "Reuters",
    "d": "2026-12-17",
    "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5"
+  },
+  {
+   "t": "CHARTED: Oil Trade Through the Strait of Hormuz by Country – Visual Capitalist",
+   "s": "EnergyNow.com",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeU1tdWFDbEwyc2R5ZEFYN3Y4Q3czZEZKX2ZMWUZWUjVDaHljOVZXY1dTX1h1LXFMSlNJcGtad1VURWhBaHFPWm5nNmY5YzJDX1B1RU1ISDFKWEs1US1TNkptS3lIYXVyWUZsdUM4OTFzRk8zOU1abWE5M3IwV0dtX2VqWlhBUW5mbERvOVVoU2EyR25PQk5qbk9PNXBfbmZ3NTFlR1hXVVZNUQ?oc=5"
   }
  ],
  "Gas & LNG": [
@@ -111,22 +111,16 @@
    "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxORlU5emZ0RGNEUnBmMzl1UWpldVJkajZwYjhPVk9SVVYxcThyMmhhbC1VMFNma0VlQ0FqMkRmRm55RnlhdkM1NkZFS2dYNEVPc0FISEk5VzEzLUhWc2ZhYzZLaHFGS0l4c29MQnFQaWFuaGJ6WU9YeWgzLVBVMzFVLUVCWEJzejBsTWRKY1Q0Qy0teVhKb0VBTkEyckdUMDhqa2xVY084RWEyaFc2d2V1eG5Rel9VbWx2VDRpM20xTmVaM1k5X1M5OTVFZ2xTSHFOX3o5eHN6eDB4Skk?oc=5"
   },
   {
-   "t": "India open to buying more US LNG if prices are competitive, says Hardeep Singh Puri",
-   "s": "Business Today",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVW5SYThDTUhyQjNXLUlTVmUyZmxfaDl0cGFWQVczWEVhVVRBSU1IZHRsb2VmUW5CUjdIYjBHTERDRENnVnpzN3lCRzJxYUl6ckUycG1jVm1NQURlc3I4cXhvZ1FtRFJabFJjSTdRUFBPM0lCNTFvenFiZWdaU1Fwc3RlSzBNeDU4LXlDYnpnX2dyN2Z4aEV6NC13SER6VFNib1dzdmJaby1mRlRmcnZ2ZUFlU2ljQnVlY1RLWEhhWElBTHU5R3ZFUGJHNDhlVXpyYnVDNVl3VVdjNENLMm55UTNULXLSAeoBQVVfeXFMTlJadzg3NlgyX3lkOXpneE9zV1FfREo3ZERGb0pMa3huM3hXcjE1cDlfRTR6SHdpZDRib0tXMGt6SmhCdE5rdU9ucURQUUZsMU1mTGJxTWt3NFVldGh2RDNvU1hsZE1RLVc4dC00ZGVieE91SE9QVWZlTEdxNW12Q0toVTQtcG0zaHhjUzZybFR0cGMxMmFyN3ppRXA5Q3E2UnJoOTRFSzhlTzJqcWEwS1BhMlE2UG5CbWRHdURqZlItc3lqY1ZJbVRQeEN3ZjlxMlctbU03TDVXcndSRS1QcFc3dHlaZTBNSTd3?oc=5"
-  },
-  {
    "t": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
    "s": "IEA - International Energy Agency",
    "d": "2026-12-17",
    "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5"
   },
   {
-   "t": "Current price of oil as of December 18, 2026",
-   "s": "Fortune",
+   "t": "India open to buying more US LNG if prices are competitive, says Hardeep Singh Puri",
+   "s": "Business Today",
    "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE43eGdqUDVkZmpfZmUwR1VTdlhVUEVKZmVoZzd4MFBvaDA2WFhuYU4yNHFzeGZ5MlRRNlZVdm5oNWtrcGw0MUd6RjdYakxNamllWFp2OUZmZDNsbTRjcVVFMVl3?oc=5"
+   "u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVW5SYThDTUhyQjNXLUlTVmUyZmxfaDl0cGFWQVczWEVhVVRBSU1IZHRsb2VmUW5CUjdIYjBHTERDRENnVnpzN3lCRzJxYUl6ckUycG1jVm1NQURlc3I4cXhvZ1FtRFJabFJjSTdRUFBPM0lCNTFvenFiZWdaU1Fwc3RlSzBNeDU4LXlDYnpnX2dyN2Z4aEV6NC13SER6VFNib1dzdmJaby1mRlRmcnZ2ZUFlU2ljQnVlY1RLWEhhWElBTHU5R3ZFUGJHNDhlVXpyYnVDNVl3VVdjNENLMm55UTNULXLSAeoBQVVfeXFMTlJadzg3NlgyX3lkOXpneE9zV1FfREo3ZERGb0pMa3huM3hXcjE1cDlfRTR6SHdpZDRib0tXMGt6SmhCdE5rdU9ucURQUUZsMU1mTGJxTWt3NFVldGh2RDNvU1hsZE1RLVc4dC00ZGVieE91SE9QVWZlTEdxNW12Q0toVTQtcG0zaHhjUzZybFR0cGMxMmFyN3ppRXA5Q3E2UnJoOTRFSzhlTzJqcWEwS1BhMlE2UG5CbWRHdURqZlItc3lqY1ZJbVRQeEN3ZjlxMlctbU03TDVXcndSRS1QcFc3dHlaZTBNSTd3?oc=5"
   },
   {
    "t": "Natural Gas Price Forecast — NG1! ($3.606) $3.92 Upside Target on Record 20.1 Bcf/d LNG Feedgas",
@@ -145,6 +139,12 @@
    "s": "Moneycontrol.com",
    "d": "2026-12-18",
    "u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNG84VVF1LVN1aEhSV2ZDZzlGMndNNFQ0UFpLNzlHQmRGeF9PV0Z0aHJrRGs3a3liSGJVYXBZcllhRmZtZkN0cEpkU1lOS0tWVDdya21LYkJJNXpZb1hxbWNKYlpubmVaTmpWenRVZlE0UElBeWxLbXhFOW5WN05JczJEa3RSbEt2am42RlhSUnFSMGh4cktITHpLU3VKQ1M4ZDBQMVZHcVVMZ2dmYjBMOTZCeUJsTkhma3gydERrT3psWXhQeWE4Qm4yYTJtVXQ4UGfSAdcBQVVfeXFMTXdXWGkwdnJrNWNQTExFV2RYRGJkZENPc1RRSk9LZDY1amRyRE1XTkFNdmxKbFEwaC0zbWQ3Tk5HSjJqU1o1TDAxLVl2NnFlQlhBVFdrY25taVB6OWhiSlMwQWdrREpISTNEWGJTaW0tVFV5ZlhELWtRcmJRbUlRNGZwQXNoUGlTem5DNVJmdnhjTjJsaFJOalRRMzFyR1ZrU2JxdGF1QkhqQ2dTV3dlNkxWOTJScE1UbXA0QTYtZzlrWGZLaERsTEI4SUtNVE82WXZVTWxJMHM?oc=5"
+  },
+  {
+   "t": "Analysts Look at Oil, Gas Price Divergence",
+   "s": "Rigzone",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZEx3QTNPdGFCRzVkd1E3VVhkcjA3MGFzYTNhODBFbUh4QUc2azVNMnN2VTdYeXVXX1k1RG1sV2kyanJncURzbE5Ya1VaOWtURXZFcExGY2pHQnBJcE94Q0hZTVZOVWlFTGg1Rnc5ZnpQTy1UeVhGWHViaE9HYUREcW5NTXZ3UzEwRFh5YjZqelhlOGxNdEpDYWhzNFF0SU0?oc=5"
   }
  ],
  "Refining & products": [
@@ -215,24 +215,24 @@
    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdE1LRTd4aVZENU1HZ1M5MXFqUW5QdnhRWXRqSlRmeFNIeDlTOVNvWG1TTHRhYXhpR3FlVk9oTF8yenVwcC16ZGxMVWJUZ2ZOZWJuY21fZ3JyNmVWbWlOb1RCaFo5X3RBOHF0bWd0SUZvWXVlN1NFdXhpM1N4SjVlam8yc2pvSHdyR2pTQktVR2NTbm9zYUhnWmg2T3ZSQ2JvbERfRXpLOS1hb1k?oc=5"
   },
   {
-   "t": "SOCAR taps Fluor to support Baku refinery replacement project",
-   "s": "Oil & Gas Journal",
-   "d": "2026-12-17",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVGttNFl4ZzNVYnhvcXJsUFZnTm51YWtrWGFaVmJCZ0lzaWtkaDN6NHdyNUdWUzdnbm5ZbWNqSVJTYndsUmNDZGdDdmhMRzNKU3hEMVZvVXMtYzBCUi1Ja3pSVXE5UTRIakRfQ0Nid05uLXRfYkQxNzhNTkkxNVFiNk5Zd3BxWmljOXlxVTdyQ0lja3hYZDhnVFEzZUFQTEtjYk4zMUhSTTgyTGVIN1I2a3VvREhhZw?oc=5"
+   "t": "Used 2015 Honda Jazz [2015-2018] V Diesel for sale in Mumbai at Rs.3,75,000",
+   "s": "CarWale",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ucWhGVWp1S3BQek04QUk3TzJXUG5TZ3c1ZWFYQU1qQjYwMDNhcWUyaEVtNXB0ckpoNHlaTDBEc0NnVFctM1NiVC1yd0ItYUxVTXBtMW82MnljR0dtMGdZQy1qZnVEV0k?oc=5"
   }
  ],
  "Upstream & exploration": [
-  {
-   "t": "Equinor confirms concept for Norway’s largest undeveloped oil find",
-   "s": "Upstream Online",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV0laRHhEcTN5SGJkSG1Rc1k5MTdDanQwX1pwcUVVLVZSclpVdDdSTTBsRG5UVlNSckZPc1V3cmtFYTRNTC1pWHVCSTJOTGFfUTltMFJUd1cxV3VJaGVkbWNyXzlzNnZKVGVIOTJEbzMzR3pzQkdKUXBjU2xISVpMR1pqb2lhZ2pxMUQtMTdxN1pkOFM0SXVhc2pHbTRsb2FIdWJ1V1d2Rjh1NVNkZU94Skk4TzZLZE5UV2ZIVmR1c09oQm95R0E?oc=5"
-  },
   {
    "t": "Six Weeks That Will Decide Namibia's Oil Future",
    "s": "Crude Oil Prices Today | OilPrice.com",
    "d": "2026-12-17",
    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQ2cxNnVsUHhVcFBCbXlUb2o0S0IwTTlKSkc4YTVBT0xySml1Q254M2o2RS15T1ZIRW4zaG5TRG1paEFHZmdYa1R3X0lyWlRYRkpwcFROcE1MdXNMdHEyQjQydWdIU2F2cVhaZXFXU0t5RUFMaXFVcmY3TmVYLUtHNWJtOUFMN2lQb2FYcGh0X1NRWkHSAZgBQVVfeXFMUGZiSXN1cWFPTjNVQ3FUZEhLZm5PZnQ0bGhfTGprVklKLUEzOGF1YzRVdlAtV2JiSkhtbGhvSk0wQnFDVTQyT1dEdUZWUEpiYUhBa3hIbkhicU8za2Q5UGxNMU1yTlVVUWJydXNzN1Fzd3JwcERFV2F4R01RNTJoZFZOaFpnNDFtQnFxSXNaalhsT0dIczJOVFU?oc=5"
+  },
+  {
+   "t": "PNG does it the hard way to get to FID",
+   "s": "Upstream Online",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPc3NsaDkwdE0wZ3Z5OUpPUEFEZHl6azBid3QyNjZSNjVUdkpDQjlUQXEyc0h1d0hpb2FSR3E0em5kejJ4VnNYbmpMQ0JkWmFqMFdlWEdlckFXU1drb1JEcWZlcjlfQzItU1FNbkxwLTkxYWdyUllHSHNFb0stdGxPd2pzQUp0T1ZmV3EyaS1YNEhxRms?oc=5"
   },
   {
    "t": "Uruguay court orders halt to offshore oil exploration",
@@ -245,12 +245,6 @@
    "s": "Oil & Gas Journal",
    "d": "2026-12-17",
    "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTU1aMFh2YXowM2x2YWZwNnRrRUxTeHZtdzE0VjlSSGVpWVdHem1RRTRVRmhpN3JVd2stSXBxaVMzcWxqNXFNUGF6RmlwMWFQa256OUhHVmtPcXNvazdvbWozaGNKUC1SXzZPU3Q2Wi03ZEk1N2xOQnBadzBKVTJ1aEtOWTNYR2hOb3JVc1RZT0hKbGNJMDNBMG12Rm1WMVU3TkhLeXdWUWxJSzF4OWw2X05sZw?oc=5"
-  },
-  {
-   "t": "PNG does it the hard way to get to FID",
-   "s": "Upstream Online",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPc3NsaDkwdE0wZ3Z5OUpPUEFEZHl6azBid3QyNjZSNjVUdkpDQjlUQXEyc0h1d0hpb2FSR3E0em5kejJ4VnNYbmpMQ0JkWmFqMFdlWEdlckFXU1drb1JEcWZlcjlfQzItU1FNbkxwLTkxYWdyUllHSHNFb0stdGxPd2pzQUp0T1ZmV3EyaS1YNEhxRms?oc=5"
   },
   {
    "t": "TotalEnergies advances Mopane drilling as exploration expands offshore Namibia",
@@ -271,16 +265,16 @@
    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQ085V1I2bGZOY2hVcDdGYmxwQmY2TWlqc0plRGx6Z3k0eGRHQVdpampUNFB2Sld5QnBZZF96TWpDQ044QmxmZ2Z0SmJpSTU0bVhfQW9uY1JfWFJHekdPNkJqM21GOGtMWHR0MkJRd3ZOUlZoZjFSbW9nekY0RmYzaFZTcHVneEx1clQyOGtxbkliQkdCNDd0Qzc0SGxHTGF5akxDak1xTE5KczA?oc=5"
   },
   {
-   "t": "PTTEP prepares to develop five more greenfield projects in Malaysia, building on exploration success to strengthen long-term growth",
-   "s": "euro petrole",
-   "d": "2026-12-17",
-   "u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcEdNUnFoZUZwdnduY0ZaN0txbEVnamR1TGFmSXRWMmNwZ2NXZ3JVSlR6Sml3clR5b19wR2FKOEhqQ0oyc0pTMkY0TDlXeldNRE9yZEtFS3drQk5ZU1V4WngxZkFnaHJXQjVIR2E1SXJidEJ1SUlfVTVDMEVIV3U3MEVSeDVHdmpWSzlJcjZqT1ZWWTE1Skw2a3ppR201ak0xSVZwd2dDNURaSDVqS0Z4NHpqNlYzRUF0U2tXZHlZVWswc21FSXI0WnI0VzZPVk91TkhFSFVZcmF1el9Ga2tOaGtEX19qbUJocUhwV0wyVi1hdndkV084WFU3dWJVQQ?oc=5"
-  },
-  {
    "t": "Bechtel teams up with top Egypt contractors to chase regional opportunities",
    "s": "Upstream Online",
    "d": "2026-12-18",
    "u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNaGh3MFgxd2RDakhhVWxXdURGTUtIYkxQWFcxQlotMXZUQzJ5a1F3NGl6ZUVtenJ5SVlCZmU3dS1vMUtDemZNbnZEVUd0a2JLaFpIQkllNExKUEc1Y2pfZEVnSjNtcUczdDB2RVk5bXZzUlFIUlJOUjJpVU1Qc3pNQy1GMWVfdUE5VWE4cmJDamt1QVhsZ0EwR2FORDB1YnlSSHh5WjNYS3g4WFl6TzcyMzl6NFJPUl93U2ZMWjVnblprNFFHWks5SjlqbUQ3TXp2SXc?oc=5"
+  },
+  {
+   "t": "PTTEP prepares to develop five more greenfield projects in Malaysia, building on exploration success to strengthen long-term growth",
+   "s": "euro petrole",
+   "d": "2026-12-17",
+   "u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcEdNUnFoZUZwdnduY0ZaN0txbEVnamR1TGFmSXRWMmNwZ2NXZ3JVSlR6Sml3clR5b19wR2FKOEhqQ0oyc0pTMkY0TDlXeldNRE9yZEtFS3drQk5ZU1V4WngxZkFnaHJXQjVIR2E1SXJidEJ1SUlfVTVDMEVIV3U3MEVSeDVHdmpWSzlJcjZqT1ZWWTE1Skw2a3ppR201ak0xSVZwd2dDNURaSDVqS0Z4NHpqNlYzRUF0U2tXZHlZVWswc21FSXI0WnI0VzZPVk91TkhFSFVZcmF1el9Ga2tOaGtEX19qbUJocUhwV0wyVi1hdndkV084WFU3dWJVQQ?oc=5"
   },
   {
    "t": "Subsea7 wins Ithaca contract for UK North Sea project",
@@ -289,10 +283,16 @@
    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSU9vbE9xaXJWWGNrbmFZVlFXRlRCMTROVXNyallDRDVQMlNVcGs0MU1rZHRsdXh0VldJaFp3Ti1WeHVJSlcwZk9qX1V5dHh2a2pmNm9oTFdWUTllWGtvcEZxWVptbDhZOE9HdzNORUhNV19xY3FEODI0V1pVSDlBLTVUVnpLbi1yYzZXei02WTdocTNWazhERDRKZVpMSzJrX0EzeDNmM2xhNlk?oc=5"
   },
   {
-   "t": "Namibia approaches a defining moment in its offshore oil development",
-   "s": "Oil & Gas 360",
+   "t": "Marginal Energy targets upstream growth in West Africa",
+   "s": "The Energy Year",
    "d": "2026-12-17",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFBCZ2pyVXZ3aXcwNmljb2tzVjAtRHhGUFNWSXRDUmdPaGw2QlRWaGxNSlNLT3FaaXBuUEdxNkdjX2dLRlp4SXkzNFZwQmlFT0NSSFQwb1ZMeGQzRmtVLS1BdzQyZERpNmRJT2tWbkNwUmtCM3NkSlo0OG5DRm8tYnhmdXQ5aDJrbVhYVnZjYUpsbW4xaTg4Wk1pSlNTcjA?oc=5"
+   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLW8yLXEyZFd0R1pHN2Vhc2hJdzNKS0tRb0VqQWlKbVdrcW0zY0FubEk3UHpSS20wZTZ5LUp1MWdhXzdFdFRyWElqMVhtVmFWcFh1WGZBZVdFRDJQNDNydEVkZU1seXBrbThmVTVDTHpraVZJd1ZuSnc4S2pzbnRCTkRVc05IVktTN3JROHY4bWlwV00y?oc=5"
+  },
+  {
+   "t": "Oil gushes out from new well offshore Oman",
+   "s": "Offshore Energy",
+   "d": "2026-12-16",
+   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOOGtrLUp1NlV6XzBXUWJMbFVpbmxkckVYTGJtZ2R4NVpwRElIMnp5Q1IzRlhvREZlLWFNNlQzYkNueERiZUxDX1pDRE1qWXA1TmpsY3ZVR25WMGUyZzNTZ1FtSkhBQTVscDBwQ1dLejVDdUl2SktiRUF4Y1BLZHlTX2xHZjByUWFLV0czR1d3?oc=5"
   }
  ],
  "India energy": [
@@ -303,16 +303,16 @@
    "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQc2RUQmF4c1FUbTNYenYzNTk3NlVTeTlYYW1KYVI2NThxZE9xR3YwempWOHVOQTB6VGktYVVhMVNvWFNNRTNBSVlKTFhDNmFFYmEzaS1QOGoyakRRRzBZMEttbXB0QmtRWDQ5aDlpdXhlMm9vMVNodFRBbEdYUElhY0o0ZHoxanhOa05iSmcxTHNWd0ZJZWE0LQ?oc=5"
   },
   {
-   "t": "ONGC Share Price",
-   "s": "Upstox",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BZndBbkF4cmU5QWRoemVsNXU2dlh6bW5yZXd6bTYyUkNFVUdTWUs1ZkV0ekhaUzl1dlpqRi1PZWlXY0VmNnV5eFUyVDlXWEFNSGNXR256NjVCZ3Zlakt5c2RVTzVBS2RfZE9Sa1Z5SC0?oc=5"
-  },
-  {
    "t": "BPCL gets Tamil Nadu notices proposing ₹3,306 crore VAT penalty",
    "s": "ET EnergyWorld",
    "d": "2026-12-19",
    "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaWdvSjkwMk5jaXBHU0RDaXN6VW1SV19wYkgxRHdua2lPY19SRWw2SGNtNFlRUjAxTWFSbkpPMl96SE1CVW1TMlM2Y29aNWY4NTZJOWtRQzdhd21SQ0ZWUnFCMGFuajUzUUpfcVlhY1l0YzZKUXVycEt2T2ppeUFldHVaUHIzSFE3c3BUb0FzZFRzcG9mX2tWVHI2Skczc2ZFWF82MlpMV25TbmdJYzFMY2xYUGwzVG5GRmtRRUMyVzRKeldfRDBzR0ppd1LSAdIBQVVfeXFMT3BhYnh0UkF6WlY4VjBFZjJVM1FsLWNVMkJuRWgwckM0N2tJeXdqOVJjOElxdldWZmZpdFM4UU4yNzdUN3kyc1p6Ry1Oc01ZZUJIQjhZVTZSTWNHaXh5M2FIenE0ekdlUWtVV0Q1ZVprd0VFQlluTElHdzlLaU1acG43bDdLQnBHX2txbm1hWGFYS3o5bkJoRHdXM0duSTlBZEdrSTB3WFJsSnR1M1JNVFdIUkFHN0ZOR2p5SmZrTUwzQmY0bHhzekNNS3RlWC1WZDNn?oc=5"
+  },
+  {
+   "t": "ONGC Share Price",
+   "s": "Upstox",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BZndBbkF4cmU5QWRoemVsNXU2dlh6bW5yZXd6bTYyUkNFVUdTWUs1ZkV0ekhaUzl1dlpqRi1PZWlXY0VmNnV5eFUyVDlXWEFNSGNXR256NjVCZ3Zlakt5c2RVTzVBS2RfZE9Sa1Z5SC0?oc=5"
   },
   {
    "t": "BPCL faces Rs 3,306 crore penalty in Tamil Nadu VAT dispute",
@@ -321,16 +321,16 @@
    "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQa1BtRm1tUGRwN2ZySVNjYjhQbUYwcDNhWjY1bmtVSnZQbjhhVFMwMGd4a2QwdDFFM0NqR3pxSDA3NFdKY0xraWJFT3I1cHoxZUV2cVg2N3QzeHl6OUREdWRTeDZRY1FuLVBXcUZTdmlvVy02bXBGd1VpelJqZ3pLWmxYVS1EMzBnbFFyTDdiN3FPX0xzSHdn0gGkAUFVX3lxTE94eUtPMFRkUFlSY1dwNGlBUUJTeGJYcHRWNTQ5aUNhQ3VwQWFTVFJhT2NaR2h4NGxDLXFSZ191OHZTTTJtT1NOY2R0N0F3MkxOTzc3SGh3X1Y2MC1tajRMa1BZNXlIczVnb3M4dVZ5Nmd5MjF4YjhBbTBOenF5NGotbFJKaDAwLWZad0kwWF9jT1pvWEJWT3dxZV9ZOG1nZ2dPNmpt?oc=5"
   },
   {
-   "t": "HPCL launches POWER95 Winter Carnival",
-   "s": "Daily Excelsior",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YSzEyUUZKa1RaMDQzWVhXNmphYk1TazlqbEhDZUVOU0lXYUhjRmZfeWMzVWZmLUxCRG8xWm45WW81ZVliQThJV1NMWTlDb3VqNzd1a0tfY1dIVE1XdW9XNHlqNFYwUGdZOFQ4TmU4dlU4U2thWm5qWtIBfEFVX3lxTE1PRlk3emtROVhhdVlSQldCZkM0elpMRFRGTndTOU82YS1pbkxMTnJ1ODUteGdheGlKb1UwLWZPbHNFVGEweFJxd1VnQVo3ak9jRlAwZlhzeEE3OXlabXVFV2RRZ3U2WjFINTFlR2hxUUpwenVXUGVhZy1LU0o?oc=5"
-  },
-  {
    "t": "Repsol, Reliance, ONGC Target 210,000 Bpd at Venezuela's Carabobo",
    "s": "Rigzone",
    "d": "2026-12-18",
    "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQOTVwSmFSLTBzdXdjNkJuRy1pLWpRRkVvN3h1MmlwWFh3SWF5M0diUGxVSmNXRnFBeDFFM3VwN0d6RDAwekZ2elpvUEdGb3pGN19wSmJSczVCY1cxc3JZUUNORUZZN1pWa245LWNSc3NzN3JDcVN3c1NtZmVIU1NHaHBSeXU5ai1pcXlLN0thVFVyTFZ2WExTc1RwdUlnMm44Sll3RlpBMFB4cXZvTW1CaHFBLVdRMUVDRnc?oc=5"
+  },
+  {
+   "t": "HPCL launches POWER95 Winter Carnival",
+   "s": "Daily Excelsior",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YSzEyUUZKa1RaMDQzWVhXNmphYk1TazlqbEhDZUVOU0lXYUhjRmZfeWMzVWZmLUxCRG8xWm45WW81ZVliQThJV1NMWTlDb3VqNzd1a0tfY1dIVE1XdW9XNHlqNFYwUGdZOFQ4TmU4dlU4U2thWm5qWtIBfEFVX3lxTE1PRlk3emtROVhhdVlSQldCZkM0elpMRFRGTndTOU82YS1pbkxMTnJ1ODUteGdheGlKb1UwLWZPbHNFVGEweFJxd1VnQVo3ak9jRlAwZlhzeEE3OXlabXVFV2RRZ3U2WjFINTFlR2hxUUpwenVXUGVhZy1LU0o?oc=5"
   },
   {
    "t": "Key facts: BPCL gets tax order and notices; seeks crude terms, has no Iraq 2027 deals",
@@ -345,28 +345,28 @@
    "u": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOcDRGTElHU09acS1Xd0IxYVR5LUJCTG1iMkxxRm54bEFfMTFTZ1NvN3pEZkQtNE5uSFV5UjAxVVh1c2pNTUdoaTg4LW5tbUk2bGRkY242bnA1TEpOVjJnZlhaNXkteUlTMS1EdGFiWnhaRFZZMDJBWkRCbTBOakVtT2Z4QUtRLTNhdERoWFUzRGQ0UUhrY0ZXY2FyWmRpZTRubk9OSW05dzYyMUFZWUF6TTZBSmphTWhlS2pvNzAxeC0zVmVGRnpPYm1mVHNnRmtya1pfNXNjSDJCbmNkMUxKNEQ4TUZCaEtwOTl1YUFKYWoxTllJRmY4Q0x0a9IBgAJBVV95cUxQSVNvdkFDUnB0YlpMR3dyT0pxZHNOUENSVXhUbGdJZEpmamdidW5MUVcwblpQTkd3eHhuSmFjUmIyZl9MSENvMXQtcmpJcGJqWXdJM0RSMnlSZngwQWZESXQxSjVFMGlsZTZZeXBuRXB6ZXNVRE9jQjd2V3NvcDR0T3VJLU1ZNC0tTXJIbi1UdHFJMGx5XzBMV3hTdi16MFVnQlItWUthLVQ3NHVzNGhaNDl2bVFyM1RfM282LWJyOUdiVUxJQ3NfSGlDNmpoS1Y2Q1YzS0xZWUE5azEwakRnbUx3aHNNMjM1dVRBZFBMcndONkhmTm9adTQybmdDZnds?oc=5"
   },
   {
+   "t": "BPCL signs MoU with Maruti Suzuki to expand vehicle service centers",
+   "s": "scanx.trade",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeFp2RDU0cDlXUWw1QTZJWnd6ME1DeDV3cHVjM0NtajhIenZ0ZlJDbU16eFFOa05tdEpPT0E2NUVROXdpeHJqYmcwcmVfSVFLbVhUS3VlUmhadS1CSGk3a1M0REZZNjJXcVJxYWc3M2hFNEtkNUlVUXlLTU94RXFyVVRuQmUzYmNJN08zNWFmdHo2N2xuVkJBVUxldENxbjVlUlZnNXRZU1ViRXNyQU03Z1QxQXgxSmpRX0NTbG42TQ?oc=5"
+  },
+  {
    "t": "Broker’s call: BPCL (Reduce)",
    "s": "BusinessLine",
    "d": "2026-12-18",
    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZzUtRl9BYkFfalM3SnhSRHhFeE1CVWFBZjY1M3lTbG1fWHRmdVlXZDlqZTVkX2tJUExPZlBnNHd5WU8tRjRYUUFua0xLbkNPSGVRdVNWa1FkSTZxNXhtbVhwM0ZTRGppVzVEWEdlSlhLNGtvdDkySE9XU09DUnduTkdQd0JoU25OenpfTmZiNGdDT0HSAZoBQVVfeXFMUElCTV84aVp0ZVJUeXhjYmJiY1V1bnI5YkRYT2NpNUczY2dsWnYtUnFnNTB6ZmJEN0kzVzF3TUsyeG9wWUVjbTVVdHNFRUQzUmVGblpOc1ZrQ1g1SDlIOG83c0VhbHE2RXU4T3ZOM1N2aThxOVdpOXlQak5WVy04aFF6MXlSU3JnUHkxVXA1N3dIdEY5d1BXOWpUZw?oc=5"
   },
   {
+   "t": "Reliance, ONGC Videsh and Repsol Join Forces to Boost Venezuela Oil Production",
+   "s": "Chemical Industry Digest",
+   "d": "2026-12-19",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc0FDQXkwc21YWHhOMmJXVlNQSjV6OERGTl94bXVyNXhKY00yVFdia1JXdUdUQmZNMWNZVC1WbzVJWEsyMTJZMy1YbzFjbGNmSjRwQXVTWDNTajVuTjVCcURRZThHYjYtSWN6UXRxZzhkeEthS05PVnNNeWwwZlRQZUlpY3NSWGpVR0RaRk9IcXMteHF4dGpYSlNpNXk0R1BibjZLeU93?oc=5"
+  },
+  {
    "t": "BPCL Entitled To 70% Abatement On Ocean Freight For Imported Crude Oil: CESTAT Mumbai",
    "s": "LiveLawBiz",
    "d": "2026-12-19",
    "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQm02WFMyTVZQd2d4QlBodk9NcEFMbEhxY1N2MEZPdnZfNG9YVjgzd0ZsQzlYWVVWY0lIQTJVeUpnNThpTFNOeVZJeklYZkZscFRIcGx1eEh4aFNuVF93THZ3RFVyc3I3STBONGdxejVPWjNsLWhBcEc3VERHa09jWXluNHI4SGZ1dWZQUWZVTXlIRGhvUFhuaVJFTGJoa3FuVTNpTkdSN3hhS2FJVEZ6VTgyWkI0RFBibEdEN2tfY3luWXppOXViZNIBzgFBVV95cUxNUWxJai03T1pmdnFsbUUtTl84LU8zY2xOb3FaTXVteXc1ZjNjNVZ6bEtwc1JkaEJwbE9MR3BVbU0wdzVPWXI1UFI5NWpQRkJ6d2RUSWJFTWpOTmZpeHlkRV96SXZIaXJTRzN2Skc1MlR0VjNIMUE3LU0yWVp0UEVCZFVUV0ktalhWTGlIclEzTnM1bmRCeXpPYnlvOGxmQlk5a2QxUlUwb3V0bE4wNWtRSC1aTm5hNjNzVUJINjZaS1FGX0pDOUNMMDZhNFNMQQ?oc=5"
-  },
-  {
-   "t": "ONGC Videsh, Reliance, Repsol sign contract for Orinoco Oil Belt block",
-   "s": "Decode Civils",
-   "d": "2026-12-19",
-   "u": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOUDBuQVdEMDVNa1MwbWtETV9xUkdGTFNYR094VmoxVnkwUVNXNmJkZk83ZmtfVkltMi1pWXltcXVtbnFjNjNDQjBsUkFYeW9BaEdjR2JIQ0FmaEZWb2lIc1lJZ1c2X1hrTmVEX1lTaHI0NDM5bk1nWTlaOWpHekdUSWphdjRhck5iR3JnbUVhdlVtQUdMNm1pVFFsNlNFZ05ZRmd4WkE0R1ZhOW5iTWhRQldOTlpnYzJ1Um9JRnJYWDc4NHMzYmw0Y3ZEMUdta3Vua0tVOU90MkZXYlViMmxkTDR0TE5Hc1luN0ppNWpua1p1ajA?oc=5"
-  },
-  {
-   "t": "Air India and IOCL launches India’s first commercial flight to London using SAF",
-   "s": "Aviation World Magazine",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQ29Kbm5HTWhZT3VIckRWN05ZR2RDRWRySGdRNXFKRzYtSzhjS2NoTzBzXzAtcEZJWXpHRXQ1Zm1vR2hJQnVkRXdtbUk2bllvcU1YMjRrMEFndnc4UF9DM1I3QTBiUGpsV01NWXkwNzlqZVdNZFdCdGJjUGVtNnhTQU9sc3RISlZDV0l4eDBZek1hR2dxTGpRbGJiVloydjlHdFZEeXF3RQ?oc=5"
   }
  ],
  "Power & renewables": [
@@ -451,10 +451,10 @@
    "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxON3c0Wnh2bS1lZkJoc01YdnB0SmhuaGFuV2NGbVFqT1pGSVpzY1loQjhjckZoWWFSclBKRXg1dzN6cjBzREJXUXR3cTRSTFZQYTNfWkFBSHVUY0ppeldDVWx6cnV4eHdiUFhlMm1xQ2lRRVM1R1dLRHBnRUNncjE0MzVuUmJEZnFBWVJIQkdVOGF6SEUyZDcya3o3dHFuQTExT2lVU0VkMNIBrAFBVV95cUxNd28tYi1FOEp6Z3dYZHgyRDczaDZwNWFrbGczRWlOU0VVVnU0Z2J0bGtUY2d2ZjhiQ0YwOWdjZ1QtSmV6aWRLMy0xVmxjVFg3SjMxVnc2SXpZcERZM1JrZUxDeGxYdFdLZ1kzOXBvczhBN1MyVnBELTdUS2RTbWRlLTd6ajFpdW1jS0kxM0x5SHFFUmkwSEFIV3BrR1Z2N3lNZzlGUEx4a1hndVBr?oc=5"
   },
   {
-   "t": "Global Base Oil Market Outlook: Premium Grades, EV Fluids & Industrial Demand",
-   "s": "openPR.com",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPV3JHNlJSajFTT1hfQmN0TlBaYk1mNWdkbzNReEVyQzBXaFRQWjN0T3BpdlJfeDUzQzBZWkpOMk02dlVIY1JtUy1XVE80cGtRdnduUkVXdmhUSDI0QmZ2cFhZQjNLbGcyd1dsajVTN3NzT0V3LVRUdU44Z0U0RXpUVDZSdVEwVWFCSW05MmlaR1JGUnlDYUE?oc=5"
+   "t": "INTERNSHIP - Formulation and Evaluation of Marine Lubricants – TotalEnergies – Solaize (69)",
+   "s": "energynews.pro",
+   "d": "2026-12-16",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSFY4MzBqNHNzdndNYU1CQW1rZXRYOGZJLXhiNi0zbFg4UGZ4SXhmaklKVktCQy1HRGxScjltaGVqdFNRZllmM0pTTFdTYlM4WG9vQy13WGtqdEJRcEp6THpKcFNnZzJvX1hBWVptNDBKWHc5dEdLeEU4eFM2OUdudERDTldta3MtQlRCX1R0S09tWVZ3Z0VYeGY3eXM5MWxMNGxtWkY3Ny1CZm13VGc?oc=5"
   },
   {
    "t": "Extreme Pressure Lubricants Market in Mexico: Size, Trends and Forecast to 2035",
@@ -463,22 +463,10 @@
    "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQc1d6MlBEWTNXd1RQRUcyVjFHbnBnOUMtRWRxNktpWUhrYlVLSVpabVFYQ0twY25OR29pd2lwZHVLWUlKSDJjMUMwLXE1LXJmcE5PSlM3TU4zeHBMbWltbDhFazVEbldsemtMOHRycmZhVDdVZWd6NWdNR3BqbnRzNVhQcnlIcE5KY3dHUjFBdzdray1iaS01QlpKNUU0UjI2eDBVNGd1U3N2ZS03elFheDBmSkFQQQ?oc=5"
   },
   {
-   "t": "INTERNSHIP - Formulation and Evaluation of Marine Lubricants – TotalEnergies – Solaize (69)",
-   "s": "energynews.pro",
-   "d": "2026-12-16",
-   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSFY4MzBqNHNzdndNYU1CQW1rZXRYOGZJLXhiNi0zbFg4UGZ4SXhmaklKVktCQy1HRGxScjltaGVqdFNRZllmM0pTTFdTYlM4WG9vQy13WGtqdEJRcEp6THpKcFNnZzJvX1hBWVptNDBKWHc5dEdLeEU4eFM2OUdudERDTldta3MtQlRCX1R0S09tWVZ3Z0VYeGY3eXM5MWxMNGxtWkY3Ny1CZm13VGc?oc=5"
-  },
-  {
    "t": "Raizen: Starts Process To Evaluate Entry Of New Shareholders Into Fuel And Lubricants Business",
    "s": "TradingView",
    "d": "2026-12-17",
    "u": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxORktzcjJqVjlCZDZqMko0Tm1EckhyYWN5M3BrdHFyTk1yeGNaSExreWFZV0Zfb3h6MVQ5cERBeG5zUkY2SHZoNXdPbHRDXzJKWnJlWmg5RlR1aWNEMUJFTWJDRVlYVjBjaExoTk40R21jYlIxUFdNaWlscVZGSFlBVThaRVBzRmN6SjNxU19Ed3BwV1NJMmJIc3FIYmlGVFE1VklFWU5aQ0s4YXo4R0xPWkpiR0hRQng1NWxWaEs4MEFPVlY0SEVfNW5PTXBiSVNxQkdNRkV6MkZOMi1XQ0htN1RseUV1aDlwN21VeVVqa2FrTEp1NUE?oc=5"
-  },
-  {
-   "t": "TotalEnergies’ Rubia EV3R wins innovation award at NEXUS Heavy Duty Summit 2026",
-   "s": "EnviroNews Nigeria",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUWo2SUpwS29waWZaS0ZOUkFIbTJGVzJRSTd0cVJGNThqYU5iWXl1eTMyQ1dLUXhYTGxhZUtvSDNESi16S0dWeFpUQXhtaUNOeVgzY0lvOGZ0VnlwOVlJOUVlQUVhU1RudHdlVTBEVHd2cGpQekNNR0pGMGd5S2UzTkoyT21meVRMejFKQ1dpeGNhNllPc0lIZFE5QlpCNzRJczZ4STZqSHA2WE9yVTlSWGZQQQ?oc=5"
   },
   {
    "t": "Al Maha launches Fuely service in Salalah and signs lubricants cooperation agreement with Hamdan Trading Group",
@@ -487,10 +475,22 @@
    "u": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOZldUZmlYZWxheWZKd2Q5M3hEbmdtZmV6NmlJSE9TRm05Rk5NYVdiQXNndWtlMnN1QkZwbTBwbHlxLWFFX0VfcDcyQ3RBREZEbjVyLWVEc1Yxb1B0NzQ4UjhYVHI5MmZPMXNicnZYZHgzZ245amM2cEt4ZjZQUmdKaVFBQll2WXFrc2dodGxHRkFLcjlIcmUxck9OLXYwTXhFNlVTc2plc1BLNnlIX0t0TVR3YVVkbjMxQldDZFZEcnlWVDlORHN5VHNOa2stWmdydHVRRlZELWxHdmo4LXpxeUNrSEFoZHlvay1jaWN3TzMyRDg4a1J5MVdjd0pILVFUU1E?oc=5"
   },
   {
+   "t": "TotalEnergies’ Rubia EV3R wins innovation award at NEXUS Heavy Duty Summit 2026",
+   "s": "EnviroNews Nigeria",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUWo2SUpwS29waWZaS0ZOUkFIbTJGVzJRSTd0cVJGNThqYU5iWXl1eTMyQ1dLUXhYTGxhZUtvSDNESi16S0dWeFpUQXhtaUNOeVgzY0lvOGZ0VnlwOVlJOUVlQUVhU1RudHdlVTBEVHd2cGpQekNNR0pGMGd5S2UzTkoyT21meVRMejFKQ1dpeGNhNllPc0lIZFE5QlpCNzRJczZ4STZqSHA2WE9yVTlSWGZQQQ?oc=5"
+  },
+  {
    "t": "How to fix challenges in lubricants sector, by operator",
    "s": "The Nation Newspaper",
    "d": "2026-12-18",
    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSUdwQUM5TEdoaVJCWVRXcGxxZWEwOGxXY2xsVko5WGdNNll0YXlxa21Jd0tEQU5ObmZCeWpQVlZHZzljN1VsY0hZNm9jcEVzU0xVU2w2bVZZak43cERLSWNTT05aT2p1cFdNcmFoSENKaDV6cWRVaU1UVkxBMzVvNTFoUDRiMVh3ZmxwNlFn0gGTAUFVX3lxTE9DTmpYNjNrbkp2eGJCNmFZQndlOVg0cXpDNXY4Z0NTS1JhSnotMFFmRkx1VXN1M25MM0VQa0I5RFJJdVNocUhSZUJLc0lyMjJRMWdKWWRDaU95RmRBSkwtdzUwMHJ5dTZMamVySXZtQXFCNXkyMm9aT2ZVT0ZybXpiRTdUaUNZSEhhcXFmejc1alhCZw?oc=5"
+  },
+  {
+   "t": "DIMO and PETRONAS mark a new performance era for lubricants in Sri Lanka - Lanka Business News",
+   "s": "Howl.Link",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9lZ0o0dURaZXJ6MjNWX2NPbUZKemduMWpFVjJiQW00SVRfS1l0Z3ByajI1MFhPTXdiYlk0?oc=5"
   },
   {
    "t": "Greater Protection for Engines and the Environment – LIKAT and Ölwerke Lubmin Develop New Additive for Lubricants",
@@ -499,16 +499,16 @@
    "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB5aTc0QnJhRTdnNWRlYUJsdVFpM0IzS2hsWFA3ZTRpaEFtOVlNSVhCcVZ4b2dTal95RHNvZlhneGxhQmFsSWZlWEhZZw?oc=5"
   },
   {
-   "t": "LANXESS and ADNOC Distribution Partner to Accelerate ADNOC Voyager's Expansion into Aviation, Data Centers and Specialty Applications",
-   "s": "Dailyhunt",
-   "d": "2026-12-17",
-   "u": "https://news.google.com/rss/articles/CBMixAJBVV95cUxQb3BoS1J5Z0swTG80bWd3b25rU0s5dnc3ckpVMDVXUGt4Nnp5UFFVNVJHMkZfb2VvN3c5VXZQdEpUWVFKV2N2TUxydDJfdUFSZkdWcmRBOVhCX1ZZZ3dKd1NrNEVtLTIyU2h2N2oxUzlwd3Y1ZUpLcmlMY2d3NDZhOS1CaEprOXA4MTFWSEJQUnk3WGluc2xVMlZ3cHZxNHZQa2NhaW5MZ0tKa1FGM3Vzem1lUHF3ak5uN3JMWmdQdDM2ZWRGRTBhX3JvWk04aXcxVzFGLVhZemFDdlRtMjQ1UXZUcWVtMVowWnRPeUJZVC11dDhsRksyNUw0Qm1tTVFoYlE1TDhkUGVNMW5WRUFIZ28yYTJvQXo1Z0Z5VE9ONGdjNU45bEJzTHE4UG9PU1oyZ2p6NHh3Q1EyNjdoQWNZd2xKRlU?oc=5"
-  },
-  {
    "t": "API and Five International Associations Seek Harmonized Lubricant Environmental Reporting Rules",
    "s": "JobbersWorld",
    "d": "2026-12-16",
    "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbE9EZFhjdV9ycDJOVUYyYUtxQjJzcmFUckhZdGV5QjVNWW55a2VwRXE3eGNmV0NPcHFOVEJHcU9ESERlaXJjd3lYR1BEMTFjbnpkR1VPeklhc1d3anFJYWhNVmROeFlIcnRQNkNQMEJBNlZZSVd6bmZuY0I0cndaRk9uQ05zdlpPQkY5WG1OQzhaZm9yWU00VU4yVTQySm9ucGhIUk9QajV6MmlXeW1lT1FfX2dRZTRoNDdydkRJUEs3amV2U3hidkxSRUzSAdIBQVVfeXFMTzhEeE44RnV0N1lfZnY5NENaQ0hmcE92dl90dUkzTkZGWGtKRDR2RWQzNkpFMTBvX3RtdDA1Vm55azlBLTBGUHV1Rk4wMWtibVE2NU1Va2gxQkV3M080Qm9xYURQaDZjVlJ1OGltcW9HNWxYWEtZdWlZdTZmSzFTWWRTWVIxSGlzRnU3NVpMSVUtVV9wRFZRUHU3YmliYld6ZmV2Vnc0X25tODN3U3BOY3FkUWtPanJxMnZMaUstZEZlUGRxczRfSXV4eDB3VEpKT2dR?oc=5"
+  },
+  {
+   "t": "Ulsan Port's Oil Product Exports Jump 58.6% in Value as Prices Surge",
+   "s": "Seoul Economic Daily",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOXV2SEpTWWx0bDlPMHhJalpfUVZBR0ZjTjFTMVBQQ29Vb1pDMHNEb21GeGdtMjFfc3FmTVBTc3hueUFVSGl3SHRTMmVEYVBRT25jYk1JRWNYX2ZWLWwwUkJUVlZOMGw1alJLc1RrZTRjSjl2dXBXV2dudVY3UFpXLUVqWkpXQS04ZElaeE1FVVZJeF9MYVlOT05uVWo1dGVC?oc=5"
   },
   {
    "t": "Ardova expands lubricants market with jumbo pack",
@@ -526,13 +526,6 @@
    "g": "Valvoline"
   },
   {
-   "t": "Savita Oil Technologies schedules analyst meet for Dec 15 after deferment",
-   "s": "scanx.trade",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0xGYXBSS0l1WF9MTkpIb3o4STd5ODF4R29OTFVIblhxejE4WDNqLXRrTDloaDFwOEszXzJCSlM1SmtLS1A0N19DSTB6MWp0ZUZmZXhsbmtWSzd4ZnhLX0U0d05ib2VQanlheDNmb0dscFRWTTNJaUN0WUtfcUZRTUFTRVhmM29vZmxMMl90QUcxWjE2RzZFLUZYRVFieHhIalQ5QXFJbHZ5alVOYmxwZXVZYWRZLUxZOXoyZDdn?oc=5",
-   "g": "Savita"
-  },
-  {
    "t": "Savita Oil Tech Trader Analysis | StockIQ",
    "s": "The Economic Times",
    "d": "2026-12-18",
@@ -540,11 +533,11 @@
    "g": "Savita"
   },
   {
-   "t": "DIMO partners PETRONAS to introduce global lubricant brands",
-   "s": "Hiru News",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ180NlM1RENzd0p2NmItNzZiVnhqR1NVcGVZRFRNSzhZRkpLNkstN3lqWEM2a3BmLWl1bWk3NndWcEJ5V2plU2NyODBLNjZlNUx0WjFJWnNRaklTdXdyS3BfLTBNM1RLTnpqR01yLTNDbHdZaG1tbmVvUkdVMUFSRXo5OUsyRHZQaUthVzFTRmpWMnNJMVhraDVuUkhHUQ?oc=5",
-   "g": "PETRONAS"
+   "t": "Savita Oil Technologies schedules analyst meet for Dec 15 after deferment",
+   "s": "scanx.trade",
+   "d": "2026-12-16",
+   "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0xGYXBSS0l1WF9MTkpIb3o4STd5ODF4R29OTFVIblhxejE4WDNqLXRrTDloaDFwOEszXzJCSlM1SmtLS1A0N19DSTB6MWp0ZUZmZXhsbmtWSzd4ZnhLX0U0d05ib2VQanlheDNmb0dscFRWTTNJaUN0WUtfcUZRTUFTRVhmM29vZmxMMl90QUcxWjE2RzZFLUZYRVFieHhIalQ5QXFJbHZ5alVOYmxwZXVZYWRZLUxZOXoyZDdn?oc=5",
+   "g": "Savita"
   },
   {
    "t": "Savita Oil Share Price Analysis 2027: Q2 Results, P/E, Risks",
@@ -572,13 +565,6 @@
    "s": "TradingView",
    "d": "2026-12-15",
    "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUlN4UlBtSTUwSTRteDdDTGZKcDNLb01aV0YyaHU2c0c4YW1idEVncmVxczF2dVhLeE9oazhySERLV0luQmZLb2xCNEY0VC1JRDNmNG1ScUVldzZZLUZpNXlqN0p0TjYzM1kzaVdfTFQ2eGhWeFNWSGFtd19pZ250TWF5U09oS2J5d1c3Vy11RUtFNUVJ?oc=5",
-   "g": "Valvoline"
-  },
-  {
-   "t": "DCD Studio: Liquid cooling: From coolant chemistry to hardware, with Z. George Zhang, Valvoline Global",
-   "s": "Data Center Dynamics",
-   "d": "2026-12-15",
-   "u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNRk9kZVRMXzBNc01Rd1p6UkgyaWl6NVhUd00tUm03OUlJVHB6VVZlZHZWRjZ4ZlBrMmZ4Yl9kZlI0ckhNZFRpOE1MRUoyUG9TSjFibHhXX0FlY3djYnBZbG9iRkhoMndJcnRYazdXRERpYUI4czhMY1pINkdqTjZIcXZ2ZDRqVFRVQ2xncGY0dWlKVHZaQk9tUU40TGhWV3FjX2N2UnFpVlNCTmwyT0w4UWhMNFdBQnJaMi1va0Z2R1pRc0t2RXFiS0R2RWR3MTRGQUYxNThZclFZejU0eHdvYnNUdGRyLTlRX2t1b25Tam9lQQ?oc=5",
    "g": "Valvoline"
   },
   {
@@ -622,6 +608,13 @@
    "d": "2026-12-09",
    "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTWh5VldjWE5hN1FyTW45ZUc5NEFET0xyOUZpcWJGT19jVTJVYWFRWmZtdThZS0k2VldLNkh2R0FyTzhJa3pTTDFmZi1USnoyVFk5LUEzYV82LXRRZW0ybGgzbTMxT3J2TnVXT21GbElYZi0zQWpMdFptaVY3MWZTWC00WEczRHRQclBPQ1JvcUlNU1FUcDN4WC1WWVFqUmlQY0RNSG0tUDJDZnFkcnVRemctdEZwNHl1QThnSVpFTEY?oc=5",
    "g": "Mobil"
+  },
+  {
+   "t": "Vision One Solicits Proxies from Shareholders of Valvoline",
+   "s": "www.marketscreener.com",
+   "d": "2026-12-09",
+   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVEh2eVJNOFNEVnJDNkJHcURWaTdKNEQxVkxwdG9VOXFEbTB0cklybjhKcHVFeTJycnEyUmo1THR6UExfYlFzWkZEVkxYYUNsNzlPekVVMW03WHIyRk81NmlnZEZQUGIta3B5S3hjRFA5RmtoSkxSb1Jmd1owbF9hSm5Ed3p3T0F4ZmM0ZUZTc3VkcmhQR25oUFhzcW93THRpQWdJUkNmb2t2YWVOVDVQMg?oc=5",
+   "g": "Valvoline"
   },
   {
    "t": "BSB Junrose showcases Brembo, Liqui Moly at B2B Carshow 22",
@@ -894,17 +887,17 @@
    "g": "Lube Media"
   },
   {
+   "t": "Clariant to Acquire Ashland in $4.7 Billion Deal",
+   "s": "Lubes'N'Greases",
+   "d": "2026-12-02",
+   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVEFLR29weGl6ZkFCVm11SzVvMEluMVBFSnN2RzhIMUo3MG10LS0wam9nVGJPRVFWdXFQSEFLei1Pam0xb1M0bVRQdk56RVdjVjU1aGhZTEJHTklRTEdvVTh1NVJiTU83cERLdG5SOWlHYThQcWNTa2R6U0V4ZzJKenA0TEpmTWZwcXVld0tpQ2UtaHVNbmRTbjVfU0o1cVRFZTRZdmczdw?oc=5",
+   "g": "Lubes'n'Greases"
+  },
+  {
    "t": "Weekly Americas Base Oil Price Report",
    "s": "Lubes'N'Greases",
    "d": "2026-12-02",
    "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUUd6anlUNklCMGRSYXhUV2VtWGI1c0RYX2tqTGR5dVJxQXdwWHJZSkxJR05qNndqY21FVVFQRHNfdEJxWGs4YmRSVkVfRFcwZ2REdklIRjdodjJzRU83QzYyYXBxSEd4OUR0LUN5RVlwT1NzZzdGRjBzdnZ5NzRqNXd0WDNZc2dSQ1gyNVl3?oc=5",
-   "g": "Lubes'n'Greases"
-  },
-  {
-   "t": "December Base Oil Report",
-   "s": "Lubes'N'Greases",
-   "d": "2026-11-30",
-   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBueGp6TmI1bkgxbXRXQkJBQlNlNmNET013TjdnV2pjemNNVndjTG1LTWJjREtHc1YwaVUybjZXbTM1SnVtcGpSMTRhSXhHMXc4TVVDWE14ZFMyRG9vSnRiZlNZeVd4QmdaWDA0UnZJSTJZUmt3WmtYcnZpZFk?oc=5",
    "g": "Lubes'n'Greases"
   },
   {
@@ -965,14 +958,6 @@
    "score": 7
   },
   {
-   "t": "DIMO partners PETRONAS to introduce global lubricant brands",
-   "s": "Hiru News",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ180NlM1RENzd0p2NmItNzZiVnhqR1NVcGVZRFRNSzhZRkpLNkstN3lqWEM2a3BmLWl1bWk3NndWcEJ5V2plU2NyODBLNjZlNUx0WjFJWnNRaklTdXdyS3BfLTBNM1RLTnpqR01yLTNDbHdZaG1tbmVvUkdVMUFSRXo5OUsyRHZQaUthVzFTRmpWMnNJMVhraDVuUkhHUQ?oc=5",
-   "g": "PETRONAS",
-   "score": 6
-  },
-  {
    "t": "BPCL Opens Lube Oil Plant and Base Oil Terminal at Rasayani",
    "s": "Machine Maker",
    "d": "2026-12-10",
@@ -1011,6 +996,14 @@
    "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8wZjJid2tLdXVFczZLUERZQ2plOWtSdzdmSUh5S0Ixb1A5c2ltU2NjVkRsdEgyTHFZZHlFNHRDbHpkZUZ0SUd2a1BWN1dJQlY2Q1JBRUZURlV2ZTNYSFFzRGJjWU5RTUhhMmxz?oc=5",
    "g": "Pricing",
    "score": 5
+  },
+  {
+   "t": "SKF India (Industrial) Introduces New Industrial Grease Range Developed for Indian Operating Conditions",
+   "s": "The Tribune",
+   "d": "2026-12-12",
+   "u": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOTndNSEY1SEpmV0I3YlJWUnVWQk5HeGItYmFoYVN5WDZHNl9sdmZxVnFTYU5Ra1REYWxyY0JMaE50SzdQbjlUMC1vM1N6TVBMTjY0UjE5THdsOGJlTWRXam9qLXpqYnl0akxPZlAtWi16NWNtaXNDQVI5M25QU2dPcE5qZzVpQXlGRHBKUld3WGl2YURKVmc1S1FOZkVrX0lQajNzX0hDWjVsbnI0M2tkV2FHcHN0cVBLMjhKZTBEOFVkM1J3QXlGWnZ3MlVwZjIzWjdQdnQySVh0Z1YyMThxeTE1b9IB5wFBVV95cUxQdklLVnV5VVA2TDUyOW04QnUwUXE0VnN3RGVFVmt4S0w0VmMwRUg5Ul9ac1VjLVlKS0FkSlJnRWVjSlhTN1ViLVBFZmRlRURoZGFyU2tLWkhZUUtZb0tPZE9GeVFIM1VUWkFWT2QtdzFIa0RJOXViUDBVZC04WWhMTEtBSjFKZEgzaW9EOHVYOXZYNWwxZ2hfeHhleHQyMVlTQ29POFBVek9xZERYYzBWWjBDY0wzVldiUUpSOGMwTURCU1plTkF1ZEE3WURqWjFucDFPNlJXZEhtYlRDb0hlMm5WUzJaOTQ?oc=5",
+   "g": "Channel",
+   "score": 5
   }
  ],
  "Lube market": [
@@ -1022,13 +1015,6 @@
    "g": "Valvoline"
   },
   {
-   "t": "Savita Oil Technologies schedules analyst meet for Dec 15 after deferment",
-   "s": "scanx.trade",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0xGYXBSS0l1WF9MTkpIb3o4STd5ODF4R29OTFVIblhxejE4WDNqLXRrTDloaDFwOEszXzJCSlM1SmtLS1A0N19DSTB6MWp0ZUZmZXhsbmtWSzd4ZnhLX0U0d05ib2VQanlheDNmb0dscFRWTTNJaUN0WUtfcUZRTUFTRVhmM29vZmxMMl90QUcxWjE2RzZFLUZYRVFieHhIalQ5QXFJbHZ5alVOYmxwZXVZYWRZLUxZOXoyZDdn?oc=5",
-   "g": "Savita"
-  },
-  {
    "t": "Savita Oil Tech Trader Analysis | StockIQ",
    "s": "The Economic Times",
    "d": "2026-12-18",
@@ -1036,11 +1022,11 @@
    "g": "Savita"
   },
   {
-   "t": "DIMO partners PETRONAS to introduce global lubricant brands",
-   "s": "Hiru News",
-   "d": "2026-12-18",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ180NlM1RENzd0p2NmItNzZiVnhqR1NVcGVZRFRNSzhZRkpLNkstN3lqWEM2a3BmLWl1bWk3NndWcEJ5V2plU2NyODBLNjZlNUx0WjFJWnNRaklTdXdyS3BfLTBNM1RLTnpqR01yLTNDbHdZaG1tbmVvUkdVMUFSRXo5OUsyRHZQaUthVzFTRmpWMnNJMVhraDVuUkhHUQ?oc=5",
-   "g": "PETRONAS"
+   "t": "Savita Oil Technologies schedules analyst meet for Dec 15 after deferment",
+   "s": "scanx.trade",
+   "d": "2026-12-16",
+   "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0xGYXBSS0l1WF9MTkpIb3o4STd5ODF4R29OTFVIblhxejE4WDNqLXRrTDloaDFwOEszXzJCSlM1SmtLS1A0N19DSTB6MWp0ZUZmZXhsbmtWSzd4ZnhLX0U0d05ib2VQanlheDNmb0dscFRWTTNJaUN0WUtfcUZRTUFTRVhmM29vZmxMMl90QUcxWjE2RzZFLUZYRVFieHhIalQ5QXFJbHZ5alVOYmxwZXVZYWRZLUxZOXoyZDdn?oc=5",
+   "g": "Savita"
   },
   {
    "t": "Savita Oil Share Price Analysis 2027: Q2 Results, P/E, Risks",
@@ -1071,13 +1057,6 @@
    "g": "Valvoline"
   },
   {
-   "t": "DCD Studio: Liquid cooling: From coolant chemistry to hardware, with Z. George Zhang, Valvoline Global",
-   "s": "Data Center Dynamics",
-   "d": "2026-12-15",
-   "u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNRk9kZVRMXzBNc01Rd1p6UkgyaWl6NVhUd00tUm03OUlJVHB6VVZlZHZWRjZ4ZlBrMmZ4Yl9kZlI0ckhNZFRpOE1MRUoyUG9TSjFibHhXX0FlY3djYnBZbG9iRkhoMndJcnRYazdXRERpYUI4czhMY1pINkdqTjZIcXZ2ZDRqVFRVQ2xncGY0dWlKVHZaQk9tUU40TGhWV3FjX2N2UnFpVlNCTmwyT0w4UWhMNFdBQnJaMi1va0Z2R1pRc0t2RXFiS0R2RWR3MTRGQUYxNThZclFZejU0eHdvYnNUdGRyLTlRX2t1b25Tam9lQQ?oc=5",
-   "g": "Valvoline"
-  },
-  {
    "t": "Motul launches MotoGP-licensed engine oil range in India",
    "s": "ET Auto",
    "d": "2026-12-12",
@@ -1096,6 +1075,20 @@
    "s": "The Hindu",
    "d": "2026-12-10",
    "u": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQUU5aNVN0T0cwVFU0by1RV3pucFZxbTMxSS0tczQzSTJnSXhsM2liWXJlenFHeUZTVVI4NVo3b3c5QUxHd3JzTXFvSFVwR2lwU3dGNW1pRmFrYjh3VUhXR05vLXpDTVlvVENhT2s2VHV6SzRZeFV5a2R6RjRlZVR0NERqZ005OWVpMGhxWDR6cDhxSVZTWFpXTDMzaUpNd0c0dTVEbFMxYTJ6U1FQZGFDTW03RXFjbkQ4RGd3WkVveDE5dWZmTmM0bVg1SEFxclcxZjdieVVCN0lGb3YwVDM2bUNvWllib0JtUHcxZE02ZnZ3S0tF0gH7AUFVX3lxTE9tMGFkbGxBbWpQZmdiT1pmMkh1RGt4UXljVjBjX1djQXZac3IySmpQZ1AyNjRJRGVpNVc1TGN4WG9SZzZKNmhSbXk4V0pUVFMyZGZOdTBjdF82aDlMYXpKMTFobFpjQnBaV0lTNmdQMlJ0Rk56ajg3UlBONDhMWDMxbUtNSHFzdzhoZG5JSm40VWtfVzZXdEplZmRUd2pIeDdpaUpjX0NSazFWYkx2T2kxUlVxbGJXVGtUS0Rfc0g1bWlKLUxjNXAwVnE1SnNjS0RzSDliaU85dEVJcGtVWnNnbXRCSWFPX1BJTUQzVklVREZvZlZEQ2gyam5N?oc=5",
+   "g": "Motul"
+  },
+  {
+   "t": "BPCL Opens Lube Oil Plant and Base Oil Terminal at Rasayani",
+   "s": "Machine Maker",
+   "d": "2026-12-10",
+   "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaWNOV0xlbmhqSGh5NmtfaTlrMTloVDk3SUs2VTZDX2VqZ0dQWW55ZzR5Z0lwMUhWamRsZ2tybnRVclFmcFk5c3VhWHpoTml3QkE2X2xBY0VKQ05GLXlRVmRHRDMzeDB5ejJtU0ZoUENYaUx0bnZCaGFXNVlhS0JvUS1KbnRsNWt0WU1RNEpqZ1lkZE13cDRocw?oc=5",
+   "g": "MAK"
+  },
+  {
+   "t": "Exclusive: Motul Targets Top Position in India's 2W Lubricant Market",
+   "s": "Autocar Professional",
+   "d": "2026-12-09",
+   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTWN2R2NXcEViNVFoY1JUR21rZ05ZUUVmVGxXdGRHQmI3TjhScGFiTzNZcVdjbnhxQTFXWDlCSWZFa1U5ZDI0NXFrUm1Ec21PWUdpMXpta3dGazYxYklpTE1ISV84Y3FMWHdMeG9CZXE0NWdMR2w0QXNyZ0YwUmt0MFVPcENuNGNvQmk2ekpUS1RpVzlnQ2RQSFJpMldwWWs5Wi01U3B3b9IBrwFBVV95cUxNdXJiWVAzdnBMVkRhVW5HQ09neUlWYmU4MDFrcEdRQ0MtX3hNQ3Y1RFF5Y2tUeThPaU4wWVVDYlpKSWc2THJFUmx5cDJYOFpLRjlYUzQ5OW5McmNnUVdMNC15VkhJdkRFc3VMRFdvSHplOXZvZ3NYLV9rMkM0YzE4SmZCa0FnT0N3ei1Xdl9pc3dibFpTdEt6VHphNVM0RTRrcVE0N0JWa2VlSEpzMVNF?oc=5",
    "g": "Motul"
   }
  ]
