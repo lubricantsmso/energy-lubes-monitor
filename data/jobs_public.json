@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 190,
+ "scanned": 186,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -166,15 +166,6 @@
    "score": 4
   },
   {
-   "t": "Marketing Strategy Manager",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Drilling",
-   "ctry": "UAE",
-   "d": "2026-12-10",
-   "u": "https://jobs.adnoc.ae/us/en/job/34306/Marketing-Strategy-Manager",
-   "score": 4
-  },
-  {
    "t": "Regional Quality Assurance - India",
    "co": "Lubrizol",
    "loc": "Mumbai,  MH",
@@ -184,21 +175,21 @@
    "score": 4
   },
   {
+   "t": "Supervisor, Operations Services (CNG)",
+   "co": "ADNOC",
+   "loc": "Abu Dhabi · ADNOC Distribution",
+   "ctry": "UAE",
+   "d": "2026-12-14",
+   "u": "https://jobs.adnoc.ae/us/en/job/32912/Supervisor-Operations-Services-CNG",
+   "score": 3
+  },
+  {
    "t": "Senior Analyst, Business Data (Car Care)",
    "co": "ADNOC",
    "loc": "Abu Dhabi · ADNOC Distribution",
    "ctry": "UAE",
    "d": "2026-12-11",
    "u": "https://jobs.adnoc.ae/us/en/job/33608/Senior-Analyst-Business-Data-Car-Care",
-   "score": 3
-  },
-  {
-   "t": "Officer, Depot (Al Tuwaissah)",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Distribution",
-   "ctry": "UAE",
-   "d": "2026-12-09",
-   "u": "https://jobs.adnoc.ae/us/en/job/34337/Officer-Depot-Al-Tuwaissah",
    "score": 3
   }
  ],
@@ -210,10 +201,16 @@
    "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQlotcGRGSFdMd0xVaFJlOHJIYTI3eFZET05zQ0VIZ3N4R0pMZTNkR2hkWndvTDZEVzl2ZVE2dXBQcVRWLWpwWnh2c0RwNUExWDhFTWV3MEpXdWF5X3VkY1hqb0pfajY4RnByOThQaFBMWi1PZUFfUm1lbmFlMkVRVExYM01FLXhFUnA3MG1VNlgyYi1JN1ZYUnIxU3JRRGVVYVdNYTVtM3JzbXkyaTRYR29WS0RlWHdRRDlVOEZSSm1KTVU3Y1JrOWlLTzdYM2FGTk4zWHlmYXRvQkN4dDdUY1pqSFpqUQ?oc=5"
   },
   {
+   "t": "Is IOCL Hiring Junior Engineers? PIB Fact Check Cautions Job Seekers",
+   "s": "Outlook Money",
+   "d": "2026-12-04",
+   "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZGRHLThEeDlMVGd1VUQxbE5GSmdNMkwtUm9hWkZwWDFoODR3WkRTamd5ekhzaXRralRSV0RYU1Vwdk1BYWtnZ0RoNUw2UFhBUEY5SlFzT0hDT3FfWTBPcjJkRTNZVUVmRXUtY204X3hQR2FCY2puMW5qUldvREFqSDNLcmcyMmdDeFc0cG0tT29UazA1bnlMejZYX2Qxc1Q2aHhz0gGwAUFVX3lxTE5XcDBpWFlRUHk4XzFpUFU0WThnbTRXTmMxbEtrTEx4cm1TUHg5NnBnbzkzazRWTy1iSUdpRzFGSkpsZTM5cFB2QWhTeWkzMGYwRjZvcjMxTXpnVzZDNlpUX3pZdE5XRG43UU1ySGlfVzV0WWFuRVBHWGx0NldpSkxPaURpUExzUEhSRlQ3YXc1VndYMVVXZHVMOFVkSHpBdmlpRklrOERSRFVHck9MbFdl?oc=5"
+  },
+  {
    "t": "Government jobs 2026: Over 5,000 Vacancies in BSF, Gujarat Police, SBI, Railways and IOCL; Check eligibility and last dates",
    "s": "Education Times",
    "d": "2026-11-23",
-   "u": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNN2FCY0NHLUhuMzRHYzFsUnlvWkNFaHI3cDJhRFpJYmJiNE03MDNUV3YyRHo3LVRab0lUZWZzS1gtekpWRjJ1U3N4X1dFY2JWcjZRUVkzZnU0bnJIa1dFcWdCazRjeHFsOE1YeW5fWDNjQVpiSkl4blhwVWdEb19EdEZXM2pETGdTUEtlMFoxN2o3YVJDWHhOeFpkZFl1SVNFaVI2U0dZb211YUgtOXlfNVc5WDl4MnZRNUdkRDZrRWVQNFFoNVdvaFYtclNQMGxfUk9MZGpWMHMwUFB3XzlrSXFJQ01xUzZLb0xzdWdiVXNGSnlrWGNzT3dYR3hHV1NWMS1wV1h0bTJjT0k?oc=5"
+   "u": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNN2FCY0NHLUhuMzRHYzFsUnlvWkNFaHI3cDJhRFpJYmJiNE03MDNUV3YyRHo3LVRab0lUZWZzS1gtekpWRjJ1U3N4X1dFY2JWcjZRUVkzZnU0bnJIa1dFcWdCazRjeHFsOE1YeW5fWDNjQVpiSkl4blhwVWdEb19EdEZXM2pETGdTUEtlMFoxN2o3YVJDWHhOeFpkZFl1SVNFaVI2U0dZb211YUgtOXlfNVc5WDl4MnZRNUdkRDZrRWVQNFFoNVdvaFYtclNQMGxfUk9MZGpWMHMwUFB3XzlrSXFJQ01xUzZLb0xzdWdiVXNGSnlrWGNzT3dYR3hHV1NWMS1wV1h0bTJjT0nSAZACQVVfeXFMTlVqbmxSLXZwMl84SjNqbGdaWmtPb29Pc3RtSWs3N080MDhzTWtSa3dueHNDVjJKaTd1cGJ2QWZQdjZqd18yaC1kY3hSamtoZHBDODkwcU5tcWw4RGpwSlZyNmd3UW01YmpVSGpxVXduYVpxbGpwbkQ5YW9hMlZFNWlfRGNoYVdBNW1UQUVVMGl1Q1BlZFM1OTlUY0kyR05mZlRkdlZLaHJKX1BsX29HTVNxbUJqVkE4Slc2UlRWUVBqQ1IwTkJsVHFMZGZ4UEhKRVJXak1fenFSTU9mSGpCUUZaaU9yMHU5U2R1cUl6RVFtNEozaGtnTFFRLVN1djRCeXJyYW16cnJnb25tYXVoT3Y?oc=5"
   },
   {
    "t": "IOCL JE (Fake) Recruitment 2026 Circulated On Social Media, Check Latest Update",
@@ -244,12 +241,6 @@
    "s": "FreeJobAlert.Com",
    "d": "2026-11-24",
    "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTDhmZzIwcWVRQl82OWFSOGN2UTZtN0lDLUtOUnBjS2l1R1RQb2JnRjBvcXloMFNhRjhVd3Vub2VOV0JGUlFlZnNfRGNLcHZkTktpd3FfX1VVeTJLNnZoQjRMbUM3WlZxR1FUaGpSS0t2RXJuQTdiLVVPTVVFQUZnaGJfZw?oc=5"
-  },
-  {
-   "t": "Oil India Executive Recruitment 2026 – Apply Online for 32 Superintending Research Scientist, Senior Officer and More Posts",
-   "s": "FreeJobAlert.Com",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcnNpdzE1V1ZUSGRPRDExQ2Q5cVRaYlREWk11dnNNay1hbTBTR1FLdEQ0ekV5Yi1aS1RTR2NCLUM2MGFrdHl1RG5ycVBaUzVBeWlyUEFtcDZXUUdDWHVYWUg2QlVwUjVoeHZ3bXlXZkZKY2dMRkVWb29Hek8yVGI5LXVMSDItVFFCcEE?oc=5"
   }
  ],
  "errors": []
