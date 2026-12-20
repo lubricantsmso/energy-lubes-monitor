@@ -94,7 +94,9 @@ for k in ("Lube: Companies", "Lube: Strategy & share", "Lube: Trade press"):
         sc = sum(w for pat, w in W if re.search(pat, t)) + (2 if x["s"] in TRUST else 0)
         try: age = (today - dt.date.fromisoformat(x["d"])).days
         except ValueError: age = 30
-        sc += 3 if age <= 3 else 1 if age <= 7 else 0
+        sc += 4 if age <= 2 else 3 if age <= 4 else 1 if age <= 7 else -2 if age <= 10 else -5  # a big story fades after a week
+        if re.search(r"stockiq|share price|analyst review|target of rs|trader analysis|buy .* target|stock (pick|tip)|iepf|transfer of shares|board meeting|record date|trading window|postal ballot|analyst meet|investor meet", t) or x["s"] in {"Univest", "TipRanks"}:
+            continue  # stock tips and routine exchange filings are not market news
         pool.append(dict(x, score=sc))
 STOP = {"the", "a", "an", "in", "of", "for", "to", "and", "its", "with", "on", "at", "india", "india's", "indian", "lubricants", "lubricant", "oil", "oils"}
 def toks(t): return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if w not in STOP}
@@ -102,12 +104,13 @@ def brand(t):
     t = t.lower(); return next((b for b, rx in BRAND.items() if re.search(rx, t)), None)
 top, per = [], {}
 for x in sorted(pool, key=lambda x: (x["score"], x["d"]), reverse=True):
+    if x["score"] < 3: break  # fewer, stronger stories beat filler
     tk = toks(x["t"]); b = brand(x["t"])
     if any(len(tk & toks(y["t"])) / max(1, len(tk | toks(y["t"]))) >= 0.3 for y in top): continue  # same story, another outlet
     if b and per.get(b, 0) >= 2: continue  # keep the list varied
     top.append(x); per[b] = per.get(b, 0) + 1
     if len(top) == 12: break
-out["Lube: Top"] = top
+out["Lube: Top"] = sorted(top, key=lambda x: x["d"], reverse=True)  # rules pick the 12 stories; the list reads newest first
 out["Lube market"] = out.get("Lube: Companies", [])[:12]  # back-compat for older pages
 prev = json.load(open(R/"data/live_news.json")) if (R/"data/live_news.json").exists() else {}
 for k in list(Q) + list(LUBE) + ["Lube market", "Lube: Top"]: out.setdefault(k, prev.get(k, []))
