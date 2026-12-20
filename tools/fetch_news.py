@@ -3,7 +3,9 @@
 General energy sections get one query each. The lube market gets three feeds built from many queries:
   Lube: Companies          one query per brand (top 3 each, last 14 days)
   Lube: Strategy & share   campaigns, launches, pricing, dealers/mechanics, market share, results
-  Lube: Trade press        Lubes'n'Greases, Lube Report, F+L, Lube Media, Lubricants World, ET Auto, Autocar Pro, ET EnergyWorld
+  Lube: Trade press        Lubes'n'Greases, Lube Report, F+L, Lube Media, Lubricants World, Tribology & Lubrication, ET Auto,
+                           Autocar Pro, ET EnergyWorld, Motorindia, BusinessLine, Moneycontrol, Business Standard, Mint,
+                           and public base-oil headlines from Argus/ICIS (headlines only)
 """
 import json, ssl, re, time, urllib.request, urllib.parse, pathlib, email.utils, certifi, xml.etree.ElementTree as ET
 CTX = ssl.create_default_context(cafile=certifi.where())
@@ -20,22 +22,35 @@ LUBE = {
    ("HP Lubes", 'HPCL lubricants OR "HP Lubricants"'), ("TotalEnergies", 'TotalEnergies lubricants India OR "Elf" engine oil India'),
    ("Repsol", 'Repsol lubricants India OR "GP Petroleums"'), ("Liqui Moly", '"Liqui Moly" India lubricants'),
    ("Idemitsu", '"Idemitsu Lube India" OR Idemitsu lubricants India'), ("PETRONAS", 'PETRONAS Lubricants India OR "PETRONAS Sprinta"'),
-   ("FUCHS", '"FUCHS Lubricants India" OR FUCHS lubricants India'), ("APAR", 'APAR Industries lubricants OR "APAR" specialty oils')],
+   ("FUCHS", '"FUCHS Lubricants India" OR FUCHS lubricants India'), ("APAR", 'APAR Industries lubricants OR "APAR" specialty oils'),
+   ("Chevron", 'Caltex lubricants India OR "Havoline" India OR Chevron lubricants'), ("ADNOC", '"ADNOC Distribution" lubricants OR "ADNOC Voyager"'),
+   ("Pennzoil", 'Pennzoil India OR "Quaker State" India OR "Shell Advance"'), ("Eni", '"Eni" lubricants India OR "Eni i-Ride"'),
+   ("Lukoil", 'Lukoil lubricants India'), ("Gulf Oil Intl", '"Gulf Oil International" OR "Hinduja" lubricants')],
  "Lube: Strategy & share": [("Market share", 'lubricant "market share" India'), ("Results", 'lubricant revenue OR profit quarterly results India'),
    ("Launch", 'engine oil launch India'), ("Pricing", 'lubricant price hike OR price cut India'),
    ("Campaign", 'engine oil campaign OR brand ambassador India'), ("Channel", 'lubricant distributor OR dealer OR mechanic India'),
-   ("EV fluids", 'EV fluids OR "e-fluids" lubricant'), ("Industry", 'India lubricants market demand')],
+   ("EV fluids", 'EV fluids OR "e-fluids" lubricant'), ("Industry", 'India lubricants market demand'),
+   ("Deals", 'lubricants acquisition OR "lubricants business" sale OR stake OR merger'), ("Capacity", 'lube blending plant OR "lubricant plant" OR "base oil plant"'),
+   ("OEM ties", 'engine oil OEM partnership OR "genuine oil" OR "factory fill"'), ("Base oil", '"base oil" prices OR "Group II" OR "Group III" base oil'),
+   ("Standards", 'API SQ OR "ILSAC GF-7" OR BIS lubricant standard OR "BS-VI" engine oil'), ("Data centres", '"immersion cooling" fluid OR "data centre cooling" lubricant'),
+   ("Rural & 2W", 'two-wheeler engine oil OR tractor oil OR "rural" lubricant demand India')],
  "Lube: Trade press": [("Lubes'n'Greases", 'site:lubesngreases.com'), ("F+L", 'site:fuelsandlubes.com OR "F+L Daily"'),
    ("Lube Media", 'site:lube-media.com OR "LUBE Magazine"'), ("Lubricants World", 'site:lubricantsworld.com'),
    ("ET Auto", 'site:auto.economictimes.indiatimes.com lubricant OR "engine oil"'), ("ET Energy", 'site:energy.economictimes.indiatimes.com lubricant OR "base oil"'),
-   ("Autocar Pro", 'site:autocarpro.in lubricant OR "engine oil"'), ("Motorindia", 'site:motorindiaonline.in lubricant OR "engine oil"')],
+   ("Autocar Pro", 'site:autocarpro.in lubricant OR "engine oil"'), ("Motorindia", 'site:motorindiaonline.in lubricant OR "engine oil"'),
+   ("Lube Report", '"Lube Report" OR site:lubesngreases.com/lubereport'), ("BusinessLine", 'site:thehindubusinessline.com lubricant OR "engine oil" OR "base oil"'),
+   ("Moneycontrol", 'site:moneycontrol.com lubricant OR "engine oil" -"target price"'), ("Business Standard", 'site:business-standard.com lubricant OR "engine oil"'),
+   ("Mint", 'site:livemint.com lubricant OR "engine oil"'), ("Tribology & Lube", 'site:tribologyandlubricants.com OR "Tribology & Lubrication Technology"'),
+   ("Argus/ICIS public", '(Argus OR ICIS) "base oil" OR lubricants news')],
 }
-LUBEWORD = r"lubric|lube|engine oil|motor oil|base oil|grease|gear oil|coolant|fluid|tribolog|oil change|castrol|gulf oil|motul|shell|mobil|veedol|tide water|valvoline|savita|servo|liqui moly|repsol|totalenergies|acea|api s[np]"
+LUBEWORD = r"caltex|havoline|adnoc|pennzoil|immersion cool|blending|lubric|lube|engine oil|motor oil|base oil|grease|gear oil|coolant|fluid|tribolog|oil change|castrol|gulf oil|motul|shell|mobil|veedol|tide water|valvoline|savita|servo|liqui moly|repsol|totalenergies|acea|api s[np]"
 BRAND = {"Castrol": "castrol", "Gulf": "gulf oil", "Motul": "motul", "Shell": "shell", "Mobil": "mobil|exxon", "Veedol": "veedol|tide water",
          "Valvoline": "valvoline", "Savita": "savita|sotl", "SERVO": "servo", "MAK": "\\bmak\\b|bpcl|bharat petroleum", "HP Lubes": "hp lub|hpcl",
          "TotalEnergies": "totalenergies|elf", "Repsol": "repsol|gp petroleums", "Liqui Moly": "liqui moly",
-         "Idemitsu": "idemitsu", "PETRONAS": "petronas", "FUCHS": "fuchs", "APAR": "apar"}
-TRUSTED = {"Lubes'n'Greases", "F+L", "Lube Media", "Lubricants World"}
+         "Idemitsu": "idemitsu", "PETRONAS": "petronas", "FUCHS": "fuchs", "APAR": "apar",
+         "Chevron": "chevron|caltex|havoline", "ADNOC": "adnoc", "Pennzoil": "pennzoil|quaker state|shell advance", "Eni": "\\beni\\b",
+         "Lukoil": "lukoil", "Gulf Oil Intl": "gulf oil|hinduja"}
+TRUSTED = {"Lubes'n'Greases", "F+L", "Lube Media", "Lubricants World", "Lube Report", "Tribology & Lube"}
 def relevant(group, tag, t):
     t = t.lower()
     if "archives" in t or t.startswith(("contact", "membership")) or len(t.split()) < 4: return False
@@ -83,7 +98,7 @@ W = [(r"market share|top (position|five)|leader", 5), (r"results|revenue|profit|
      (r"price (hike|increase|cut)|pricing", 4), (r"plant|capacity|acquisit|stake|open offer|merger|jv|joint venture", 4),
      (r"launch|unveil|introduc|new range|series", 3), (r"campaign|ambassador|sponsor|scheme|loyalty|mechanic|garage|dealer|distributor", 3),
      (r"ev |e-fluid|data cent(re|er) cooling|immersion", 2), (r"base oil", 2), (r"india", 1)]
-TRUST = {"ET Auto", "Autocar Professional", "Lubes'N'Greases", "BusinessLine", "Moneycontrol.com", "Business Standard", "The Economic Times",
+TRUST = {"Argus Media", "ICIS", "Reuters", "Bloomberg", "Financial Times", "F+L Daily", "Lube Report", "ET Auto", "Autocar Professional", "Lubes'N'Greases", "BusinessLine", "Moneycontrol.com", "Business Standard", "The Economic Times",
          "Mint", "The Hindu", "ET EnergyWorld", "Lube Media", "Manufacturing Today India", "Motorindia", "exchange4media"}
 today = dt.date.today(); pool, seen = [], set()
 for k in ("Lube: Companies", "Lube: Strategy & share", "Lube: Trade press"):
@@ -97,6 +112,7 @@ for k in ("Lube: Companies", "Lube: Strategy & share", "Lube: Trade press"):
         sc += 4 if age <= 2 else 3 if age <= 4 else 1 if age <= 7 else -2 if age <= 10 else -5  # a big story fades after a week
         if re.search(r"stockiq|share price|analyst review|target of rs|trader analysis|buy .* target|stock (pick|tip)|iepf|transfer of shares|board meeting|record date|trading window|postal ballot|analyst meet|investor meet", t) or x["s"] in {"Univest", "TipRanks"}:
             continue  # stock tips and routine exchange filings are not market news
+        if re.search(r"awareness|charity|recogni[sz]ed as|most responsible|award|felicitat|csr\b|donat", t): sc -= 4  # PR, not market news
         pool.append(dict(x, score=sc))
 STOP = {"the", "a", "an", "in", "of", "for", "to", "and", "its", "with", "on", "at", "india", "india's", "indian", "lubricants", "lubricant", "oil", "oils"}
 def toks(t): return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if w not in STOP}

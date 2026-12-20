@@ -274,7 +274,10 @@ body.present .hero.slide{padding:0;display:flex;align-items:center;background:ra
 <section id="jobs" class="noshow"><p class="eyebrow">Career</p><h2>My matches</h2><p class="dek">Confirm each is still open before applying.</p><div class="card scroll"><table id="jobt"></table></div></section>
 </div>
 </main>
-<footer><div class="wrap"><div><h4>Sources &amp; method</h4><div id="foot"></div></div><div><h4>How to read this</h4>A briefing built from public information, not investment advice. Market-share figures in India are not officially published; estimates are marked ⚠️ and should be treated as indicative. Use ▶ Present for full-screen slides.</div></div></footer>
+<footer><div class="wrap"><div><h4>Sources &amp; method</h4><div id="foot"></div></div><div><h4>How to read this</h4>A briefing built from public information, not investment advice. Market-share figures in India are not officially published; estimates are marked ⚠️ and should be treated as indicative. Use ▶ Present for full-screen slides.</div></div><div class="wrap" id="visits" style="margin-top:18px;display:none;align-items:center;gap:10px;font-size:13px;color:#8a97a8">👁 Page views since 20 Dec 2026 <img id="visitsimg" alt="page views" height="20" style="vertical-align:middle"></div></footer>
+<script>addEventListener("DOMContentLoaded",function(){/* page-view counter: public site only, so local copies and previews don't count */
+ if(!(D&&D.public&&/github\.io$/.test(location.hostname)))return;var v=document.getElementById("visits");
+ document.getElementById("visitsimg").src="https://hits.sh/lubricantsmso.github.io/energy-lubes-monitor.svg?style=flat-square&label=views&color=1f6feb";v.style.display="flex";});</script>
 <div id="tip" role="tooltip"></div>
 <div id="pctl"><span id="pnum" class="num"></span><button id="pprev" aria-label="Previous slide">←</button><button id="pnext" aria-label="Next slide">→</button><button id="pexit" aria-label="Exit presentation">✕</button></div>
 
