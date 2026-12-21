@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 186,
+ "scanned": 184,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -38,6 +38,15 @@
    "d": "",
    "u": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Bangalore---Retail-Office/Brand---Communications-Specialist--Fuels_R213302",
    "score": 7
+  },
+  {
+   "t": "Business Development Manager (BDM)",
+   "co": "ExxonMobil",
+   "loc": "Bangalore,  KA",
+   "ctry": "India",
+   "d": "2026-12-20",
+   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Business-Development-Manager-%28BDM%29-KA-560066/1387560500/",
+   "score": 5
   },
   {
    "t": "Market Activation Manager- North East",
@@ -76,15 +85,6 @@
    "score": 5
   },
   {
-   "t": "Technical Service Manager",
-   "co": "Castrol",
-   "loc": "Kolkata - Regional Office",
-   "ctry": "India",
-   "d": "2026-10-30",
-   "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5001365101",
-   "score": 5
-  },
-  {
    "t": "Sr Technical Services Manager",
    "co": "Shell",
    "loc": "Gurgaon – Two Horizon center",
@@ -92,6 +92,15 @@
    "d": "",
    "u": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Gurgaon---Two-Horizon-center/Sr-Technical-Services-Manager_R215434",
    "score": 5
+  },
+  {
+   "t": "Regional Quality Assurance - India",
+   "co": "Lubrizol",
+   "loc": "Mumbai,  MH",
+   "ctry": "India",
+   "d": "2026-12-20",
+   "u": "https://jobs.lubrizol.com/job/Mumbai-Regional-Quality-Assurance-India-MH-400079/1443067900/",
+   "score": 4
   },
   {
    "t": "Media, Influencer and E-comm Marketing Manager",
@@ -166,12 +175,30 @@
    "score": 4
   },
   {
-   "t": "Regional Quality Assurance - India",
-   "co": "Lubrizol",
-   "loc": "Mumbai,  MH",
+   "t": "Marketing Strategy Manager",
+   "co": "ADNOC",
+   "loc": "Abu Dhabi · ADNOC Drilling",
+   "ctry": "UAE",
+   "d": "2026-12-10",
+   "u": "https://jobs.adnoc.ae/us/en/job/34306/Marketing-Strategy-Manager",
+   "score": 4
+  },
+  {
+   "t": "E2E Quality Supervisor – Packaging",
+   "co": "Shell",
+   "loc": "Taloja",
    "ctry": "India",
-   "d": "2026-11-21",
-   "u": "https://jobs.lubrizol.com/job/Mumbai-Regional-Quality-Assurance-India-MH-400079/1443067900/",
+   "d": "",
+   "u": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Taloja/E2E-Quality-Supervisor---Packaging_R215899",
+   "score": 4
+  },
+  {
+   "t": "Lab Analyst",
+   "co": "Shell",
+   "loc": "Taloja",
+   "ctry": "India",
+   "d": "",
+   "u": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Taloja/Lab-Analyst_R216242-1",
    "score": 4
   },
   {
@@ -190,6 +217,15 @@
    "ctry": "UAE",
    "d": "2026-12-11",
    "u": "https://jobs.adnoc.ae/us/en/job/33608/Senior-Analyst-Business-Data-Car-Care",
+   "score": 3
+  },
+  {
+   "t": "Officer, Depot (Al Tuwaissah)",
+   "co": "ADNOC",
+   "loc": "Abu Dhabi · ADNOC Distribution",
+   "ctry": "UAE",
+   "d": "2026-12-09",
+   "u": "https://jobs.adnoc.ae/us/en/job/34337/Officer-Depot-Al-Tuwaissah",
    "score": 3
   }
  ],
