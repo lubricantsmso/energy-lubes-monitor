@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-21",
  "note": "Listed-company figures: Screener.in quarterly results, Sep-2026 quarter vs Sep-2025 (₹ crore). Unlisted players: latest public disclosures. Market share figures in India are not officially published; treat estimates as indicative.",
  "scoreboard": [
   {
@@ -25,7 +25,7 @@
    "ttm": 6591,
    "mcap": 18902,
    "src": "https://www.screener.in/company/CASTROLIND/",
-   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and a SEBI-regulated open offer to minority shareholders is under way.",
+   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and has an open offer for up to 26% at ₹199.45 a share (≤₹5,129 cr), per the draft letter filed 16 Nov 2026; indicative tender window 24 Dec 2026 – 7 Jan 2027.",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg",
    "mcap_date": "2026-12-20",
    "tag": "Castrol"
@@ -46,7 +46,7 @@
    "psu": true,
    "q": "FY26",
    "src": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/bc601ffe-f7af-421d-a32e-d6c2ea3f4454.pdf",
-   "move": "FY26 sales 429 TMT, down from 472; share among PSU oil companies 22.1% (24.6%). Added 1,509 MAK Serve garages (2,100+ total), 22 new grades, Rasayani plant Phase 1 (₹527 cr); Rahul Dravid as ambassador; 10,000+ mechanics BS6-certified.",
+   "move": "FY26 sales 429 TMT, down from 472; share among PSU oil companies 22.1% (24.6%). Added 1,509 MAK Serve garages (2,100+ total), 22 new grades, Rasayani plant Phase 1 (₹527 cr); Rahul Dravid as ambassador; 10,000+ mechanics BS6-certified. Lube blending plant and base oil terminal at Rasayani inaugurated (reported 7 Dec 2026; capacity not disclosed).",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bharat_Petroleum_logo.svg",
    "tag": "MAK"
   },
@@ -224,6 +224,42 @@
   }
  ],
  "articles": [
+  {
+   "t": "Yasho Industries wins ₹150 crore lubricant additive order from a global multinational ⚠️ (single source)",
+   "s": "scanx.trade",
+   "d": "2026-12-18",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPeW1UMl9XeXVfVVlGbHZ4c2VIRnN5RVE1Sm14MVo1T3lFeGVwSFV3VmFWTkRrMnQzaGVIZmRFYktqMkwyZDlpbzRDZncxU05JZVBCSGc2b3M3OFpFbHFkNExMRnBUYXJhdFg5b1ZucTJ2LWNBT3dnUWJCdF8taUFMSXZfdVlPQkpfemc3N2NZcjhxdDFfS19aaXM2Vk1qbjFjSEg5U2pfOWhFTnRyU1hBbEhSSS1mLVk0bl9Td01fT2M?oc=5"
+  },
+  {
+   "t": "Base Oil Producer Prices Ease as Lubricant Prices Continue to Climb",
+   "s": "JobbersWorld",
+   "d": "2026-12-15",
+   "u": "https://jobbersworld.com/2026/12/15/base-oil-producer-prices-ease-as-lubricant-prices-continue-to-climb/"
+  },
+  {
+   "t": "Maximus International acquires land in Gujarat for a specialty lubricants plant (export focus)",
+   "s": "PropNewsTime",
+   "d": "2026-12-13",
+   "u": "https://propnewstime.com/latestnewsstories/NDI1NTg=/maximus-international-acquires-land-in-gujarat-for-specialty-lubricants-manufacturing-unit"
+  },
+  {
+   "t": "The SUV boom and premiumisation: how lubricant engineering is re-aligning to high-performance needs (opinion)",
+   "s": "Autocar Professional",
+   "d": "2026-12-13",
+   "u": "https://www.autocarpro.in/opinion-column/the-suv-boom-premiumisation-how-lubricant-engineering-is-re-aligning-to-high-performance-needs-136550"
+  },
+  {
+   "t": "BPCL opens lube oil blending plant and base oil terminal at Rasayani",
+   "s": "The Machine Maker",
+   "d": "2026-12-07",
+   "u": "https://themachinemaker.com/news/bpcl-opens-lube-oil-plant-and-base-oil-terminal-at-rasayani/"
+  },
+  {
+   "t": "Castrol India open offer follows Stonepeak-led acquisition of global business",
+   "s": "Autocar Professional",
+   "d": "2026-11-17",
+   "u": "https://www.autocarpro.in/news/castrol-india-open-offer-follows-stonepeak-led-acquisition-of-global-business-135961"
+  },
   {
    "t": "Castrol India Q3 net profit drops 23% to ₹176 crore as input costs surge",
    "s": "Autocar Pro",

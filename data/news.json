@@ -1,37 +1,223 @@
-{"updated":"2026-12-10","sections":{
-"Crude & OPEC":[
- {"t":"The Week in Oil: Crude between surplus prospects and Middle East attacks","s":"Dow Jones / Morningstar","d":"2026-12-04","u":"https://www.morningstar.com/news/dow-jones/202612045861/the-week-in-oil-crude-between-surplus-prospects-middle-east-attacks"},
- {"t":"Brent falls 2.5% on Dec 3 as US oil output hits a record","s":"The Nation","d":"2026-12-03","u":"https://www.nationthailand.com/news/world/40074244"},
- {"t":"Brent falls nearly 19% in November as Gulf oil exports rise","s":"The Nation","d":"2026-12-01","u":"https://www.nationthailand.com/news/world/40074120"},
- {"t":"OPEC+ defers 2027 output decision amid production capacity disputes","s":"Oil & Gas Journal","d":"2026-11-30","u":"https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes"},
- {"t":"OPEC+ holds December targets steady for third month as Hormuz disruption persists","s":"investingLive","d":"2026-11","u":"https://investinglive.com/commodities/opec-holds-december-targets-steady-for-third-month-as-hormuz-disruption-persists/"},
- {"t":"OPEC+ faces growing pressure as Iraq pushes for higher quota","s":"OilPrice.com","d":"2026-12","u":"https://oilprice.com/Energy/Crude-Oil/The-Oil-Glut-Everyone-Expected-Is-Looking-Increasingly-Elusive.amp.html"}],
-"Gas & LNG":[
- {"t":"Asia spot LNG prices slip to ~$27/MMBtu as supply rises; EU storage at decade low","s":"Pipeline & Gas Journal","d":"2026-12","u":"https://pgjonline.com/news/2026/december/27mmbtu-asia-spot-lng-prices-slip-as-supply-rises-eu-storage-at-decade-low"},
- {"t":"Asia's LNG imports set for 2026 drop as Iran conflict bites (Russell)","s":"BOE Report / Reuters","d":"2026-12-02","u":"https://boereport.com/2026/12/02/asias-lng-imports-set-for-2026-drop-as-iran-conflict-bites-russell/amp/"},
- {"t":"Global LNG Hub: daily news roundup","s":"Global LNG Hub","d":"2026-12-02","u":"https://globallnghub.com/2026/12/02/"}],
-"Refining & products":[
- {"t":"USGC crack spreads lose their mid-month momentum","s":"RBN Energy","d":"2026-12","u":"https://rbnenergy.com/daily-posts/analyst-insight/chart-topper-usgc-cracks-lose-their-mid-month-mojo"},
- {"t":"Diesel crack spread surges to record $106 a barrel","s":"TT News","d":"2026-09","u":"https://www.ttnews.com/articles/diesel-crack-spread-record"},
- {"t":"European diesel margins surge as US supply crunch supports rally","s":"S&P Global","d":"2026-09-03","u":"https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/090326-european-diesel-margins-surge-as-us-supply-crunch-supports-rally"}],
-"Upstream & exploration":[
- {"t":"Global E&P roundup: FIDs, discoveries and new frontiers (Dec 2026)","s":"JPT / SPE","d":"2026-12","u":"https://jpt.spe.org/global-exploration-and-production-roundup-fids-discoveries-and-new-frontiers-december-2026"},
- {"t":"Equinor discovers up to 44 MMboe at Rav Beta in the North Sea","s":"World Oil","d":"2026-12-02","u":"https://worldoil.com/news/2026/12/2/equinor-discovers-up-to-44-mmboe-at-rav-beta-in-north-sea/"},
- {"t":"High-impact wells 2026: Africa drives global drilling","s":"Rystad Energy","d":"2026","u":"https://www.rystadenergy.com/news/high-impact-oil-gas-wells-2026-upstream-exploration"}],
-"India energy":[
- {"t":"Indian oil firms absorb ~₹30,000 crore losses amid stable fuel rates","s":"India.com","d":"2026","u":"https://www.india.com/business/indian-oil-firms-incur-rs-30000-crore-losses-amid-stable-fuel-rates-indian-oil-corporation-ltd-bharat-petroleum-bpcl-hpcl-petrol-diesel-lpg-aviation-turbine-fuel-8407055/"},
- {"t":"OMCs to pay discounted rates to refiners amid fuel price freeze","s":"Deccan Herald","d":"2026","u":"https://www.deccanherald.com/business/india-omcs-to-pay-discounted-rates-to-refiners-amid-fuel-price-freeze-3956866"},
- {"t":"Fuelling growth: key developments in the oil and gas sector","s":"Indian Infrastructure","d":"2026-09-11","u":"https://indianinfrastructure.com/2026/09/11/fuelling-growth-key-developments-in-the-oil-and-gas-sector/"},
- {"t":"OPEC+ keeps oil production policy unchanged, defers 2027 targets to June","s":"News On AIR","d":"2026-11-30","u":"https://newsonair.gov.in/opec-keeps-oil-production-policy-unchanged-defers-decision-on-2027-targets-to-june/"}],
-"Power & renewables":[
- {"t":"India Renewable Energy Market Report 2026: executive summary","s":"IEA","d":"2026","u":"https://www.iea.org/reports/india-renewable-energy-market-report-2026/executive-summary"},
- {"t":"India hits 288 GW renewables capacity, 56% solar","s":"PV Tech","d":"2026","u":"https://www.pv-tech.org/india-hits-288gw-renewables-capacity-with-56-solar/"},
- {"t":"India expected to install ~42.5 GW of new solar in 2026","s":"pv magazine","d":"2026-02-27","u":"https://www.pv-magazine.com/2026/02/27/india-expected-to-install-about-42-5-gw-of-new-solar-capacity-in-2026/"}],
-"Base oils & lubricants":[
- {"t":"Weekly Asia Base Oil Price Report (latest public)","s":"Lubes'n'Greases","d":"2026-09-28","u":"https://www.lubesngreases.com/bor-asia/weekly-asia-base-oil-price-report-122/"},
- {"t":"Base Oils Under Pressure: Hormuz, war and global disruption","s":"Lubes'n'Greases","d":"2026","u":"https://www.lubesngreases.com/magazine/32_8/base-oils-under-pressure-hormuz-war-and-global-disruption/"},
- {"t":"bp completes Castrol transaction (65% to Stonepeak)","s":"bp","d":"2026-11-02","u":"https://www.bp.com/press-and-publications/press-releases/bp-completes-castrol-transaction"},
- {"t":"Shell launches four synthetic lubricants for Indian auto aftermarket","s":"Autocar Pro","d":"2026-11-26","u":"https://www.autocarpro.in/news/shell-launches-four-synthetic-lubricants-for-indian-auto-aftermarket-136182?amp=1"},
- {"t":"Gulf Oil Q2 net profit grows 34% to ₹117 crore on volume expansion","s":"Autocar Pro","d":"2026","u":"https://www.autocarpro.in/news/gulf-oil-q2-net-profit-grows-34-percent-to-rs-117-crore-on-volume-expansion-135545"},
- {"t":"Why lubricant prices haven't fallen","s":"ILMA","d":"2026-06","u":"https://ilma.org/wp-content/uploads/2026/06/ILMA-Why-Lubricant-Prices-Havent-Fallen.pdf"}]
-}}
+{
+ "updated": "2026-12-21",
+ "sections": {
+  "Crude & OPEC": [
+   {
+    "t": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns",
+    "s": "Reuters",
+    "d": "2026-12-17",
+    "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5"
+   },
+   {
+    "t": "On-going attacks resurrect the risk premium in oil prices",
+    "s": "Oil & Gas Journal",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMWwyV0RjYXNaVVJpT2F3REs2T0NGM0FoQlhLLVR3Q3JpeExtX2piRVNDaTJTWk1ENGdJODdKY2ZxMUJZUE9VY1NaN2tnb0EyOGZKTXYtRmFxcWFGd2NGNWhDMmQ0V0dXTEtXTlZZNUduZjFZNXp2VkRCVVhBR1hndW54YmhxTmxRTFh6MVQ1QzlQdjUtY0xkLTU2TnQya3JIOUlxUU9uM19wU1F2V0ROczRTNlJxRU4yWkZXLU94Zm9CUDJ2VGpJRA?oc=5"
+   },
+   {
+    "t": "Why Oil Prices Could Remain Stubbornly High in 2027",
+    "s": "Crude Oil Prices Today | OilPrice.com",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU0JLM2N6NHFNVFA1Yk1DUVpJSkFacV9heW45QVhheGoyOVViOEZHUHZHbm5mV1pVVHE1cU9heUFsc2JWZ0d0X2NmU0tRenREZVdFdnFWYkRad1Q0cHl2SGdpQ3gyZklibDB3NEdVWlBlSEpJZ2dDUW9SeWk5MXVtYzR4NEhjQ0RPQmhiTG15S2dkMHlFX2lfWXYxT1h3dlBYRm5ybk43TUFGUjTSAbABQVVfeXFMT2JqYVMzUVNDZGNKei1rSmt6WG1lNHNoZUhrbE01MTBnRVlJVUh1aDZtWWx6RHlLb2NPeVlXbUVnUUktclJPSmFmazhUWTBaWTZoRGhrcGtpdmF5SXlwU3luRUxuRld6cWg3MXBuNDA4QkpNWjRTN3kzWTJTcTFsazIxX0dTTC0tQVBJMmtaeDJEamxJbEdja1VxYmVzLWVyMF8ydUNjY1hORGc1b0FPLUg?oc=5"
+   },
+   {
+    "t": "Iran’s oil exports to continue via alternative routes despite sanctions, says Pezeshkian",
+    "s": "ANI News",
+    "d": "2026-12-20",
+    "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTmtNY3c4ZTgtT2VNMklWS3pPTzRMNXNhem9FTHpIYWpxNGNNMGh2SzM0MGZIV2JaQzFvdC16X2ROMVRSWjB1NEpCZUVmX2lsVEEybXdkV1dGNkluc0F4b3NPbEFkUXVpMXk1M0xNQ3ZJdldPOHR3RGhJeVVsWW5kekVTLWdOUHM2MzJvVEVMVWtLODBhRWI5d2xSbXc1X2twa3lfU0syT0dXRXJkU3BJeC1ySWxmVG9iMU9IV0I3Yk91dEpXUi1kN1A4a2hjQlVZQjQ2TFRoSHVxZlVER1hfdGlPbUZSZw?oc=5"
+   },
+   {
+    "t": "Markets Next Week: Will Dalal Street get a late Santa Claus rally? Crude oil, Nifty's 26,000 hurdle in focus",
+    "s": "Business Today",
+    "d": "2026-12-20",
+    "u": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQamM0Q1ZVclEtQWFQRHVqQl8xX213VUJPLWVGMHc1ckU0cE5ZY2ZPX1pvRGg0WUxPVGxUZjZaQmtWdi10OVhraUZua0RCZFhQNG1vMzJhXzdEYVpGTXZOOG14dXpJalhkenZOQmxxZW9qekFTczFTa0htUjgyd0JtdlBIMTZreERYUU9nMFIwV2hZcVAxcl9vWXF4UXA3aE1IbmxmUlViZVJYZmU1SmxJWTRRVVhuSzBxVnVEbFowTnBjYVVHQjc0ekhTOHNHTGt1OGluTEZ0YnRKUnN5U3pIclhRTjBXb21nMEVCNkJVODRudVFuRDJId1E2SkdYUW5J0gGGAkFVX3lxTFBia1lFekFMNVFTWmVuQU8wRzk3WUU3dmVoN05sc3dtdnBSdExvT1BkZnZrSnZKMk5LOTMtbnd3OE40QklEUllHOS1YbDN5TUlUbzBudXBqM2FjbEUyeDFzaXk4aDZUNlV1NjR4YVdUWVB0T0hIZ2JjUW55VElZMmhydERtMlhQRTRvODZ4NWgxNjJsMkdKYkVLNFh3enJpbEx0RU9DdVBPUlZvR3FCSGNoRVZrNERTTVQ2eHNYbmVmTmtpdlVNOFp4c1pUcnUzaEk1Zzh5ckJlYzlUOUhHbHNlc2xxTWhqN3prbHNSLWsxbkwyU3J6RVFScmtJYXpqZ1JzeEducXc?oc=5"
+   }
+  ],
+  "Gas & LNG": [
+   {
+    "t": "ExxonMobil takes final investment decision on Papua LNG",
+    "s": "Oil & Gas Journal",
+    "d": "2026-12-17",
+    "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTU1aMFh2YXowM2x2YWZwNnRrRUxTeHZtdzE0VjlSSGVpWVdHem1RRTRVRmhpN3JVd2stSXBxaVMzcWxqNXFNUGF6RmlwMWFQa256OUhHVmtPcXNvazdvbWozaGNKUC1SXzZPU3Q2Wi03ZEk1N2xOQnBadzBKVTJ1aEtOWTNYR2hOb3JVc1RZT0hKbGNJMDNBMG12Rm1WMVU3TkhLeXdWUWxJSzF4OWw2X05sZw?oc=5"
+   },
+   {
+    "t": "Natural Gas Prices Struggle for Momentum as Demand Fails to Impress",
+    "s": "Natural Gas Intelligence",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUEZWQzZETndzdTdaZU1pTnMwMVpHWVpJRlNxZ1JfRlBSa2xkYkJUOERKenlCV3l5VGZVeXFsMHNxSDQtbUtEMklDclFodUdHTXBrbmJ3QWlZMDg4TTNmU254MVZsekVPemdLeC1aUW5EZEhOZlFRMF9uU29fdTJHY1hzYW1OOWswbjJQX0p4MmJtWFl5N1RSVGhWSFBtZVZyZXo0?oc=5"
+   },
+   {
+    "t": "US Natural Gas Dips on Warm Outlooks Nationwide, Storage Surplus",
+    "s": "Bloomberg.com",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZFZaeHBiNXBaQXg4Qnh0OVZURDFwX1RhVk8xV0VYTmNLX1NMNlZacVNpN3lHVUtyYW1JS19ob01aSDJleWx2ZlMzWGJZZ1gzSmxyWm0xX0JkR0kyUTd3R0lFeVZYXy1KbmtkcUI3eVczQ193ZGNsVFZ0Z1I5SG5ZOHNxUUpuZTRJVW9QVTJJcll0QnB1bE01Y3BNRV9GTnEwbDhOcDI4RUVxYmc0d2JhRkNXSDE?oc=5"
+   },
+   {
+    "t": "Europe's natural gas paradox: Low prices despite the 'emptying' of storage facilities",
+    "s": "Ink.com",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOGRocWxsMEs2QUNSaWxCdGJZb1F4aDYwaFVyRmdlTl9idHlXVnBuZE1EZUptU3Z0LXJLeEs5cFUtMmlWMG94dlpobmZxdDBrTXJmTzI2R2dnc0JRSENldWdSTDVWNnVOWTJzU09Yc2JYNFdScUpBM3ZGTTREMU0zcTlNa3RleTUxOXhZN2x3MVNyMERzbkZqUENjQnNVbEFiU215RkxrME9KTXJfU0E?oc=5"
+   },
+   {
+    "t": "India open to increasing US LNG imports if prices competitive: Hardeep Puri",
+    "s": "ET EnergyWorld",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbE81aU5yZXZOR01sUFR4YVloSjRUZEhHVWFQcXJ6LWt6Q0VGcFZQcUQ2WXRIQlYtaEpzZ29QRUFGTFZmM25hdlVQd3d5MG9VblZfMENTVjN0VExpY0V2LWt1SDFEMmFKWVBodDlSOVJDTG5NeGRLZkpxYXc2NFE2Q0w5TE4td2JxNWFxVkVyM1NDdU1DYUdmM1oxcHhWc0x1cFhBMUR6ZFZWT2ZzdUswSXM2ZzR5Qjlld1Q4ZzYybEMwRHhyOTdNUnpfRlFPUTdtQ0tqUTliOVl1N3RWM1HSAeMBQVVfeXFMUGVCOWR0UTB5VWs4Um1yUDV5OEVOa19CMHRHVUlIdTEwWUZ1M2sxMU5MMEFCNFpBM3gtWjA3a2tXbGl6QnF6LUVZNGFLakhOUms1V3BJRHZrUVhDOHZBUG45QV91bmhzLXRqRkJuU041eXFYZVFmVWlSV05IeDZCN0lvNlY4MHdqUGJBbFZkYUt3cGNVQzI0TDdUQVNfOUcxVnM5ajZyMXpXbU9UdXpTV2RSb3haQ0dIOXd2eGM2X0pBUG5JUDU5UTNkWWVma1F2SjAtU2M4MWNfaTFxZ2VzeUpMVUU?oc=5"
+   }
+  ],
+  "Refining & products": [
+   {
+    "t": "Ukraine Says It Struck Ilsky Refinery in Southern Russia",
+    "s": "Livemint",
+    "d": "2026-12-20",
+    "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbWo1ME5EWFhweGpvNW5zdVRfaHJ6bXgyQWhXNWY3dGREWTdCMUxKdzVyWk1ta0lxa3VtTW1PU3Bnem5JdkE5Z3BKcEJPQnN4NUxlb2lSM2NGeUNENU5oZFdDNjl3c1NLRE5ob01FOXlZbVgtUWFQYm1qVTJobUs5REtFRVdaZ0hXTUstZFRQOTZzMEpLTWVoVUdBTkU4WFFxb2ZrdnR3UHpGZ0w2bzdzTzZB0gG3AUFVX3lxTE1ReDJXVmVIZFQwbG5nOG1HTVRPQ1dQZHRpbkJMaHVXZWdyOUZJOVdsb29hck1lVHlfMl9DWWFDUkQ1UzR2OW5KQ3V2SUtNODNqWEx5QmhReEVqNFFDNzZiZTliZGNfck81M2pqdjRycE5xdTA3TEtoNE15czhUYjJUSDhNVVF0WXJ2LUVmS29fcmE4UjdKb3B6aWE1MWRTTzM0MHd6M1UzS0pHMXR4cEg5Skh2NEVjaw?oc=5"
+   },
+   {
+    "t": "Trump stands by Russia diesel plan despite backlash: 'I made the right choice'",
+    "s": "ABC News - Breaking News, Latest News and Videos",
+    "d": "2026-12-20",
+    "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYmE1LVdxU3NHOFhXZF9JMlRkZTNzS2Q5d2lJNFF6SHdkQVhlc0xXZXh0RmJIV3FNelY2bkNqRnQ3RVAyMXg0UWtsa0hPZDRoV3l1V1JGZHNGZ1BqeHpyeS1DWl8yUzhnQm4yeU10alU4eGFjNXFfQmFvbXdXb2ZQYm92QUJ1cWVpVEtxRDg2VEtaaE9Hb050NndpaWRsdUxvQmlr0gGoAUFVX3lxTFBydm1zNjZicG9hd2dqaTg1dXV6TDVzUUVncHRCUWh6aXluTnQtS1U2cTJlWGxNZFZRc3pzMng5X1R2czg3eEc3SkU1X2ZXWkZLTjFPUHdmYkI5VmpEWmw3MFN4Vkp1Vm9ha2FrcnVza2p1THlYam9OdUtjOTdVZ044MkQ5OW12X3FScG5RVVpTaVBEVWFfTk9mVlpFUERQT1pvNHlUSEU2Vw?oc=5"
+   },
+   {
+    "t": "BPCL board clears ₹1.27 trillion greenfield refinery in Andhra Pradesh",
+    "s": "ET Chemicals",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQVRabGgyV1hiVzk3REdDOURHMzhBaDY1NTBxYjlHME51SEpOUTVPWmNUMGhaV1ZCQW5hMlZSTVhTcHlvSjdvMHF4WVRrVC1SaExxUzY0SDlqa0ZncW9rNjgzQ09TeTJITVpXSFJzR2RneFNsRE5HTTJ2dmpRc25hUGhnME0tXy1LNDVBbVctU3MyaFd2YmlhNEFfN1V0VnlfSXNNdGthd0UyOFZVT2JYQnVOWVZtTy1vUHFXamFHd205SWJUTkxSRXdDcTZqVUt0OUdaNnpldFpuMkVvNDhlc0E0UlRVUdIB6wFBVV95cUxOTEN4TlVjdUpYVjZlZ0pISVc5UFY4bXpyU1Y2WXdneHJ0ZUQzWHpmWXpLR2hUZ2dROS0tclBITC1LNm1pbl9hWFc5SG9Nc09fOFRYTllDc3JGa19nMkQwVWxJTlBqbWJjWlJjZHQ4WjJPVXBOTnNhLUE1X2pFMUpGNjM3SXBGZlNJSXl6SlR4YUUxWE5Ub0x4Nzc0V1I4WXdwaURIQXpsU2Z2bWZYbDUwalpOZF80b09Kay03UkZIeld5UzA3QzladHl6dmEtcFNfbmpTNUhCZjVTZ1VjNUpjaVpSMElicmgxQ29n?oc=5"
+   },
+   {
+    "t": "Can Elevated Refining And Base-Oil Margins Last Into 2027?",
+    "s": "Forbes Middle East",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSUFPSmdTX1ZKWmRyVFFjSkp1a1NmdTJZbjZETzRoYVNwSmdGbXk5ZHY4eVl4VlZVNzNaS2JaQmMzQXR3SmxPM2l3MlJwMm5ENWZFc3dGRHp2dEV1am10aElhOEk3QUhoYXhDOW5jZDV5cXZnYmZnbWdiYmM4TVdZN3JfekFFRUEyQlA4LUlYYkhTcEQ5Y01nUG1GYjRrMlJnOHIzUldTaFVEai1OaEVmRXlqUzR0RWhaUGZSVWxGaFB6eFk?oc=5"
+   }
+  ],
+  "Upstream & exploration": [
+   {
+    "t": "Equinor confirms concept for Norway’s largest undeveloped oil find",
+    "s": "Upstream Online",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV0laRHhEcTN5SGJkSG1Rc1k5MTdDanQwX1pwcUVVLVZSclpVdDdSTTBsRG5UVlNSckZPc1V3cmtFYTRNTC1pWHVCSTJOTGFfUTltMFJUd1cxV3VJaGVkbWNyXzlzNnZKVGVIOTJEbzMzR3pzQkdKUXBjU2xISVpMR1pqb2lhZ2pxMUQtMTdxN1pkOFM0SXVhc2pHbTRsb2FIdWJ1V1d2Rjh1NVNkZU94Skk4TzZLZE5UV2ZIVmR1c09oQm95R0E?oc=5"
+   },
+   {
+    "t": "Uruguay court orders halt to offshore oil exploration",
+    "s": "Brazil Energy Insight",
+    "d": "2026-12-17",
+    "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZHRVNS15ZWRKdEF5UjJfODRXXzc4SUh0MDNyelpiUmZ2X1JEVkF3aWxZVUlfNG1QQTVCLXpTWVVXdnRiOFIxZXctMGZyZFdHajNnMF9HTkdTSVhPSUVVa0QxNWZvQ05ISTk0elU4WHlzX1dZQnRqMWE2enVFLVg3TGtDeHpkMERKajVGRktyc1JYWGUzZWNPNHV2aDNrUQ?oc=5"
+   },
+   {
+    "t": "Valeura sanctions Bussabong gas development with first gas by 2028",
+    "s": "scanx.trade",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRmxTaU9HZ1RzN21JZjZBV2pFQ3RWWHEwMVo4Zmh6VzJsRW1qSFJxWHNtbU9heWNtdTZ0WHhLdWhFdHVacFV1Sm91RHdGbS14VlFhUEt5S2o2dlF5ei1EU2NjVzRYZ3M5UVhsNmJXRG93SDBWZzdMWW1NYl9lLWZRN3d5TGJTN3lXMU1YOHc2eG42c1hkMWpLVjlxZl9vdDF4emhZNjRzdThiYi1abjdyVzQ5YkRuQQ?oc=5"
+   },
+   {
+    "t": "PTTEP prepares to develop five more greenfield projects in Malaysia, building on exploration success to strengthen long-term growth",
+    "s": "euro petrole",
+    "d": "2026-12-17",
+    "u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcEdNUnFoZUZwdnduY0ZaN0txbEVnamR1TGFmSXRWMmNwZ2NXZ3JVSlR6Sml3clR5b19wR2FKOEhqQ0oyc0pTMkY0TDlXeldNRE9yZEtFS3drQk5ZU1V4WngxZkFnaHJXQjVIR2E1SXJidEJ1SUlfVTVDMEVIV3U3MEVSeDVHdmpWSzlJcjZqT1ZWWTE1Skw2a3ppR201ak0xSVZwd2dDNURaSDVqS0Z4NHpqNlYzRUF0U2tXZHlZVWswc21FSXI0WnI0VzZPVk91TkhFSFVZcmF1el9Ga2tOaGtEX19qbUJocUhwV0wyVi1hdndkV084WFU3dWJVQQ?oc=5"
+   },
+   {
+    "t": "NUPRC Offers 40 Oil And Gas Blocks, Cautions Bidders On Drilling Obligations",
+    "s": "Majorwaves Energy Report",
+    "d": "2026-12-20",
+    "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS1Axa1VwTXZzZlRvTXdqXzhYcDIxYnZMNGNQTm15SHpQVjdEbmZpLWktejFkWEU0X1RPVFFscXI5YXFiMWNvMmllRkZlUkowZHZWVloyUl9nUXVOQV9MS0tvbU9uOEprYjZHaUFIclF4emNjTHNzWUVBZEE2aEJRQ255QXFWYkZ5SS1IOTFUenc4d2Z5NFJVd3RlWF9aYjktM05TWXNrT3JTaThpUnhsdkhnaHNPdw?oc=5"
+   }
+  ],
+  "India energy": [
+   {
+    "t": "ONGC’s overseas arm sets up energy business unit in U.S.",
+    "s": "The Hindu",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNc0hVcVRpTGJ6bm84Ni10RWV2UnFYZWUtTWI3dE9nUVNUb29uSzFxa1hDTkJ2MzA4N0lkYU1ROXRkQW9pcldmTWJ0Z21xTHVqOXpFNEJabGcwb1dsWHgwSEZSVmdFSEIzbGhtZzBOb0pZMkZrd0QyUjNuLVNiR1FtRkhMQmM4Q3BEZ0t0ZEZZWWNHN0lKVEYzNTFTZFdVU0VQdG9TbW9TQjBfR2PSAbIBQVVfeXFMTnVaRzI1TjlEMHRoT3dmZEpyamI2dUo0QzhTRG9fWVNtQVlBVi1PZzBWMUt0Y3BTaHBLaHc0OV9pdHR4Q3d1WXpGcnFvYmtScGZfVmdmUjNYQTJwejcwYjhZTElZTFMyMGJOaDZTS19aV2tTNThaOGtrYjNWbU5zNFlQMFJSeUQ1ZTJnUnJ3OG9VX1NFYU1tbk44SFZNVE5jSW1acjZtWUFSMEIwWDViT1RuZw?oc=5"
+   },
+   {
+    "t": "ONGC Videsh, Reliance & Repsol join forces to ramp up Venezuela oil output to 210,000 bpd",
+    "s": "Indian Chemical News",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQc24wd3pzTWtqcVQzMVB5TWl2QlYweW9XRTQxM2N3eGxGbGlaSjhpWXJXcTJxQV9RZE5qTTRITWpZOXNLeHZFVXowRnRoTHY4OUx0ZmkwaVBnUmVOXzVhSVhPX0VVS3JvZmotMjkwbzRKSU5KVU5CN2ZzX2o2dDJhOWpnMFYxak5HWjdVV08tWlRLNDJCU3RnTmdtRDk2cnlJUFJMdE01VE5VWkhQRl81dWhJRlJJeFJTQi1scmRId0FqY2lFN3BORHNBaXB4QdIB1AFBVV95cUxNYmd0QXp3R3JXSnNId2hlYUR5T1B4TmVZUExoalhnSkRBX3IzdktTczlGcGE2U2tEbDU4UExDMVpxcG10SzhFNVdUNk1CbnlzS2tuWUZoanBsWEJjbVAtSFZSd1JmY25kbDRuWHJmbmw1TDdyUkFvSkpkTURFNUQtcGNxZ2JRSjVobzZyY0tfZ2IzbHNQTExvWWRNQmVueGYtS0Z3dHRKNXAtSWVpS292eTBINzYzWG1OSWhCcTJndFlCZndDQUF3dmVldWxZajBZMDdIbQ?oc=5"
+   },
+   {
+    "t": "BPCL receives five Tamil Nadu tax notices proposing Rs 3,306 crore penalty over fuel sales",
+    "s": "The Economic Times",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOcDRGTElHU09acS1Xd0IxYVR5LUJCTG1iMkxxRm54bEFfMTFTZ1NvN3pEZkQtNE5uSFV5UjAxVVh1c2pNTUdoaTg4LW5tbUk2bGRkY242bnA1TEpOVjJnZlhaNXkteUlTMS1EdGFiWnhaRFZZMDJBWkRCbTBOakVtT2Z4QUtRLTNhdERoWFUzRGQ0UUhrY0ZXY2FyWmRpZTRubk9OSW05dzYyMUFZWUF6TTZBSmphTWhlS2pvNzAxeC0zVmVGRnpPYm1mVHNnRmtya1pfNXNjSDJCbmNkMUxKNEQ4TUZCaEtwOTl1YUFKYWoxTllJRmY4Q0x0a9IBgAJBVV95cUxQSVNvdkFDUnB0YlpMR3dyT0pxZHNOUENSVXhUbGdJZEpmamdidW5MUVcwblpQTkd3eHhuSmFjUmIyZl9MSENvMXQtcmpJcGJqWXdJM0RSMnlSZngwQWZESXQxSjVFMGlsZTZZeXBuRXB6ZXNVRE9jQjd2V3NvcDR0T3VJLU1ZNC0tTXJIbi1UdHFJMGx5XzBMV3hTdi16MFVnQlItWUthLVQ3NHVzNGhaNDl2bVFyM1RfM282LWJyOUdiVUxJQ3NfSGlDNmpoS1Y2Q1YzS0xZWUE5azEwakRnbUx3aHNNMjM1dVRBZFBMcndONkhmTm9adTQybmdDZnds?oc=5"
+   },
+   {
+    "t": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm",
+    "s": "BW Businessworld",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUDNsNDhNZm15emZ5RWE3bGMzbldTdUNjRDZEdG5COVI0dzI4QXV4MXdKZVVBb2RWS1l0eU1ROWRtLVp5ZXF1RHBxdm4xaTNOSnJwWXZfeEN4VjktOUN6SjlZVWdxOGozNjlrNk1lSEIwTXJUTkppejExNUFJQzZIb2p0VEkyd080YVktU2V3LW56TVdrRUlHQkxtMmxtZ1NhQmNNN0NLYUZueTQ?oc=5"
+   }
+  ],
+  "Power & renewables": [
+   {
+    "t": "Data centres to remain ‘secondary driver’ of India’s power demand growth: Ray Tay, Executive Director,..",
+    "s": "ET EnergyWorld",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNa0JLWVdYaWpQTHkzUUxNN0l2NnVkNVZxaWlWbHVMeXZZMi1LUVNlTjRMUzNSQk5ONWpia0lxN2ozUGI1YVdzTzRmXzNfWUVRX2wxWlc0VGpnTlFBVW1pYkZtelYwYzk5YU9jOVhpdFhnTDIzeVFweHRYckRnc0thZ0RhWUp1OXhuQTJpX2w4V21fcmphN1hYLWUwMzMzUEgtcUttVWpQOEoySFpwOUF4VG1qdGZOYlZMRXpYdVRiVHNDNVJ1MmZTSTRlZkdPUlVrbFpyQ3RyZ3lxdE5EMkxGRnNxU2t5RnVTQTk1NGh5UHhqSjZxRTlmVGplSjHSAYICQVVfeXFMTlRGajlQd1MxVVRiOTREV3QzbVVTT3hBblUzaEsxWnJpRlVoc2hZdlFWMVhfY0NDSTJNcE9XdlFBVXU1clZpckROM3JFR1k4U0RZSlhQZnFER1JKSnF5dkxoX0wyRmdDMExqcS1Ba2s2Q1M2ZXJ1elBlbkQwdzU2aVlaanJRRGp2a2pzNWszcDdiRTh5aFFFOFN2ZzNKUS1ILVhlUWZtcmlVMU1ERjhXYmRTMWdpRjktV2F6azVmMlRYdlhQV29KMmRvWXg1aF9WaENGV0JONzZXZU5hcUhLNE43bk1JSE41NklYZkNIVFpaeDlOUzVTVWswaGdsN3lBb01n?oc=5"
+   },
+   {
+    "t": "India mandates domestic solar cells for more projects, curbing reliance on Chinese imports",
+    "s": "ANI News",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTjFMQ2t1S05CeHhYQk90cl9zSTlrTGxqekc5Q3ZtRXZHeHNlbUZhZ1gxaU9UbWlwaS1oM09MWTQ0SkRvc0hpbWF2dmROa1cyV3ZBaWE5MEtVbzV3ZXpaemtzX3B1eFkyQjgyYm82YkNGd3lJaHR5d3pJVUp3TVM1ZnI4b3pBNUFIZlV4NDdKYU5BOWJHYlhDR290T2xpVC1zRGItS3I4WWtPN09TcTJQUUY3WXVHRlBXekh1QUZMOW9EUWhkdkRUNVl3WEJrUEUySUlXNjBzdzk?oc=5"
+   },
+   {
+    "t": "Solar stocks: Why India’s solar factory boom could spell trouble for Premier Energies, Emmvee",
+    "s": "CNBC TV18",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZzZMVE9yZWd3cFNBd1g3ZjFlYUFqbjk5bWYySlVXQTVySnU1NjM2d19lTFBUTG1SZ0hPWklZZlpycEdSUG9hWUhPcE84RkVlaUtvb0o5MDVYc3ZhYVdDTjZZLXpETUdSd0x1ZlVqd0RtN01EM0x1a1NwQXRIT0xTd0FPaGRZclFWcUZ2UDNfVHYxXzQxNHdOSzF3VDhQNWpJTHhpZWMtM19lVkE0SHBJVzJmVnlabVVHd3RRRWtzTHpkakEwOXfSAcsBQVVfeXFMTXowNFVSY2FYVWQySXY0RDhrM3VVQWI1OHNEY2ZtMnIwaGFycFNfRWRzUGcxZGdLbkh3Q1JBNEtjMklOenVjWi16ckwtbVJRRkVmbVhUaTVvWVFUOEl6MktmTXRqNVFmOVVJRmpuc0JSV3M5MzZjNTNTRy1lc0NwdVBRX0hWRjdFOERzU3A5R3BmbWlpRk9tUnpYS1h5LU45ZWdUaDduSlNGd0p2R1ozSnNpcUxDQ0dINGpHMGJIREpKZ2pSOXE2TDdrdXM?oc=5"
+   },
+   {
+    "t": "Celloraa Energy plans $325 million solar manufacturing investment in India",
+    "s": "pv magazine Global",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWnV4aHZwZEJ5YzJMVGFpVlBZQU9OVUtTWS1seldId0pLSzRVa1k4R1Rrdll1QUFlSjRfZ0NpRFVqYWJXOEswM2xObEtDMWhncUZ0dGljYzdZbXg2Q1BIMDltLUlmdm54WUg4UUFDSDdoc2kyTHBlbFhLRUJRRWY0dkFQQ0NaZDVaR1ZWTFo5bFpTRy1iQmh3c1cyVmotQ3ZmVTQ2TkxuZTR0aXU4Q3ZmeTV3?oc=5"
+   },
+   {
+    "t": "India’s Energy Transition Requires Stronger Thermal Flexibility And Domestic Manufacturing",
+    "s": "KNN India",
+    "d": "2026-12-19",
+    "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNaFViOUdpQklvakxaa0F1Z3plWkkxSl9taEhXc2dHWG5TLWNVQ1gwcEFzSkpMZEUtT1Z0cndSSE00NmpELW1meVBtVGs2V25zZkxpNUxmSUZyODF2X1dVWkl5MlpNV1JZdG91MC14Zm5Wb1lhX21IU1NnVEFhNXhxZmt5ak1xZGJncEwtRVFRX1gyZ0FDUU4yRDd6TjIyNDQ5aUp2ZnZJV1c4ZkN3a0pGSHV1ZWZ3Q0FENjZ0Y29fbEhJVTRYQ3FMVFlZT1ZsUjJHTUVz?oc=5"
+   }
+  ],
+  "Base oils & lubricants": [
+   {
+    "t": "Base Oil Producer Prices Ease as Lubricant Prices Continue to Climb",
+    "s": "JobbersWorld",
+    "d": "2026-12-15",
+    "u": "https://jobbersworld.com/2026/12/15/base-oil-producer-prices-ease-as-lubricant-prices-continue-to-climb/"
+   },
+   {
+    "t": "U.S. Base Oil Exports Fall Nearly 30% in September",
+    "s": "Lubes'N'Greases",
+    "d": "2026-12-16",
+    "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaTcxNl8wN1MyR1Y4VG1YMjlrNGhlSlZUNHlBUWkyYV9SUnFzTDZnVmlKSXNrVmd2WjRhcTctbVlvQU9JT3BZdzBKRzNaWldVeXZnOThRQ2lwRjA2MW01cGlDbllpQ0szcE9tcWdDQVlwN1BOaFk5MndFYmhWYW5UX2RUY01CNjlrRjdpTlVTMDBlOFRMSDZNYTdRbmJkd3dOc2UwV2hIZTY?oc=5"
+   },
+   {
+    "t": "Qatar Expects Pearl to Restart Within Weeks",
+    "s": "Lubes'N'Greases",
+    "d": "2026-12-16",
+    "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQM01hOHY1VWltUXR4OEdsRGJ1ck1iRmxHMzE2b043Uk10NmlhR21NaEZ6dlJ0NXlXeWt4eEk3VDdmWUR4S0V4ZWp1UDEwMlFBMjdtZzFZWmc2Y3F1cEFpNXNDQTRNaDZ0NS1kQ0U2c1hKaE1mZUp2TnBvNDBUZy1rOXIxTHBXb2tWZl9veDNMSXdyU1pQSjg0M0d6M3BOWExKOHc?oc=5"
+   },
+   {
+    "t": "HF Sinclair signs base oil supply deals with SK Enmove, Chevron",
+    "s": "scanx.trade",
+    "d": "2026-12-17",
+    "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPYm43YjBEbnJpV3AzUk5VYWN3OENTdzlMOXg2R1M0T3lBMU41cG9pNEEyTlBNMkhOUi1vSzlmMVFFbVBVWnBRM3dpcThCLVNLTWI0N09BYmdnb09hUWRVaUFFUnRVTHh1X0g1OXhWTVdNMUtGc21Wc0h6alphTW9EWmhodVB0V3ZZTEFONmktZGgyTzA3dWRQcEl4MFoweHNiRWM0MUhMQzhMTjZycC05aHF0YUF2eFhoZHpZV2pJb2RLNThWR0kwbGpLZG5wZw?oc=5"
+   },
+   {
+    "t": "Yasho Industries wins Rs 150 crore work order from global multinational for lubricant additive",
+    "s": "scanx.trade",
+    "d": "2026-12-18",
+    "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPeW1UMl9XeXVfVVlGbHZ4c2VIRnN5RVE1Sm14MVo1T3lFeGVwSFV3VmFWTkRrMnQzaGVIZmRFYktqMkwyZDlpbzRDZncxU05JZVBCSGc2b3M3OFpFbHFkNExMRnBUYXJhdFg5b1ZucTJ2LWNBT3dnUWJCdF8taUFMSXZfdVlPQkpfemc3N2NZcjhxdDFfS19aaXM2Vk1qbjFjSEg5U2pfOWhFTnRyU1hBbEhSSS1mLVk0bl9Td01fT2M?oc=5"
+   },
+   {
+    "t": "The SUV boom and premiumisation: how lubricant engineering is re-aligning to high-performance needs (opinion)",
+    "s": "Autocar Professional",
+    "d": "2026-12-13",
+    "u": "https://www.autocarpro.in/opinion-column/the-suv-boom-premiumisation-how-lubricant-engineering-is-re-aligning-to-high-performance-needs-136550"
+   }
+  ]
+ }
+}

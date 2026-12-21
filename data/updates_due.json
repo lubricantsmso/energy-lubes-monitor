@@ -1,17 +1,4 @@
 {
- "checked": "2026-12-20",
- "due": [
-  {
-   "key": "news",
-   "what": "Curated energy reading list",
-   "why": "last curated 2026-12-10",
-   "how": "Refresh data/news.json: 5–6 best articles per section from the last 7 days (title, outlet, date, URL); set 'updated'."
-  },
-  {
-   "key": "lube",
-   "what": "Lube market: curated stories, playbook moves, analyst notes",
-   "why": "last updated 2026-12-11",
-   "how": "Review the last 7 days of lube news (the page's Companies / Strategy & share / Trade press feeds are a good start). Add 3–6 dated articles to data/lube_market.json 'articles', update affected 'move' texts, review the two 'themes'. Mark single-source or undated claims with ⚠️. Set 'updated'."
-  }
- ]
+ "checked": "2026-12-21",
+ "due": []
 }
