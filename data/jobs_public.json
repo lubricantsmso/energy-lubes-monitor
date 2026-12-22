@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 184,
+ "scanned": 186,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -19,6 +19,15 @@
    "ctry": "India",
    "d": "2026-11-22",
    "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5022174101",
+   "score": 8
+  },
+  {
+   "t": "Product Owner Specialty Sales Technology Applications",
+   "co": "Chevron",
+   "loc": "bengaluru",
+   "ctry": "India",
+   "d": "",
+   "u": "https://careers.chevron.com/job/bengaluru/product-owner-specialty-sales-technology-applications/38138/104914466432",
    "score": 8
   },
   {
@@ -31,13 +40,13 @@
    "score": 7
   },
   {
-   "t": "Brand – Communications Specialist  Fuels",
-   "co": "Shell",
-   "loc": "Bangalore – Retail Office",
+   "t": "Application Support Engineer OR Platform Administration Engineer(SQL,ER/Studio & Azure)",
+   "co": "ExxonMobil",
+   "loc": "Bangalore,  KA",
    "ctry": "India",
-   "d": "",
-   "u": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Bangalore---Retail-Office/Brand---Communications-Specialist--Fuels_R213302",
-   "score": 7
+   "d": "2026-12-21",
+   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Application-Support-Engineer-OR-Platform-Administration-Engineer%28SQL%2CERStudio-&-Azure%29-KA-560066/1424065400/",
+   "score": 5
   },
   {
    "t": "Business Development Manager (BDM)",
@@ -94,6 +103,15 @@
    "score": 5
   },
   {
+   "t": "Digital Product Manager, Transportation Management",
+   "co": "Lubrizol",
+   "loc": "Pune,  MH",
+   "ctry": "India",
+   "d": "2026-12-21",
+   "u": "https://jobs.lubrizol.com/job/Pune-Digital-Product-Manager%2C-Transportation-Management-MH-411001/1450839400/",
+   "score": 4
+  },
+  {
    "t": "Regional Quality Assurance - India",
    "co": "Lubrizol",
    "loc": "Mumbai,  MH",
@@ -118,24 +136,6 @@
    "ctry": "India",
    "d": "2026-12-17",
    "u": "https://jobs.lubrizol.com/job/Pune-Digital-Product-Manager%2C-Advanced-Planning-MH-411001/1450839000/",
-   "score": 4
-  },
-  {
-   "t": "Retail Network Development Manager",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Distribution",
-   "ctry": "UAE",
-   "d": "2026-12-16",
-   "u": "https://jobs.adnoc.ae/us/en/job/34078/Retail-Network-Development-Manager",
-   "score": 4
-  },
-  {
-   "t": "Marketing Manager - Middle East & Pakistan",
-   "co": "Castrol",
-   "loc": "Dubai",
-   "ctry": "UAE",
-   "d": "2026-12-15",
-   "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5073094101",
    "score": 4
   },
   {
@@ -172,15 +172,6 @@
    "ctry": "India",
    "d": "2026-12-10",
    "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Sales-Representative-%28Kolkata%29-KA-560066/1457493700/",
-   "score": 4
-  },
-  {
-   "t": "Marketing Strategy Manager",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Drilling",
-   "ctry": "UAE",
-   "d": "2026-12-10",
-   "u": "https://jobs.adnoc.ae/us/en/job/34306/Marketing-Strategy-Manager",
    "score": 4
   },
   {
@@ -243,16 +234,16 @@
    "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZGRHLThEeDlMVGd1VUQxbE5GSmdNMkwtUm9hWkZwWDFoODR3WkRTamd5ekhzaXRralRSV0RYU1Vwdk1BYWtnZ0RoNUw2UFhBUEY5SlFzT0hDT3FfWTBPcjJkRTNZVUVmRXUtY204X3hQR2FCY2puMW5qUldvREFqSDNLcmcyMmdDeFc0cG0tT29UazA1bnlMejZYX2Qxc1Q2aHhz0gGwAUFVX3lxTE5XcDBpWFlRUHk4XzFpUFU0WThnbTRXTmMxbEtrTEx4cm1TUHg5NnBnbzkzazRWTy1iSUdpRzFGSkpsZTM5cFB2QWhTeWkzMGYwRjZvcjMxTXpnVzZDNlpUX3pZdE5XRG43UU1ySGlfVzV0WWFuRVBHWGx0NldpSkxPaURpUExzUEhSRlQ3YXc1VndYMVVXZHVMOFVkSHpBdmlpRklrOERSRFVHck9MbFdl?oc=5"
   },
   {
-   "t": "Government jobs 2026: Over 5,000 Vacancies in BSF, Gujarat Police, SBI, Railways and IOCL; Check eligibility and last dates",
-   "s": "Education Times",
-   "d": "2026-11-23",
-   "u": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNN2FCY0NHLUhuMzRHYzFsUnlvWkNFaHI3cDJhRFpJYmJiNE03MDNUV3YyRHo3LVRab0lUZWZzS1gtekpWRjJ1U3N4X1dFY2JWcjZRUVkzZnU0bnJIa1dFcWdCazRjeHFsOE1YeW5fWDNjQVpiSkl4blhwVWdEb19EdEZXM2pETGdTUEtlMFoxN2o3YVJDWHhOeFpkZFl1SVNFaVI2U0dZb211YUgtOXlfNVc5WDl4MnZRNUdkRDZrRWVQNFFoNVdvaFYtclNQMGxfUk9MZGpWMHMwUFB3XzlrSXFJQ01xUzZLb0xzdWdiVXNGSnlrWGNzT3dYR3hHV1NWMS1wV1h0bTJjT0nSAZACQVVfeXFMTlVqbmxSLXZwMl84SjNqbGdaWmtPb29Pc3RtSWs3N080MDhzTWtSa3dueHNDVjJKaTd1cGJ2QWZQdjZqd18yaC1kY3hSamtoZHBDODkwcU5tcWw4RGpwSlZyNmd3UW01YmpVSGpxVXduYVpxbGpwbkQ5YW9hMlZFNWlfRGNoYVdBNW1UQUVVMGl1Q1BlZFM1OTlUY0kyR05mZlRkdlZLaHJKX1BsX29HTVNxbUJqVkE4Slc2UlRWUVBqQ1IwTkJsVHFMZGZ4UEhKRVJXak1fenFSTU9mSGpCUUZaaU9yMHU5U2R1cUl6RVFtNEozaGtnTFFRLVN1djRCeXJyYW16cnJnb25tYXVoT3Y?oc=5"
-  },
-  {
    "t": "IOCL JE (Fake) Recruitment 2026 Circulated On Social Media, Check Latest Update",
    "s": "Adda247",
    "d": "2026-12-04",
    "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5zU3VmdS1xdHlXV243SjJITTJZcTNYbGNjZENKaURYcTREZFdrRjlUX056bFhoOVR3dmVUeTJtT09mM1BneEVxcGNRV1YtT1hUS0hMWXpicmZOdUdIX2w2TXpkVWQ3RW4wUFNIb19kY2tlNXdl?oc=5"
+  },
+  {
+   "t": "Government jobs 2026: Over 5,000 Vacancies in BSF, Gujarat Police, SBI, Railways and IOCL; Check eligibility and last dates",
+   "s": "Education Times",
+   "d": "2026-11-23",
+   "u": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNN2FCY0NHLUhuMzRHYzFsUnlvWkNFaHI3cDJhRFpJYmJiNE03MDNUV3YyRHo3LVRab0lUZWZzS1gtekpWRjJ1U3N4X1dFY2JWcjZRUVkzZnU0bnJIa1dFcWdCazRjeHFsOE1YeW5fWDNjQVpiSkl4blhwVWdEb19EdEZXM2pETGdTUEtlMFoxN2o3YVJDWHhOeFpkZFl1SVNFaVI2U0dZb211YUgtOXlfNVc5WDl4MnZRNUdkRDZrRWVQNFFoNVdvaFYtclNQMGxfUk9MZGpWMHMwUFB3XzlrSXFJQ01xUzZLb0xzdWdiVXNGSnlrWGNzT3dYR3hHV1NWMS1wV1h0bTJjT0nSAZACQVVfeXFMTlVqbmxSLXZwMl84SjNqbGdaWmtPb29Pc3RtSWs3N080MDhzTWtSa3dueHNDVjJKaTd1cGJ2QWZQdjZqd18yaC1kY3hSamtoZHBDODkwcU5tcWw4RGpwSlZyNmd3UW01YmpVSGpxVXduYVpxbGpwbkQ5YW9hMlZFNWlfRGNoYVdBNW1UQUVVMGl1Q1BlZFM1OTlUY0kyR05mZlRkdlZLaHJKX1BsX29HTVNxbUJqVkE4Slc2UlRWUVBqQ1IwTkJsVHFMZGZ4UEhKRVJXak1fenFSTU9mSGpCUUZaaU9yMHU5U2R1cUl6RVFtNEozaGtnTFFRLVN1djRCeXJyYW16cnJnb25tYXVoT3Y?oc=5"
   },
   {
    "t": "EIL Associate Engineer Recruitment 2026, Apply Online Last Date Today for 87 Posts",
@@ -273,11 +264,22 @@
    "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa0JpTl81QTJiTjVhSTdoUWpWOWZCM3V1MTBXbFZWU01PY05oYVpqQzFKR1BlWThTSjcteWxmOC00ck5mQlpUNGktOTlVdmV1eGxXNVdVaFFnRTUtd1liTkdqekhHalRqNUM1bTM3QVl5NTdNS0kza2o5WGpWVkE2a2F6X09SamdWcVJUYkhpMGEzaWlNVU5tQzVsTQ?oc=5"
   },
   {
-   "t": "BPCL Executive Recruitment 2026 - Apply Online for 49 Associate Executive and Junior Executive Posts",
+   "t": "GAIL Recruitment 2026: 15 Medical Officer & Other Posts",
    "s": "FreeJobAlert.Com",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTDhmZzIwcWVRQl82OWFSOGN2UTZtN0lDLUtOUnBjS2l1R1RQb2JnRjBvcXloMFNhRjhVd3Vub2VOV0JGUlFlZnNfRGNLcHZkTktpd3FfX1VVeTJLNnZoQjRMbUM3WlZxR1FUaGpSS0t2RXJuQTdiLVVPTVVFQUZnaGJfZw?oc=5"
+   "d": "2026-12-12",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNanpqanpWcHJ1VFZLQkN0UmFoUDBna0s4V1ZJUDBpYWhOaDROcGJVaUI4OGFXcTY3NWdsWDZtdl84Q1hsdUhJdVRhR012RHoxQjdUMkdrbG01SGluY2dfd0N1OWlLWXFxYjhvaHRzV1R6M19INlJQTU90NTJPTHp4NXY3V0gwM0g5aENVSk02RllvWmxKVEVOOVhrZklaN3kyTDNOeTdaV29YQQ?oc=5"
   }
  ],
- "errors": []
+ "errors": [
+  "FUCHS India: <urlopen error timed out>",
+  "FUCHS Mumbai: <urlopen error timed out>",
+  "FUCHS Dubai: <urlopen error timed out>",
+  "FUCHS Abu Dhabi: <urlopen error timed out>",
+  "FUCHS Qatar: <urlopen error timed out>",
+  "FUCHS Saudi: <urlopen error timed out>",
+  "FUCHS lubricant: <urlopen error timed out>",
+  "FUCHS technical: <urlopen error timed out>",
+  "FUCHS sales: <urlopen error timed out>",
+  "FUCHS quality: <urlopen error timed out>"
+ ]
 }

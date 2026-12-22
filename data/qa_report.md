@@ -1,4 +1,5 @@
-# QA report 2026-12-21
+# QA report 2026-12-22
 
-**0 error(s), 0 warning(s)**
+**0 error(s), 1 warning(s)**
 
+- ⚠️ job feeds: 10 error(s), e.g. FUCHS India: <urlopen error timed out>
