@@ -1,13 +1,13 @@
 [
  {
-  "t": "PPAC monthly consumption data (incl. lubricants)",
-  "u": "https://ppac.gov.in/consumption/products-wise",
-  "s": "Tue 22 Dec – 25 Dec · Official India lubricant consumption trend"
- },
- {
   "t": "EIA weekly petroleum status report",
   "u": "https://www.eia.gov/petroleum/supply/weekly/",
   "s": "Wed 23 Dec · US crude and product stocks; moves Brent and diesel cracks"
+ },
+ {
+  "t": "PPAC monthly consumption data (incl. lubricants)",
+  "u": "https://ppac.gov.in/consumption/products-wise",
+  "s": "Wed 23 Dec – 25 Dec · Official India lubricant consumption trend"
  },
  {
   "t": "Lubes'n'Greases weekly Asia base oil report",
