@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 175,
+ "scanned": 173,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -29,15 +29,6 @@
    "d": "",
    "u": "https://careers.chevron.com/job/bengaluru/product-owner-specialty-sales-technology-applications/38138/104914466432",
    "score": 8
-  },
-  {
-   "t": "Fuels Technology Technologist - Advanced",
-   "co": "ExxonMobil",
-   "loc": "Bangalore,  KA",
-   "ctry": "India",
-   "d": "2026-12-16",
-   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Fuels-Technology-Technologist-Advanced-KA-560066/1451269300/",
-   "score": 7
   },
   {
    "t": "Sales Support Specialist - Industrial",
@@ -109,15 +100,6 @@
    "ctry": "India",
    "d": "2026-11-18",
    "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5033061101",
-   "score": 5
-  },
-  {
-   "t": "Sr Technical Services Manager",
-   "co": "Shell",
-   "loc": "Gurgaon – Two Horizon center",
-   "ctry": "India",
-   "d": "",
-   "u": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Gurgaon---Two-Horizon-center/Sr-Technical-Services-Manager_R215434",
    "score": 5
   },
   {
@@ -193,15 +175,6 @@
    "score": 4
   },
   {
-   "t": "Business Manager (CNG & LPG)",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Distribution",
-   "ctry": "UAE",
-   "d": "2026-12-15",
-   "u": "https://jobs.adnoc.ae/us/en/job/33402/Business-Manager-CNG-LPG",
-   "score": 4
-  },
-  {
    "t": "Officer - QA/QC 1 1 1",
    "co": "Lubrizol",
    "loc": "Dahej,  GJ",
@@ -217,15 +190,6 @@
    "ctry": "UAE",
    "d": "2026-12-11",
    "u": "https://jobs.totalenergies.com/careers/JobDetail/Sales-Administration-Coordinator-Fixed-Term-Encouraging-UAE-Nationals-to-apply/87575",
-   "score": 4
-  },
-  {
-   "t": "Marketing Strategy Manager",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Drilling",
-   "ctry": "UAE",
-   "d": "2026-12-10",
-   "u": "https://jobs.adnoc.ae/us/en/job/34306/Marketing-Strategy-Manager",
    "score": 4
   },
   {
@@ -253,6 +217,15 @@
    "ctry": "UAE",
    "d": "2026-12-14",
    "u": "https://jobs.adnoc.ae/us/en/job/32912/Supervisor-Operations-Services-CNG",
+   "score": 3
+  },
+  {
+   "t": "Senior Analyst, Business Data (Car Care)",
+   "co": "ADNOC",
+   "loc": "Abu Dhabi · ADNOC Distribution",
+   "ctry": "UAE",
+   "d": "2026-12-11",
+   "u": "https://jobs.adnoc.ae/us/en/job/33608/Senior-Analyst-Business-Data-Car-Care",
    "score": 3
   },
   {
@@ -291,28 +264,28 @@
    "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT0hBME5LR0hMMjlGSEVrbmF4YkpMb282MmRaeUl5RW9GVXQ4T1hZZFFJVi1leWFtSTBIRm9DQklnYXprYzg5TGJRVk04MkJQem1sTXNubFNMVXVMUkY5bC1wN21rVXFINHpYM1RqYXRoNV9UOVhqWG1BLWl6M3NsWWZxQnhTdktF?oc=5"
   },
   {
-   "t": "MRPL Recruitment 2026: Walk-in for 2 Vacancies",
-   "s": "FreeJobAlert.Com",
-   "d": "2026-11-27",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa0JpTl81QTJiTjVhSTdoUWpWOWZCM3V1MTBXbFZWU01PY05oYVpqQzFKR1BlWThTSjcteWxmOC00ck5mQlpUNGktOTlVdmV1eGxXNVdVaFFnRTUtd1liTkdqekhHalRqNUM1bTM3QVl5NTdNS0kza2o5WGpWVkE2a2F6X09SamdWcVJUYkhpMGEzaWlNVU5tQzVsTQ?oc=5"
-  },
-  {
    "t": "CPCL Executive Recruitment 2026 – Apply Online for 41 Posts",
    "s": "FreeJobAlert.Com",
    "d": "2026-12-03",
    "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPSFF4bjFjRkJUUy1HSzVnUWt1YTloMHJERjFYWFp1YlNkRTUwSk1aZS10Z1BOelFuMVc5ZHlMc1FJN1F0SXdkWGFvTGFRSVZ2bHMzMm01X3FXN3BhS1YwVmdTZDVHTk1HY3lEZHlrU01KSGZkcGNmS0lUUVNVVTZOcHhBVQ?oc=5"
   },
   {
-   "t": "BPCL Executive Recruitment 2026 - Apply Online for 49 Associate Executive and Junior Executive Posts",
+   "t": "MRPL Recruitment 2026: Walk-in for 2 Vacancies",
    "s": "FreeJobAlert.Com",
-   "d": "2026-11-24",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTDhmZzIwcWVRQl82OWFSOGN2UTZtN0lDLUtOUnBjS2l1R1RQb2JnRjBvcXloMFNhRjhVd3Vub2VOV0JGUlFlZnNfRGNLcHZkTktpd3FfX1VVeTJLNnZoQjRMbUM3WlZxR1FUaGpSS0t2RXJuQTdiLVVPTVVFQUZnaGJfZw?oc=5"
+   "d": "2026-11-27",
+   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa0JpTl81QTJiTjVhSTdoUWpWOWZCM3V1MTBXbFZWU01PY05oYVpqQzFKR1BlWThTSjcteWxmOC00ck5mQlpUNGktOTlVdmV1eGxXNVdVaFFnRTUtd1liTkdqekhHalRqNUM1bTM3QVl5NTdNS0kza2o5WGpWVkE2a2F6X09SamdWcVJUYkhpMGEzaWlNVU5tQzVsTQ?oc=5"
   },
   {
    "t": "GAIL Recruitment 2026: 15 Medical Officer & Other Posts",
    "s": "FreeJobAlert.Com",
    "d": "2026-12-12",
    "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNanpqanpWcHJ1VFZLQkN0UmFoUDBna0s4V1ZJUDBpYWhOaDROcGJVaUI4OGFXcTY3NWdsWDZtdl84Q1hsdUhJdVRhR012RHoxQjdUMkdrbG01SGluY2dfd0N1OWlLWXFxYjhvaHRzV1R6M19INlJQTU90NTJPTHp4NXY3V0gwM0g5aENVSk02RllvWmxKVEVOOVhrZklaN3kyTDNOeTdaV29YQQ?oc=5"
+  },
+  {
+   "t": "IOCL Recruitment 2026: 20 Vacancies, Apply Online",
+   "s": "FreeJobAlert.Com",
+   "d": "2026-12-01",
+   "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSUV1WGZPUmtpMWI2V2hZRDFiMF9xWElWVU45LTVfdXdpQ0V0S2JLMmVWUXVkNGxRSGw4dDd1a0Y2NE1RZXc2WjUwVm90TGxSUmx4dnd5T29OdF9GNzJOMTlTY3BfSkI0TkNHUnZGV1hTUmFjeWJ2c1dJWW0xRGpvdUhRUm5xTE5BeDU5Xw?oc=5"
   }
  ],
  "errors": []
