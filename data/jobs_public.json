@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 154,
+ "scanned": 158,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -101,6 +101,15 @@
    "d": "2026-11-18",
    "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5033061101",
    "score": 5
+  },
+  {
+   "t": "Digital Performance Marketing Manager",
+   "co": "ADNOC",
+   "loc": "Abu Dhabi · ADNOC Distribution",
+   "ctry": "UAE",
+   "d": "2026-12-23",
+   "u": "https://jobs.adnoc.ae/us/en/job/33494/Digital-Performance-Marketing-Manager",
+   "score": 4
   },
   {
    "t": "Program Manager - Branded Workshops",
