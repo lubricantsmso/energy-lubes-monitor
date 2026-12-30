@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-30",
  "note": "Listed-company figures: Screener.in quarterly results, Sep-2026 quarter vs Sep-2025 (₹ crore). Unlisted players: latest public disclosures. Market share figures in India are not officially published; treat estimates as indicative.",
  "scoreboard": [
   {
@@ -25,7 +25,7 @@
    "ttm": 6591,
    "mcap": 18724,
    "src": "https://www.screener.in/company/CASTROLIND/",
-   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and has an open offer for up to 26% at ₹199.45 a share (≤₹5,129 cr), per the draft letter filed 16 Nov 2026; indicative tender window 24 Dec 2026 – 7 Jan 2027.",
+   "move": "Calibrated price hikes; Fast Scan mechanic app (QR-on-cap rewards paid by IMPS); Super Mechanic upskilling. Ownership change: Stonepeak bought 65% of global Castrol from bp (completed 2 Nov 2026); global Castrol holds 51% of Castrol India, and has an open offer for up to 26% at ₹199.45 a share (≤₹5,129 cr), per the draft letter filed 16 Nov 2026; indicative tender window 24 Dec 2026 – 7 Jan 2027. Lubes'n'Greases reported on 29 Dec 2026 that Stonepeak has made its offer for Castrol India.",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/40/Castrol_logo_2023.svg",
    "mcap_date": "2026-12-29",
    "tag": "Castrol"
@@ -36,7 +36,7 @@
    "psu": true,
    "q": "FY26",
    "src": "https://www.hindustanpetroleum.com/documents/pdf/HPCL_IR%202026_C2C%20Design_v19_30.07.2026_Single_24%20MB.pdf",
-   "move": "FY26 sales 686 TMT incl. >6 TMT exports; 16% of branded commercial-auto and 15% of industrial lubes; 50+ OEM tie-ups incl. exclusive Bajaj 3W supply; Futur-X premium DEO and scooter oils; 340 TMT blending capacity across four plants.",
+   "move": "FY26 sales 686 TMT incl. >6 TMT exports; 16% of branded commercial-auto and 15% of industrial lubes; 50+ OEM tie-ups incl. exclusive Bajaj 3W supply; Futur-X premium DEO and scooter oils; 340 TMT blending capacity across four plants. Dec 2026: Royal Enfield and HPCL launched a used-lubricant recycling programme (over 26,000 litres recovered, per ET Auto).",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Hindustan_Petroleum_logo.svg",
    "tag": "HP Lubes"
   },
@@ -63,7 +63,7 @@
    "ttm": 4809,
    "mcap": 5228,
    "src": "https://www.screener.in/company/GULFOILLUB/consolidated/",
-   "move": "'Kuch Behad Kar' platform with MS Dhoni for everyday commuter bikes (Sep 2026); B2B 'Dream Beyond, Do Beyond' (Jun 2026); marketing spend >₹100 cr/yr, ~50:50 ATL/BTL.",
+   "move": "'Kuch Behad Kar' platform with MS Dhoni for everyday commuter bikes (Sep 2026); B2B 'Dream Beyond, Do Beyond' (Jun 2026); marketing spend >₹100 cr/yr, ~50:50 ATL/BTL. Dec 2026 interviews: aims to grow about three times faster than the industry ⚠️ (single source) and sees scope for margin expansion if crude stays at $80–85/bbl.",
    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg",
    "mcap_date": "2026-12-29",
    "tag": "Gulf"
@@ -224,6 +224,48 @@
   }
  ],
  "articles": [
+  {
+   "t": "Stonepeak Makes Offer for Castrol India",
+   "s": "Lubes'N'Greases",
+   "d": "2026-12-29",
+   "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObzQtNUZWUFN5ckhwNlJYTGNJTWgyaWZIeDc2TG9EV3hJeWpldlVabDA3MTl4dE13WUNYc1ZsQ1oyYzVuMmZjUU5nU3JETUJVdFE3Zi1CWGtVMmxGMmdnRGs4NFVaQjRfOVhCdXNmNzZ2S0lMeWdiMGVCMnBZYzRSM1dKc3VjWGxRbURsWGI1Q191Y21RQjB2Q0RUNEpTeEtZZk9B?oc=5"
+  },
+  {
+   "t": "GP Petroleums To Enter Global Marine Lubricants Market, Invest Up To $500,000",
+   "s": "BW Auto World",
+   "d": "2026-12-29",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOLVdpSjZ4bWV4S0RIYzkyanY3QVFKQ1Y0VHZGOGtRaU9wX1R3VEdia3AwR0trUzQ1Vnp0VVByNjVaUHZHOTYwVEtFMDM0VDJpNDZHNnZMY1NsRy12RDlFaGp0d3FlNlRhbjFFZmR6a2FpaUVCc0d0MTVlNElVSUNtTEtCVWxOYlZOQllKTGhTLVIzdmpJd1VoV0VoX002aEhVdUxlX1hPU0dKWmdDNlc5NjlSeUg?oc=5"
+  },
+  {
+   "t": "Royal Enfield and HPCL Launch Used Lubricant Recycling Programme",
+   "s": "Machine Maker",
+   "d": "2026-12-26",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcFdFbzNZb2J6c3JVRHBHSFVnZEtZMkxsb1dEVHlaUEwySHNYYkpTd1MyZnVET0o2WS02R1hOaUlHMTVDUlU0d2tJM0lYLWxJS3dRXzc5bkk5QkRGOWN6VVFyc19sSmRubXVGRE1qRFl2MS1aTTloU3JRY1p5ckFOM3p0UnlwemVtOUkzRzV4WFhhalBQeWhEV3JGT0xQcHM?oc=5"
+  },
+  {
+   "t": "AISIN ASK India Launches Passenger Vehicle Engine Oils in Aftermarket",
+   "s": "Motorindia",
+   "d": "2026-12-25",
+   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUC0xbmxxV05QRnJqMDhpdThTVnE5SjJUT0V1azJtcUdtbTRWZjZxS1MtRHlUMzZTNFpWSXhqVmQ3WWFwOGk3VlFhSk9sUDhDRVhNYjEwWnZIRFAyLThMUE1mdVl2QnVINW0tcGxxUnRlNF9heFFYamhIbTNUNEVlaWwwdUJYRXNod3psSTZjaUtLdGlwMVVMb29jOHpCclBFbWE4VA?oc=5"
+  },
+  {
+   "t": "Gulf Oil Reports Strong H1 FY27 Demand and Market Share Gains",
+   "s": "Sahi",
+   "d": "2026-12-23",
+   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcVpRVGgzc0pBT2llV3AzT0t1RDRKTWVaRXBjUXM2SUZhenZKdEtzN1pDTzBtLVp5NGlVczV4MDhjb214LWRvSDJFejlfNlE4d3FSUFZJVTZaYWZBbnd3cllzeWxONjI5XzNGUFF3YVFoRjRqZ2pyX0R2MXVpRWZhalJRZXpZV1NVd0VNZmwtSTU?oc=5"
+  },
+  {
+   "t": "Gulf Oil sees scope for margin expansion if crude stays at $80-85",
+   "s": "CNBC TV18",
+   "d": "2026-12-23",
+   "u": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPbzliZTU0eEtvNWVidVA2OFlPQ2lWc0RSZDZuX3Y3UHNjeUVfWFBJaDRBNG9LYklXX0FNSlNyZjlmS1JIaFZ0cHpBcTItSlFyMU9WTFJsYm1vLVUtRjdUZFBfYnNoa3NnUWw1aEVoYVBIampmQ25OVWZVdW9CUi05R2o1Rng4ZURfYVdBeGJxTDVJWDVqdG9lYS1BWndvT0lLam5ub2dDc1VFNng2MDJGMWdJZ3RYVDVUdFpHTnYwbEE1MXRfYXlqWk41djl2c3VaWGZHNVRNeXZtN1h1WGRrWFJXdTVaVWxjZlBQUEcySDQzSUJjZVAwVDI2VFNLVmp5WmxzRlRGbzN6WmNfZzU1U0hVYVZ3RlhzVEd3TjZTV3g5alVvUGwtSkFpNlBDQdIBswJBVV95cUxPTnFmMUF3Z0VzVlhKN2tMcjFHeXVuNUJ4Q3FpUmhtejJRN0VzMGJfUlZ3T3NBV284aDFDVlpFLXA5cGJlSGoxblp3dEc5S1V2TTdSZmhOeFlBd21saElrZFk4d0VQQkJOZDJ6bzBONDZuU01wYmEtSWtubTZhU3VJZWdKVWlmeFFlaTBYMkczdms1WG9IdF8zcTctMFI1ZDd5bHZHWjl4WlRHTU81OHlJOFJnTk45dTRFOVpZUTZyOWpLSGhoZXZCQW5VejNSRE5ST0kxT19pZG1lRTZCSTBkV2ZycGZhSkRUMlpiWjR5azJjeHZveXB3bTNxRF80TXBtY0VtbGdHTmhkd05jNXVCU3ZmeDc4d0tRQ2NTMUo5bmNnUEhWTkY0Q1ltV3p3Y0d4clBN?oc=5"
+  },
+  {
+   "t": "Gulf Oil Wants To Grow Three Times Faster Than The Industry. Can It Beat The Oil Shock?",
+   "s": "NDTV Profit",
+   "d": "2026-12-27",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNzBLUlA5NDRfZG9XeFJhVlFMYjJNLVFPY0l0aWo2Qkl5UGlUYnFjSVg1TXl0cXNLYk9FMGJmdnlPeVYtTUJiUTNuVEdUemhaTXB6ZHZkcGhDZ1lhUDdSWEFiejBHbi1ONVJRbHdaQk5aR0VHdzV3b0pNQVF3eDNDZlB4b2JKV09YMUxBVUQ4LVJ1UlhoNEtJX25fSWNpWEZLUkhWeFNyaHl3YnNWb056NzJZSFJIUU9ZSnZlaEhPc2plUXdjWEVRRl9B0gHSAUFVX3lxTFA3RWtFcGMzdWVhcklMMXotZVQzLVdPdG5DQ2NpVGdCcWtiTFgzUktEQjM1TWQ5Q1dNalNaV05iRGl6TFZfSjFJRnBSQ2JkcGhfLUVTR3NwSkdjSUFxeHZFYm1lajA5VmdEd3YwU1F3WGFiTWlvRTdLcjd0UWl3MTNjX0E1VzJHbHlvUDhRbGxqWS1CMTVFa080cU9TNkpJMkJ1N0JWWmE2S19GN0c4S2daN09yNlZiSFRRR0NNbURxQXVVS3p3dm85MkxQdlF2Vnphdw?oc=5"
+  },
   {
    "t": "Yasho Industries wins ₹150 crore lubricant additive order from a global multinational ⚠️ (single source)",
    "s": "scanx.trade",
