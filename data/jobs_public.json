@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 150,
+ "scanned": 152,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -31,6 +31,24 @@
    "score": 8
   },
   {
+   "t": "Market Activation Manager- North East",
+   "co": "Castrol",
+   "loc": "Guwahati",
+   "ctry": "India",
+   "d": "2026-12-29",
+   "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5040829101",
+   "score": 5
+  },
+  {
+   "t": "Specialist, Digital Emerging Technologies",
+   "co": "ADNOC",
+   "loc": "Abu Dhabi · ADNOC Sour Gas",
+   "ctry": "UAE",
+   "d": "2026-12-29",
+   "u": "https://jobs.adnoc.ae/us/en/job/33967/Specialist-Digital-Emerging-Technologies",
+   "score": 5
+  },
+  {
    "t": "Sales Support Specialist - Industrial",
    "co": "Castrol",
    "loc": "Mumbai Office",
@@ -46,33 +64,6 @@
    "ctry": "India",
    "d": "2026-12-22",
    "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Lab-Quality-Advisor-KA-560066/1387679700/",
-   "score": 5
-  },
-  {
-   "t": "Application Support Engineer OR Platform Administration Engineer(SQL,ER/Studio & Azure)",
-   "co": "ExxonMobil",
-   "loc": "Bangalore,  KA",
-   "ctry": "India",
-   "d": "2026-12-21",
-   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Application-Support-Engineer-OR-Platform-Administration-Engineer%28SQL%2CERStudio-&-Azure%29-KA-560066/1424065400/",
-   "score": 5
-  },
-  {
-   "t": "Business Development Manager (BDM)",
-   "co": "ExxonMobil",
-   "loc": "Bangalore,  KA",
-   "ctry": "India",
-   "d": "2026-12-20",
-   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Business-Development-Manager-%28BDM%29-KA-560066/1387560500/",
-   "score": 5
-  },
-  {
-   "t": "Market Activation Manager- North East",
-   "co": "Castrol",
-   "loc": "Guwahati",
-   "ctry": "India",
-   "d": "2026-12-02",
-   "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5040829101",
    "score": 5
   },
   {
@@ -204,12 +195,6 @@
  ],
  "notices": [
   {
-   "t": "GAIL Recruitment 2026: Senior Legal Professionals Can Apply for Chief General Manager Post; 2 December Deadline",
-   "s": "Legal Maestros",
-   "d": "2026-11-29",
-   "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQlotcGRGSFdMd0xVaFJlOHJIYTI3eFZET05zQ0VIZ3N4R0pMZTNkR2hkWndvTDZEVzl2ZVE2dXBQcVRWLWpwWnh2c0RwNUExWDhFTWV3MEpXdWF5X3VkY1hqb0pfajY4RnByOThQaFBMWi1PZUFfUm1lbmFlMkVRVExYM01FLXhFUnA3MG1VNlgyYi1JN1ZYUnIxU3JRRGVVYVdNYTVtM3JzbXkyaTRYR29WS0RlWHdRRDlVOEZSSm1KTVU3Y1JrOWlLTzdYM2FGTk4zWHlmYXRvQkN4dDdUY1pqSFpqUQ?oc=5"
-  },
-  {
    "t": "Is IOCL Hiring Junior Engineers? PIB Fact Check Cautions Job Seekers",
    "s": "Outlook Money",
    "d": "2026-12-04",
@@ -226,6 +211,12 @@
    "s": "Adda247",
    "d": "2026-12-09",
    "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT0hBME5LR0hMMjlGSEVrbmF4YkpMb282MmRaeUl5RW9GVXQ4T1hZZFFJVi1leWFtSTBIRm9DQklnYXprYzg5TGJRVk04MkJQem1sTXNubFNMVXVMUkY5bC1wN21rVXFINHpYM1RqYXRoNV9UOVhqWG1BLWl6M3NsWWZxQnhTdktF?oc=5"
+  },
+  {
+   "t": "CPCL Recruitment 2027 : Apply Online for Latest Vacancies",
+   "s": "Careers360",
+   "d": "2026-12-24",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9tYlRnQUZrdTZoTlYzSUhIMDhweU9zYk42NzQ0RGo5b0VXQ0JRcm54ZW1JTU94Y1NESWl3VEx3VU90cWVFV3lleDlUS2prTnA5amRVOXl4Tkw2Z0ZjclN3QV9ST1lZMm5ELXBvRA?oc=5"
   },
   {
    "t": "CPCL Executive Recruitment 2026 – Apply Online for 41 Posts",
