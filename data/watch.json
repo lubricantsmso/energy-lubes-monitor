@@ -1,10 +1,5 @@
 [
  {
-  "t": "EIA weekly petroleum status report",
-  "u": "https://www.eia.gov/petroleum/supply/weekly/",
-  "s": "Wed 30 Dec · US crude and product stocks; moves Brent and diesel cracks"
- },
- {
   "t": "Indian fuel, ATF and commercial LPG price revisions",
   "u": "https://news.google.com/search?q=India+ATF+commercial+LPG+price+revision+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
   "s": "Fri 1 Jan · Monthly reset by oil marketing companies on the 1st"
@@ -18,6 +13,11 @@
   "t": "FADA monthly vehicle retail data",
   "u": "https://news.google.com/search?q=FADA+vehicle+retail+sales+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
   "s": "Mon 4 Jan – 9 Jan · Demand driver for MCO, PCMO, DEO and tractor oils"
+ },
+ {
+  "t": "EIA weekly petroleum status report",
+  "u": "https://www.eia.gov/petroleum/supply/weekly/",
+  "s": "Wed 6 Jan · US crude and product stocks; moves Brent and diesel cracks"
  },
  {
   "t": "Castrol strategy under Stonepeak",
