@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,7 +10,7 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 142,
+ "scanned": 133,
  "jobs": [
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
@@ -49,21 +49,12 @@
    "score": 5
   },
   {
-   "t": "Sales Support Specialist - Industrial",
-   "co": "Castrol",
-   "loc": "Mumbai Office",
+   "t": "Lab Quality Advisor",
+   "co": "ExxonMobil",
+   "loc": "Bangalore,  KA",
    "ctry": "India",
    "d": "2026-12-22",
-   "u": "https://job-boards.eu.greenhouse.io/castrol/jobs/5072315101",
-   "score": 5
-  },
-  {
-   "t": "Senior Specialist, QA/QC",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC HQ",
-   "ctry": "UAE",
-   "d": "2026-12-01",
-   "u": "https://jobs.adnoc.ae/us/en/job/31368/Senior-Specialist-QA-QC",
+   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Lab-Quality-Advisor-KA-560066/1387679700/",
    "score": 5
   },
   {
@@ -121,15 +112,6 @@
    "score": 4
   },
   {
-   "t": "Business Manager (CNG & LPG)",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Distribution",
-   "ctry": "UAE",
-   "d": "2026-12-15",
-   "u": "https://jobs.adnoc.ae/us/en/job/33402/Business-Manager-CNG-LPG",
-   "score": 4
-  },
-  {
    "t": "Officer - QA/QC 1 1 1",
    "co": "Lubrizol",
    "loc": "Dahej,  GJ",
@@ -137,24 +119,9 @@
    "d": "2026-12-12",
    "u": "https://jobs.lubrizol.com/job/Dahej-Officer-QAQC-1-1-1-GJ-392130/1440469600/",
    "score": 4
-  },
-  {
-   "t": "Supervisor, Operations Services (CNG)",
-   "co": "ADNOC",
-   "loc": "Abu Dhabi · ADNOC Distribution",
-   "ctry": "UAE",
-   "d": "2026-12-14",
-   "u": "https://jobs.adnoc.ae/us/en/job/32912/Supervisor-Operations-Services-CNG",
-   "score": 3
   }
  ],
  "notices": [
-  {
-   "t": "Is IOCL Hiring Junior Engineers? PIB Fact Check Cautions Job Seekers",
-   "s": "Outlook Money",
-   "d": "2026-12-04",
-   "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZGRHLThEeDlMVGd1VUQxbE5GSmdNMkwtUm9hWkZwWDFoODR3WkRTamd5ekhzaXRralRSV0RYU1Vwdk1BYWtnZ0RoNUw2UFhBUEY5SlFzT0hDT3FfWTBPcjJkRTNZVUVmRXUtY204X3hQR2FCY2puMW5qUldvREFqSDNLcmcyMmdDeFc0cG0tT29UazA1bnlMejZYX2Qxc1Q2aHhz0gGwAUFVX3lxTE5XcDBpWFlRUHk4XzFpUFU0WThnbTRXTmMxbEtrTEx4cm1TUHg5NnBnbzkzazRWTy1iSUdpRzFGSkpsZTM5cFB2QWhTeWkzMGYwRjZvcjMxTXpnVzZDNlpUX3pZdE5XRG43UU1ySGlfVzV0WWFuRVBHWGx0NldpSkxPaURpUExzUEhSRlQ3YXc1VndYMVVXZHVMOFVkSHpBdmlpRklrOERSRFVHck9MbFdl?oc=5"
-  },
   {
    "t": "IOCL JE (Fake) Recruitment 2026 Circulated On Social Media, Check Latest Update",
    "s": "Adda247",
@@ -190,6 +157,12 @@
    "s": "FreeJobAlert.Com",
    "d": "2026-12-03",
    "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeHJwcTNnQ1NuSjJkN1dFbWFMNWNhUXp2U3RvcTE5aER3UnhHV1ZRb1A4UFJBU0I0Zy12R2pCYzFyWWpTSnVBM0h2dE1UX05WTEhYODR6TEdTN0pOVExua0VwZ1V5OFhNYU5rZVo4MXBNbE5iX2pnNVQyRHNBbXgxWGJXdk9hR2hPVGc1YTd5emdkOFN4U1BYYTRKME83S0lyNE5udkVlZ1RNVm9rVm5PQmZEb21yUHVqSUcwZlpVVllYbnIzUTBpLVd5Y1JFQ0JLNzY5aA?oc=5"
+  },
+  {
+   "t": "IOCL Recruitment 2026 – Walkin for 2 Part Time Visiting Consultant, X-Ray Technician Posts",
+   "s": "FreeJobAlert.Com",
+   "d": "2026-12-31",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNEVxUU53TGxrTXk0cGNBM1dtX01ua21BR05wdEoyUmdlajJlT3ZNb1B2cFhVejZEZmY1NTRKdld1bHdDVmstSU5QNUplN0lfRlpSQWpEbGlBNENGRWZKWEhYV2s5OTJVamZVUm5nYld3UjJLMmZ3R3gwZ2h0T2xwaGtERkVBQ1dfYWdBOFp4T1g5dEFEUUY4YTcwMExRNERBWGJXU2FMR1dkWUZUb3pkZGVLN18?oc=5"
   },
   {
    "t": "GAIL Recruitment 2026: 15 Medical Officer & Other Posts",
