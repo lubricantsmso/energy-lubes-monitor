@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "sources": [
   "Castrol",
   "ExxonMobil",
@@ -10,8 +10,26 @@
   "TotalEnergies",
   "ADNOC"
  ],
- "scanned": 133,
+ "scanned": 132,
  "jobs": [
+  {
+   "t": "Product Development Advisor- Finished Lubricants Technology",
+   "co": "ExxonMobil",
+   "loc": "Bangalore,  KA",
+   "ctry": "India",
+   "d": "2027-01-01",
+   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Product-Development-Advisor-Finished-Lubricants-Technology-KA-560066/1390939900/",
+   "score": 10
+  },
+  {
+   "t": "Technology Solutions Professional - Finished Lubricants",
+   "co": "ExxonMobil",
+   "loc": "Bangalore,  KA",
+   "ctry": "India",
+   "d": "2027-01-01",
+   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Technology-Solutions-Professional-Finished-Lubricants-KA-560066/1390943500/",
+   "score": 9
+  },
   {
    "t": "Expert Strategic Account Technology Liaison, India OEMs",
    "co": "Castrol",
@@ -46,15 +64,6 @@
    "ctry": "UAE",
    "d": "2026-12-29",
    "u": "https://jobs.adnoc.ae/us/en/job/33967/Specialist-Digital-Emerging-Technologies",
-   "score": 5
-  },
-  {
-   "t": "Lab Quality Advisor",
-   "co": "ExxonMobil",
-   "loc": "Bangalore,  KA",
-   "ctry": "India",
-   "d": "2026-12-22",
-   "u": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Lab-Quality-Advisor-KA-560066/1387679700/",
    "score": 5
   },
   {
@@ -165,10 +174,10 @@
    "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNEVxUU53TGxrTXk0cGNBM1dtX01ua21BR05wdEoyUmdlajJlT3ZNb1B2cFhVejZEZmY1NTRKdld1bHdDVmstSU5QNUplN0lfRlpSQWpEbGlBNENGRWZKWEhYV2s5OTJVamZVUm5nYld3UjJLMmZ3R3gwZ2h0T2xwaGtERkVBQ1dfYWdBOFp4T1g5dEFEUUY4YTcwMExRNERBWGJXU2FMR1dkWUZUb3pkZGVLN18?oc=5"
   },
   {
-   "t": "GAIL Recruitment 2026: 15 Medical Officer & Other Posts",
-   "s": "FreeJobAlert.Com",
-   "d": "2026-12-12",
-   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNanpqanpWcHJ1VFZLQkN0UmFoUDBna0s4V1ZJUDBpYWhOaDROcGJVaUI4OGFXcTY3NWdsWDZtdl84Q1hsdUhJdVRhR012RHoxQjdUMkdrbG01SGluY2dfd0N1OWlLWXFxYjhvaHRzV1R6M19INlJQTU90NTJPTHp4NXY3V0gwM0g5aENVSk02RllvWmxKVEVOOVhrZklaN3kyTDNOeTdaV29YQQ?oc=5"
+   "t": "IOCL Director Refineries Recruitment 2026: PESB Notification",
+   "s": "PSU Connect",
+   "d": "2026-12-03",
+   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSThwMjVfcjlIWUQtZnB0VC1WQUxnUjFXR0dEaUxrX0YtemlxUml4eFFqaEVLWUFIMjJsV2lDU01MSFpXcEJFTl9pWHZzQTd1NzJGVWZDOTRobGxLQTg1bmpMVnZhVHJLd1hhNHM1SEU3cVNCMTJEb01OMU05M0doVFJYUWFienRqNWhIRGx4ZzBMZHBoU3kzdU95WmI0NTlUVmlMQXVic1diSFhFc1NqZHllVTJqaHkwbXQ1cWdBWktVQ00?oc=5"
   }
  ],
  "errors": []
